@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Fund } from "@/lib/directory";
 import { getFundSummary } from "@/lib/directory";
@@ -70,6 +71,32 @@ const TYPE_STYLE: Record<Fund["organizationType"], string> = {
   "Ecosystem Support Fund": "border-emerald-300/60 bg-emerald-50 text-emerald-700",
 };
 
+// Recommended memos for the profile modal: AI/DeepTech sectors map to the AI
+// applications thesis; Pre-Seed/Seed stages map to the seed capital map.
+const AI_SECTOR_HINTS = ["ai", "artificial intelligence", "deep tech", "deep-tech", "deeptech", "technology"];
+const EARLY_STAGE_HINTS = ["pre-seed", "seed"];
+
+function recommendedMemos(fund: Fund): { slug: string; title: string; reason: string }[] {
+  const recs: { slug: string; title: string; reason: string }[] = [];
+  const sectors = fund.sectors.map((s) => s.toLowerCase());
+  const stages = fund.stages.map((s) => s.toLowerCase());
+  if (sectors.some((s) => AI_SECTOR_HINTS.some((hint) => s.includes(hint)))) {
+    recs.push({
+      slug: "ai-applications-vietnam-thesis",
+      title: "AI Applications in Vietnam: Investment Thesis",
+      reason: "Phù hợp với luận điểm đầu tư AI/DeepTech",
+    });
+  }
+  if (stages.some((s) => EARLY_STAGE_HINTS.some((hint) => s.includes(hint)))) {
+    recs.push({
+      slug: "vietnam-seed-capital-map",
+      title: "Vietnam Seed Capital Map",
+      reason: "Bức tranh vốn Pre-Seed/Seed tại Việt Nam",
+    });
+  }
+  return recs;
+}
+
 function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -128,7 +155,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
                 Ticket Size
               </dt>
-              <dd className="mt-0.5 font-semibold text-royal">{fund.ticketSize}</dd>
+              <dd className="num mt-0.5 font-semibold text-royal">{fund.ticketSize}</dd>
             </div>
             <div>
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
@@ -159,6 +186,36 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           <p className="mt-1.5 text-sm italic leading-relaxed text-slate-600">
             {fund.thesis.en}
           </p>
+
+          {recommendedMemos(fund).length > 0 && (
+            <div className="mt-5 rounded-lg border border-royal/25 bg-royal/5 p-4">
+              <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-royal">
+                Đọc thêm / Related Research
+              </p>
+              <ul className="mt-2.5 space-y-2">
+                {recommendedMemos(fund).map((memo) => (
+                  <li key={memo.slug}>
+                    <Link
+                      href={`/insights/${memo.slug}`}
+                      onClick={onClose}
+                      className="group block"
+                    >
+                      <span className="flex items-start gap-1.5 text-sm font-bold text-midnight transition group-hover:text-royal">
+                        {memo.title}
+                        <IconArrowUpRight
+                          size={13}
+                          className="mt-0.5 shrink-0 opacity-60 transition group-hover:opacity-100"
+                        />
+                      </span>
+                      <span className="mt-0.5 block text-xs text-slate-500">
+                        {memo.reason}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-divider bg-offwhite px-5 py-3.5">
@@ -180,7 +237,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           </a>
           <CopyFundButton fund={fund} />
           <SuggestUpdateButton fund={fund} />
-          <span className="ml-auto text-[0.65rem] text-slate-400">
+          <span className="num ml-auto text-[0.65rem] text-slate-400">
             Verified {formatVerified(fund.lastVerified)}
           </span>
         </div>
@@ -255,13 +312,13 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
                   </span>
                 </td>
                 <td className="whitespace-nowrap text-slate-600">{fund.hq}</td>
-                <td className="whitespace-nowrap font-semibold text-royal">
+                <td className="num whitespace-nowrap font-semibold text-royal">
                   {fund.ticketSize}
                 </td>
                 <td className="text-slate-600">{fund.sectors.join(" · ")}</td>
                 <td className="whitespace-nowrap">
                   <span
-                    className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700"
+                    className="num inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700"
                     title={`Last verified: ${fund.lastVerified}`}
                   >
                     {`Verified: ${formatVerified(fund.lastVerified)}`}

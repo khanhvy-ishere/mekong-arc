@@ -6,14 +6,18 @@ import remarkGfm from "remark-gfm";
 import { SITE_CONFIG } from "@/config/site";
 import {
   getAllInsights,
+  getHeadings,
   getInsight,
   getInsightFaqs,
   getTranslation,
 } from "@/lib/insights";
 import { CitationButton } from "@/components/CitationButton";
 import { FaqBlock, faqJsonLd } from "@/components/FaqBlock";
+import { StickyToc } from "@/components/StickyToc";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
-import { mdxComponents } from "@/mdx-components";
+import { MdxTable } from "@/components/MdxTable";
+import { RelatedSolution } from "@/components/mdx/RelatedSolution";
+import { headingComponents } from "@/mdx-components";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -94,9 +98,19 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
   const canonicalUrl = `${SITE_CONFIG.url}/insights/${insight.slug}`;
   const jsonLd = articleJsonLd(insight, canonicalUrl);
   const faqs = getInsightFaqs(insight.translationSlug, insight.language);
+  const headings = getHeadings(insight.body);
+  const mdxComponents = {
+    ...headingComponents,
+    table: MdxTable,
+    RelatedSolution,
+  };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto flex max-w-5xl gap-10 px-4 py-12 sm:px-6">
+      {/* Sticky TOC — lg+ only, auto-extracted from ## / ### headings */}
+      <StickyToc headings={headings} />
+
+      <article className="min-w-0 max-w-3xl flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -129,7 +143,7 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
         {insight.title}
       </h1>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-500">
-        <span>
+        <span className="num">
           {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} · Updated{" "}
           <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
         </span>
@@ -159,7 +173,7 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
                 <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-500">
                   {metric.label}
                 </dt>
-                <dd className="mt-0.5 text-lg font-extrabold text-royal">
+                <dd className="num mt-0.5 text-lg font-extrabold text-royal">
                   {metric.value}
                 </dd>
               </div>
@@ -194,6 +208,7 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
           <CitationButton title={insight.title} url={canonicalUrl} />
         </div>
       </div>
+      </article>
     </div>
   );
 }

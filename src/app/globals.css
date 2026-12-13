@@ -8,17 +8,18 @@
   --color-divider: #e2e8f0;
 
   /* 30% Dark surfaces — institutional framing */
-  --color-midnight: #060b19;
+  --color-midnight: #0f172a;
   --color-navy-glow: #0f1d42;
   --color-royal: #1d4ed8;
 
   /* Strategic accents */
-  --color-crimson: #be001c;
+  --color-crimson: #991b1b;
   --color-sky: #38bdf8;
   --color-sky-soft: #60a5fa;
 
-  --font-display: var(--font-playfair);
-  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
 html {
@@ -30,6 +31,13 @@ body {
   color: #0f172a;
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Data-first utility: financial figures, ticket sizes, metrics, dates */
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 /* Midnight hero with royal navy radial glow + geometric step pattern */
@@ -88,6 +96,12 @@ body {
   padding: 0.65rem 0.75rem;
   vertical-align: top;
 }
+/* Financial columns get the mono treatment */
+.data-table td.num,
+.data-table th.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
 .data-table tbody tr:nth-child(even) td {
   background: color-mix(in srgb, var(--color-offwhite) 55%, transparent);
 }
@@ -131,7 +145,7 @@ body {
   border-radius: 0.25rem;
   background: var(--color-canvas);
   color: var(--color-midnight);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.2rem 0.45rem;

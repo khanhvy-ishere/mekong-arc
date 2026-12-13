@@ -185,6 +185,41 @@ export const getInsight = cache(
   },
 );
 
+// Extract ## / ### headings from an MDX body for the sticky table of contents.
+// The generated id mirrors the GitHub-style slug so it matches the heading
+// ids rendered by next-mdx-remote (same algorithm as remark-heading-id).
+export function getHeadings(body: string): { text: string; id: string; level: number }[] {
+  const seen = new Map<string, number>();
+  const result: { text: string; id: string; level: number }[] = [];
+  for (const line of body.split("\n")) {
+    const m = /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    const level = m[1].length;
+    const text = m[2].replace(/[*_`]/g, "").trim();
+    // GitHub slugger: strip markdown punctuation, lowercase, percent-encode
+    // every remaining non-safe byte (so Vietnamese diacritics stay intact).
+    const stripped = text
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/[*_~<]/g, "")
+      .trim();
+    let id = stripped
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s-]/gu, "")
+      .trim()
+      .replace(/\s+/g, "-");
+    try {
+      id = encodeURI(id).replace(/%5B/g, "[").replace(/%5D/g, "]");
+    } catch {
+      /* keep raw id */
+    }
+    const n = seen.get(id) ?? 0;
+    seen.set(id, n + 1);
+    if (n > 0) id = `${id}-${n}`;
+    result.push({ text, id, level });
+  }
+  return result;
+}
+
 export function getTranslation(
   insight: InsightMeta,
 ): InsightMeta | null {
