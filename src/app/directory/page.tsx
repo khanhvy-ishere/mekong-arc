@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { directoryData, getAllFunds } from "@/lib/directory";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
+import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBlock";
+import { faqJsonLd } from "@/components/FaqBlock";
 
 export const metadata: Metadata = {
   title: "VC Directory — Vietnam & SEA",
@@ -64,7 +66,9 @@ export default function DirectoryPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd()) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([datasetJsonLd(), faqJsonLd(DIRECTORY_FAQS)]),
+        }}
       />
 
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson">
@@ -93,6 +97,8 @@ export default function DirectoryPage() {
         </em>
         .
       </p>
+
+      <DirectoryFaqBlock />
     </div>
   );
 }

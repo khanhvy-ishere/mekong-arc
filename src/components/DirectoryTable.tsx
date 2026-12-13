@@ -3,7 +3,36 @@
 import { useState } from "react";
 import type { Fund } from "@/lib/directory";
 import { getFundSummary } from "@/lib/directory";
+import { SITE_CONFIG } from "@/config/site";
 import { IconArrowUpRight, IconCheck, IconChevron, IconCopy } from "@/components/DualToneIcons";
+
+// Month names are hand-rolled instead of toLocaleDateString("en-US") because
+// Node's small-icu builds fall back to other locales for English formatting.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatVerified(iso: string): string {
+  const m = /^(\d{4})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+function SuggestUpdateButton({ fund }: { fund?: Fund }) {
+  const subject = encodeURIComponent(
+    `[Mekong Arc Data Update] - ${fund ? fund.name : "VC Directory"}`,
+  );
+  const body = encodeURIComponent(
+    `Fund: ${fund ? fund.name : ""}\nField to update: \nCurrent value: \nCorrect value: \nSource / evidence link: \n\nSubmitted via Mekong Arc directory (${SITE_CONFIG.url}/directory).`,
+  );
+  return (
+    <a
+      href={`mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`}
+      onClick={(e) => e.stopPropagation()}
+      className="inline-flex items-center gap-1 rounded border border-divider bg-offwhite px-2 py-1 text-[0.7rem] font-semibold text-midnight transition hover:border-royal hover:text-royal"
+    >
+      Suggest Data Update
+    </a>
+  );
+}
 
 function CopyFundButton({ fund }: { fund: Fund }) {
   const [copied, setCopied] = useState(false);
@@ -33,6 +62,7 @@ function CopyFundButton({ fund }: { fund: Fund }) {
 
 export function DirectoryTable({ funds }: { funds: Fund[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [suggestFor, setSuggestFor] = useState<Fund | null>(null);
 
   if (funds.length === 0) {
     return (
@@ -43,8 +73,18 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
     );
   }
 
+  const suggestFund = suggestFor ?? funds[0];
+
   return (
-    <div className="overflow-x-auto">
+    <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[0.7rem] font-semibold text-slate-500">
+          Spot outdated data? Corrections go straight to the Mekong Arc data
+          team.
+        </p>
+        <SuggestUpdateButton fund={suggestFund} />
+      </div>
+      <div className="overflow-x-auto">
       <table className="data-table">
         <caption className="sr-only">
           Vietnam & SEA venture capital fund directory — filterable by keyword,
@@ -57,6 +97,7 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
             <th scope="col">Stages</th>
             <th scope="col">Ticket</th>
             <th scope="col">Sectors</th>
+            <th scope="col">Verified</th>
             <th scope="col">
               <span className="sr-only">Actions</span>
             </th>
@@ -87,16 +128,37 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
                   {fund.ticketSize}
                 </td>
                 <td className="text-slate-600">{fund.sectors.join(" · ")}</td>
-                <td className="whitespace-nowrap text-right">
-                  <a
-                    href={fund.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 rounded border border-divider px-2 py-1 text-[0.7rem] font-semibold text-royal transition hover:border-royal"
+                <td className="whitespace-nowrap">
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700"
+                    title={`Last verified: ${fund.lastVerified}`}
                   >
-                    Website <IconArrowUpRight size={12} />
-                  </a>
+                    {`Verified: ${formatVerified(fund.lastVerified)}`}
+                  </span>
+                </td>
+                <td className="whitespace-nowrap text-right">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <a
+                      href={fund.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 rounded border border-divider px-2 py-1 text-[0.7rem] font-semibold text-royal transition hover:border-royal"
+                    >
+                      Website <IconArrowUpRight size={12} />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSuggestFor(fund);
+                      }}
+                      title={`Suggest data update for ${fund.name}`}
+                      className="inline-flex items-center rounded border border-divider px-2 py-1 text-[0.7rem] font-semibold text-slate-500 transition hover:border-royal hover:text-royal"
+                    >
+                      Suggest Data Update
+                    </button>
+                  </div>
                 </td>
               </tr>
             );
@@ -107,7 +169,7 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
               if (!fund) return null;
               return (
                 <tr className="!bg-offwhite">
-                  <td colSpan={6} className="px-6 py-5">
+                  <td colSpan={7} className="px-6 py-5">
                     <div className="grid gap-4 md:grid-cols-[1fr_auto]">
                       <div>
                         <h4 className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-500">
@@ -142,6 +204,7 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
                           Submit Deck <IconArrowUpRight size={13} />
                         </a>
                         <CopyFundButton fund={fund} />
+                        <SuggestUpdateButton fund={fund} />
                         <p className="text-[0.65rem] text-slate-400">
                           Last verified {fund.lastVerified}
                         </p>
@@ -153,6 +216,7 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
             })()}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

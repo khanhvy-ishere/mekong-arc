@@ -91,3 +91,57 @@ body {
 .data-table tbody tr:nth-child(even) td {
   background: color-mix(in srgb, var(--color-offwhite) 55%, transparent);
 }
+
+/* MDX article tables — next-mdx-remote replaces <table> with the MdxTable
+   client component; it renders the button above a semantic <table>. */
+.mdx-table-wrap {
+  display: block;
+  position: relative;
+  margin: 1.5em 0;
+}
+.mdx-table-scroller {
+  overflow-x: auto;
+}
+.mdx-table-scroller > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.mdx-table-scroller th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0.6rem 0.75rem;
+  background: var(--color-offwhite);
+}
+.mdx-table-scroller td {
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+}
+.mdx-table-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 0.25rem;
+  background: var(--color-canvas);
+  color: var(--color-midnight);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  margin: 0 0 0.4rem auto;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mdx-table-copy:hover {
+  opacity: 1;
+  border-color: var(--color-royal);
+  color: var(--color-royal);
+}

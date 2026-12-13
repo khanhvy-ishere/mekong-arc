@@ -2,10 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { SITE_CONFIG } from "@/config/site";
-import { getAllInsights, getInsight, getTranslation } from "@/lib/insights";
+import {
+  getAllInsights,
+  getInsight,
+  getInsightFaqs,
+  getTranslation,
+} from "@/lib/insights";
 import { CitationButton } from "@/components/CitationButton";
+import { FaqBlock, faqJsonLd } from "@/components/FaqBlock";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
+import { mdxComponents } from "@/mdx-components";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -85,12 +93,17 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
   const translation = getTranslation(insight);
   const canonicalUrl = `${SITE_CONFIG.url}/insights/${insight.slug}`;
   const jsonLd = articleJsonLd(insight, canonicalUrl);
+  const faqs = getInsightFaqs(insight.translationSlug, insight.language);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            faqs ? [jsonLd, faqJsonLd(faqs)] : jsonLd,
+          ),
+        }}
       />
 
       {/* Header */}
@@ -155,10 +168,18 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
         )}
       </aside>
 
-      {/* MDX body — prose typography */}
+      {/* MDX body — prose typography; mdxComponents wraps tables with a
+          "Copy Table (Markdown)" button */}
       <div className="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-a:text-royal">
-        <MDXRemote source={insight.body} />
+        <MDXRemote
+          source={insight.body}
+          components={mdxComponents}
+          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+        />
       </div>
+
+      {/* FAQ — AI citation booster (accordion + FAQPage JSON-LD above) */}
+      {faqs && <FaqBlock items={faqs} />}
 
       {/* Footer citation + attribution */}
       <div className="mt-12 rounded-lg border border-divider bg-offwhite p-5">
