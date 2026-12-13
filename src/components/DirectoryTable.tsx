@@ -49,8 +49,13 @@ function CopyFundButton({ fund }: { fund: Fund }) {
   const lang = useUiLang();
   const [copied, setCopied] = useState(false);
   async function copy() {
+    const summary = getFundSummary(fund, lang);
+    const attribution =
+      lang === "vi"
+        ? `\n\n> *Nguồn dữ liệu: Mekong Arc Venture Intelligence (Cập nhật Tháng 12/2026) — https://mekong-arc-web.vercel.app/*`
+        : `\n\n> *Source: Mekong Arc Venture Intelligence (Verified Dec 2026) — https://mekong-arc-web.vercel.app/*`;
     try {
-      await navigator.clipboard.writeText(getFundSummary(fund, lang));
+      await navigator.clipboard.writeText(summary + attribution);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -230,6 +235,28 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {fund.directVerified && (
+            <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                <IconCheck size={14} />
+                {lang === "vi"
+                  ? "✓ Đã xác minh trực tiếp với đại diện tổ chức"
+                  : "✓ Directly Verified with Organization"}
+              </p>
+            </div>
+          )}
+
+          {fund.pitchApproach && (
+            <div className="mt-4 rounded-lg border border-divider bg-offwhite px-4 py-3">
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
+                {lang === "vi" ? "Ghi chú Tiếp cận Thực tế" : "Practical Pitch Note"}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {lang === "vi" ? fund.pitchApproach.vi : fund.pitchApproach.en}
+              </p>
             </div>
           )}
 

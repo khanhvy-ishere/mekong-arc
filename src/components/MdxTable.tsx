@@ -30,8 +30,13 @@ export function MdxTable({ children }: { children?: React.ReactNode }) {
   async function copy() {
     const table = document.querySelector(".prose table");
     if (!(table instanceof HTMLTableElement)) return;
+    const tableMarkdown = toGfmTable(table);
+    const attribution =
+      lang === "vi"
+        ? `\n\n> *Nguồn dữ liệu: Mekong Arc Venture Intelligence (Cập nhật Tháng 12/2026) — https://mekong-arc-web.vercel.app/*`
+        : `\n\n> *Source: Mekong Arc Venture Intelligence (Verified Dec 2026) — https://mekong-arc-web.vercel.app/*`;
     try {
-      await navigator.clipboard.writeText(toGfmTable(table));
+      await navigator.clipboard.writeText(tableMarkdown + attribution);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

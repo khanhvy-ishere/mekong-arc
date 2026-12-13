@@ -42,7 +42,12 @@
         "en": "Early-stage VC backing consumer and B2B technology startups capturing Vietnam's rising middle-class digital adoption."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "directVerified": true,
+      "pitchApproach": {
+        "vi": "Ưu tiên warm intro qua portfolio founder. Nộp hồ sơ qua form website, phản hồi trong 5-7 ngày làm việc.",
+        "en": "Warm intros via portfolio founders preferred. Submit via website form, response within 5-7 business days."
+      }
     },
     {
       "id": "touchstone-partners",
@@ -76,7 +81,12 @@
         "en": "Invests in high-impact tech across healthcare, climate/EV infrastructure, fintech, and enterprise productivity in Vietnam."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "directVerified": false,
+      "pitchApproach": {
+        "vi": "Chấp nhận cold email nhưng tỷ lệ phản hồi thấp. Kết nối qua sự kiện startup hoặc giới thiệu từ đối tác là cách hiệu quả nhất.",
+        "en": "Accepts cold emails but low response rate. Best approached via startup events or partner referrals."
+      }
     },
     {
       "id": "ascend-vietnam-ventures",
@@ -110,7 +120,12 @@
         "en": "Seed-focused Vietnam fund bridging local engineering talent with global follow-on capital for Series A."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "directVerified": true,
+      "pitchApproach": {
+        "vi": "Tham gia cohort định kỳ hàng quý. Startup giai đoạn Pre-Seed nên đăng ký sớm trước deadline 2 tuần.",
+        "en": "Quarterly cohort-based. Pre-Seed startups should register at least 2 weeks before deadline."
+      }
     },
     {
       "id": "thinkzone-ventures",

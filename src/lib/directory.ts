@@ -24,6 +24,11 @@ export interface Fund {
   /** Hybrid orgs that both run an acceleration program AND write cheques —
    *  surfaced in the directory table as an extra annotation. */
   operatingModel?: { vi: string; en: string };
+  /** True when a representative from the fund/incubator has confirmed the data
+   *  directly (not just public sources). */
+  directVerified?: boolean;
+  /** Practical note on how to approach/pitch this org (bilingual). */
+  pitchApproach?: { vi: string; en: string };
 }
 
 export interface DirectoryDataset {

@@ -229,6 +229,14 @@ export function QuickFundFilter({
           </span>
           <span className="flex items-center gap-3">
             <span className="text-slate-400">{t("dataVerified", lang)}</span>
+            <a
+              href="#newsletter"
+              className="inline-flex items-center gap-1 rounded border border-divider bg-offwhite px-2 py-1 text-[0.7rem] font-semibold text-royal transition hover:border-royal"
+            >
+              {lang === "vi"
+                ? "📧 Nhận file CSV / Notion đầy đủ qua Email"
+                : "📧 Get Full CSV / Notion Export via Email"}
+            </a>
             {hasActiveFilter && (
               <button
                 type="button"

@@ -6,6 +6,7 @@ import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBloc
 import { DataDisclaimer } from "@/components/DataDisclaimer";
 import { faqJsonLd } from "@/components/FaqBlock";
 import { DirectoryHeader, DirectoryFootnote } from "@/components/DirectoryHeader";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 export const metadata: Metadata = {
   title: "Vietnam VC Funds, Accelerators & Startup Support Directory",
@@ -82,6 +83,8 @@ export default function DirectoryPage() {
       <DataDisclaimer />
 
       <DirectoryFootnote />
+
+      <NewsletterSignup id="newsletter" />
 
       <DirectoryFaqBlock />
     </div>
