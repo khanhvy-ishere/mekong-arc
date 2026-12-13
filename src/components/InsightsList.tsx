@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { InsightMeta } from "@/lib/insights";
 import { CitationButton } from "@/components/CitationButton";
 import { InsightsFilter } from "@/components/InsightsFilter";
@@ -19,12 +20,41 @@ const CATEGORY_COLOR: Record<string, string> = {
 // Core research verticals get the large 2-column treatment on "All".
 const CORE_RESEARCH = new Set(["Investment Thesis", "Market Map"]);
 
-// Client wrapper: the server page passes the full memo list, this component
-// owns the category-pill filter state (works identically in VI and EN).
+// URL-driven filter state: ?category=<name> selects a pill (deep-linkable
+// from the header dropdown); changing a pill writes back to the URL so the
+// view stays shareable. Wrapped in Suspense by the server page (Next.js App
+// Router requirement for useSearchParams in static builds).
 export function InsightsList({ insights }: { insights: InsightMeta[] }) {
-  const [active, setActive] = useState("All");
+  return (
+    <Suspense fallback={null}>
+      <InsightsListInner insights={insights} />
+    </Suspense>
+  );
+}
 
+function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
   const categories = Array.from(new Set(insights.map((i) => i.category))).sort();
+  const active =
+    categoryParam && categories.includes(categoryParam)
+      ? categoryParam
+      : "All";
+  const setActive = useCallback(
+    (next: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (next === "All") params.delete("category");
+      else params.set("category", next);
+      const qs = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        qs ? `/insights?${qs}` : "/insights",
+      );
+    },
+    [searchParams],
+  );
+
   const counts = Object.fromEntries(
     categories.map((cat) => [
       cat,
