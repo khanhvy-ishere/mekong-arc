@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/config/site";
+import { directoryData, getAllFunds } from "@/lib/directory";
+import { QuickFundFilter } from "@/components/QuickFundFilter";
+
+export const metadata: Metadata = {
+  title: "VC Directory — Vietnam & SEA",
+  description:
+    "Filterable directory of 10 active Vietnam & Southeast Asia venture capital funds — stage, ticket size, sector, thesis and deck submission links. Verified 2026-12-13.",
+  alternates: { canonical: "/directory" },
+};
+
+function datasetJsonLd() {
+  const funds = getAllFunds();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        name: directoryData.metadata.datasetName,
+        description: `${directoryData.metadata.methodology}. ${directoryData.metadata.totalFunds} active funds verified ${directoryData.metadata.lastVerified}.`,
+        url: `${SITE_CONFIG.url}/directory`,
+        license: `${SITE_CONFIG.url}/about`,
+        creator: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+        dateModified: directoryData.metadata.lastVerified,
+        inLanguage: ["vi-VN", "en"],
+        variableMeasured: [
+          { "@type": "PropertyValue", name: "Ticket Size", unitText: "USD" },
+          { "@type": "PropertyValue", name: "Investment Stage" },
+          { "@type": "PropertyValue", name: "Sector Focus" },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "Vietnam & SEA Venture Capital Funds",
+        numberOfItems: funds.length,
+        itemListElement: funds.map((fund, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Organization",
+            name: fund.name,
+            url: fund.websiteUrl,
+            address: fund.offices.map((office) => ({
+              "@type": "PostalAddress",
+              addressLocality: office,
+            })),
+            description: fund.thesis.en,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+export default function DirectoryPage() {
+  const funds = getAllFunds();
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd()) }}
+      />
+
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson">
+        Zero-Friction Data
+      </p>
+      <h1 className="mt-2 font-display text-3xl font-bold text-midnight sm:text-4xl">
+        VC Directory — Vietnam &amp; SEA
+      </h1>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
+        {directoryData.metadata.totalFunds} active funds with verified ticket
+        sizes, stages, sectors and investment theses. Click any row to expand
+        the full thesis, notable portfolio and direct deck-submission link.
+        Semantic HTML tables — machine-readable and 1-click citable.
+      </p>
+
+      <div className="mt-8">
+        <QuickFundFilter funds={funds} />
+      </div>
+
+      <p className="mt-6 text-xs leading-relaxed text-slate-500">
+        Methodology: {directoryData.metadata.methodology}. Last verified{" "}
+        {directoryData.metadata.lastVerified}. Currency: USD. Cite as:{" "}
+        <em>
+          Mekong Arc VC Directory, verified {directoryData.metadata.lastVerified}{" "}
+          — {SITE_CONFIG.url}/directory
+        </em>
+        .
+      </p>
+    </div>
+  );
+}

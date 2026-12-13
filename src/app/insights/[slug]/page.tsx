@@ -1,0 +1,178 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { SITE_CONFIG } from "@/config/site";
+import { getAllInsights, getInsight, getTranslation } from "@/lib/insights";
+import { CitationButton } from "@/components/CitationButton";
+import { IconArrowUpRight } from "@/components/DualToneIcons";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
+}
+
+export async function generateStaticParams() {
+  return getAllInsights().map((insight) => ({ slug: insight.slug }));
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const { lang } = await searchParams;
+  const language = lang === "en" ? "en" : "vi";
+  const insight = getInsight(slug, language) ?? getInsight(slug, language === "vi" ? "en" : "vi");
+  if (!insight) return {};
+  return {
+    title: insight.title,
+    description: insight.summary,
+    alternates: { canonical: `/insights/${insight.slug}` },
+    openGraph: {
+      type: "article",
+      title: insight.title,
+      description: insight.summary,
+      publishedTime: insight.lastUpdated,
+      modifiedTime: insight.lastUpdated,
+    },
+  };
+}
+
+function articleJsonLd(
+  insight: NonNullable<ReturnType<typeof getInsight>>,
+  canonicalUrl: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AnalysisNewsArticle",
+    headline: insight.title,
+    description: insight.summary,
+    datePublished: insight.lastUpdated,
+    dateModified: insight.lastUpdated,
+    inLanguage: insight.language === "vi" ? "vi-VN" : "en",
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    about: insight.tags.map((tag) => ({
+      "@type": "Thing",
+      name: tag,
+    })),
+  };
+}
+
+export default async function InsightPage({ params, searchParams }: PageProps) {
+  const { slug } = await params;
+  const { lang } = await searchParams;
+
+  const language = lang === "en" ? "en" : "vi";
+  const insight =
+    getInsight(slug, language) ??
+    getInsight(slug, language === "vi" ? "en" : "vi");
+  if (!insight) notFound();
+
+  const translation = getTranslation(insight);
+  const canonicalUrl = `${SITE_CONFIG.url}/insights/${insight.slug}`;
+  const jsonLd = articleJsonLd(insight, canonicalUrl);
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Header */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded bg-offwhite px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-royal">
+          {insight.category}
+        </span>
+        <span className="rounded border border-divider px-1.5 py-0.5 text-[0.65rem] font-bold text-slate-500">
+          {insight.language.toUpperCase()}
+        </span>
+        {translation && (
+          <Link
+            href={`/insights/${translation.slug}?lang=${translation.language}`}
+            className="ml-auto inline-flex items-center gap-1 rounded border border-divider px-2.5 py-1 text-xs font-bold text-royal transition hover:border-royal"
+          >
+            Đọc bằng {translation.language === "vi" ? "tiếng Việt" : "English"}{" "}
+            <IconArrowUpRight size={12} />
+          </Link>
+        )}
+      </div>
+
+      <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-midnight sm:text-4xl">
+        {insight.title}
+      </h1>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-500">
+        <span>
+          {insight.readingTime} read · Updated{" "}
+          <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
+        </span>
+        <span aria-hidden>·</span>
+        <span>Source: Mekong Arc</span>
+        <CitationButton
+          title={insight.title}
+          url={canonicalUrl}
+          label="Cite Source"
+        />
+      </div>
+
+      {/* BLUF Executive Summary Box (mandatory) */}
+      <aside className="bluf-callout mt-8 rounded-r-lg p-5" aria-label="BLUF executive summary">
+        <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-crimson">
+          BLUF — Bottom Line Up Front
+        </p>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm font-medium leading-relaxed text-midnight">
+          {insight.bluf.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+        {insight.metrics.length > 0 && (
+          <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-divider pt-4 sm:grid-cols-3">
+            {insight.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-500">
+                  {metric.label}
+                </dt>
+                <dd className="mt-0.5 text-lg font-extrabold text-royal">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </aside>
+
+      {/* MDX body — prose typography */}
+      <div className="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-a:text-royal">
+        <MDXRemote source={insight.body} />
+      </div>
+
+      {/* Footer citation + attribution */}
+      <div className="mt-12 rounded-lg border border-divider bg-offwhite p-5">
+        <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          Attribution
+        </p>
+        <p className="mt-2 text-sm text-midnight">
+          Source: Mekong Arc, {new Date(insight.lastUpdated).toLocaleDateString("en-US", { month: "long", year: "numeric" })} — {insight.title}{" "}
+          {canonicalUrl}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <CitationButton title={insight.title} url={canonicalUrl} />
+        </div>
+      </div>
+    </div>
+  );
+}

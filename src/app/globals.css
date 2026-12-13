@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* 70% Light surfaces — reading & data */
+  --color-canvas: #ffffff;
+  --color-offwhite: #f8fafc;
+  --color-divider: #e2e8f0;
+
+  /* 30% Dark surfaces — institutional framing */
+  --color-midnight: #060b19;
+  --color-navy-glow: #0f1d42;
+  --color-royal: #1d4ed8;
+
+  /* Strategic accents */
+  --color-crimson: #be001c;
+  --color-sky: #38bdf8;
+  --color-sky-soft: #60a5fa;
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: #0f172a;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Midnight hero with royal navy radial glow + geometric step pattern */
+.hero-midnight {
+  background-color: var(--color-midnight);
+  background-image:
+    radial-gradient(
+      ellipse 80% 90% at 75% 10%,
+      rgba(15, 29, 66, 0.9) 0%,
+      rgba(29, 78, 216, 0.18) 45%,
+      transparent 75%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 46px,
+      rgba(56, 189, 248, 0.05) 46px,
+      rgba(56, 189, 248, 0.05) 47px
+    );
+}
+
+.arc-vector {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-sky) 0%,
+    var(--color-royal) 55%,
+    transparent 100%
+  );
+}
+
+/* BLUF executive summary callout */
+.bluf-callout {
+  border-left: 3px solid var(--color-crimson);
+  background: var(--color-offwhite);
+}
+
+/* Semantic data tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0.6rem 0.75rem;
+  background: var(--color-offwhite);
+}
+.data-table td {
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+}
+.data-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--color-offwhite) 55%, transparent);
+}
