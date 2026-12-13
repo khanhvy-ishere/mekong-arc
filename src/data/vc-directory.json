@@ -4,7 +4,7 @@
     "source": "Mekong Arc (Venture Intelligence)",
     "methodology": "Verified via official fund disclosures, portfolio filings, and Tier 1-2 ecosystem reports",
     "lastVerified": "2026-12-13",
-    "totalFunds": 10,
+    "totalFunds": 20,
     "currency": "USD"
   },
   "funds": [
@@ -195,6 +195,196 @@
       "thesis": {
         "vi": "Quỹ đầu tư Hàn Quốc hoạt động bền bỉ tại Việt Nam từ 2015, ưu tiên các mô hình chuyển đổi số SME và tiêu dùng nội địa.",
         "en": "Cross-border VC active in Vietnam since 2015, focusing on SME digitization and domestic consumer platforms."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "vinacapital-ventures",
+      "name": "VinaCapital Ventures",
+      "hq": "Vietnam",
+      "offices": ["Ho Chi Minh City"],
+      "stages": ["Seed", "Series A", "Series B+"],
+      "ticketSize": "$500K – $10M",
+      "checkMinUsd": 500000,
+      "checkMaxUsd": 10000000,
+      "sectors": ["Fintech", "B2B SaaS", "Agnostic"],
+      "notableVietnamPortfolio": ["Koina", "Wee Digital", "Dutycast", "FastGo"],
+      "websiteUrl": "https://vinacapital.com",
+      "submissionUrl": "https://vinacapital.com/ventures",
+      "thesis": {
+        "vi": "Ban đầu tư công nghệ của VinaCapital, hậu thuẫn các startup Việt tăng trưởng nhanh xây dựng hạ tầng số, fintech và mạng lưới logistics với lợi thế hệ sinh thái doanh nghiệp.",
+        "en": "Technology venture arm of VinaCapital backing high-growth Vietnamese startups building digital infrastructure, fintech, and logistics networks with enterprise ecosystem access."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "cyberagent-capital",
+      "name": "CyberAgent Capital",
+      "hq": "Vietnam",
+      "offices": ["Ho Chi Minh City"],
+      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "ticketSize": "$200K – $3M",
+      "checkMinUsd": 200000,
+      "checkMaxUsd": 3000000,
+      "sectors": ["Consumer", "B2B SaaS", "Fintech", "AI / DeepTech"],
+      "notableVietnamPortfolio": ["Tiki", "Foody", "Topica", "CleverAds"],
+      "websiteUrl": "https://www.cyberagentcapital.com",
+      "submissionUrl": "https://www.cyberagentcapital.com",
+      "thesis": {
+        "vi": "Ban đầu tư châu Á của CyberAgent Inc. hiện diện lâu dài tại TP.HCM, hỗ trợ startup internet, SaaS và AI giai đoạn sớm với nguồn lực xuyên biên giới Nhật Bản – Đông Nam Á.",
+        "en": "Asia-focused venture arm of CyberAgent Inc. with a long-standing Ho Chi Minh City presence, backing early-stage internet, SaaS, and AI startups with Japan-SEA cross-border support."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "500-global-southeast-asia",
+      "name": "500 Global (Southeast Asia)",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Pre-Seed", "Seed"],
+      "ticketSize": "$100K – $500K",
+      "checkMinUsd": 100000,
+      "checkMaxUsd": 500000,
+      "sectors": ["Agnostic", "AI / DeepTech", "B2B SaaS", "Consumer"],
+      "notableVietnamPortfolio": ["Sky Mavis", "ELSA Speak", "Trusting Social"],
+      "websiteUrl": "https://500.co",
+      "submissionUrl": "https://500.co/southeast-asia",
+      "thesis": {
+        "vi": "Quỹ đầu tư sớm toàn cầu với nhịp độ nhanh, tích cực hỗ trợ founder Việt Nam xây dựng sản phẩm phần mềm, AI và tiêu dùng có thể mở rộng ra thị trường khu vực và toàn cầu.",
+        "en": "High-velocity early-stage global venture firm actively backing Vietnamese founders building scalable software, AI, and consumer products for regional and global markets."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "jungle-ventures",
+      "name": "Jungle Ventures",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Series A", "Series B+"],
+      "ticketSize": "$3M – $15M",
+      "checkMinUsd": 3000000,
+      "checkMaxUsd": 15000000,
+      "sectors": ["Fintech", "B2B SaaS", "Consumer", "Agnostic"],
+      "notableVietnamPortfolio": ["KiotViet", "Dat Bike", "Timo"],
+      "websiteUrl": "https://www.jungle.vc",
+      "submissionUrl": "https://www.jungle.vc",
+      "thesis": {
+        "vi": "Quỹ đầu tư khu vực có trụ sở tại Singapore, đồng hành cùng các startup Đông Nam Á và Việt Nam định hình lại thị trường từ Series A đến giai đoạn tăng trưởng.",
+        "en": "Singapore-headquartered regional venture firm partnering with category-defining Southeast Asian and Vietnamese startups from Series A through growth stages."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "openspace-ventures",
+      "name": "Openspace Ventures",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Series A", "Series B+"],
+      "ticketSize": "$2M – $10M",
+      "checkMinUsd": 2000000,
+      "checkMaxUsd": 10000000,
+      "sectors": ["Fintech", "B2B SaaS", "Consumer"],
+      "notableVietnamPortfolio": ["Finhay", "Nano Technologies (VUI App)"],
+      "websiteUrl": "https://www.openspace.vc",
+      "submissionUrl": "https://www.openspace.vc",
+      "thesis": {
+        "vi": "Nhà đầu tư đa giai đoạn có kỷ luật tại Đông Nam Á, tập trung vào các công ty công nghệ B2B và tiêu dùng mang tính chuyển đổi với unit economics vững chắc.",
+        "en": "Disciplined multi-stage Southeast Asian investor focused on transformative B2B and consumer technology companies with strong unit economics and operational rigor."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "east-ventures",
+      "name": "East Ventures",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "ticketSize": "$250K – $5M",
+      "checkMinUsd": 250000,
+      "checkMaxUsd": 5000000,
+      "sectors": ["Agnostic", "AI / DeepTech", "B2B SaaS"],
+      "notableVietnamPortfolio": ["Traveloka", "MindX", "Ruangguru"],
+      "websiteUrl": "https://east.vc",
+      "submissionUrl": "https://east.vc",
+      "thesis": {
+        "vi": "Nhà đầu tư tiên phong không giới hạn lĩnh vực trên khắp Đông Nam Á, hậu thuẫn founder Việt Nam từ sớm đến tăng trưởng trong agri-fintech, edtech, ứng dụng AI và hạ tầng số.",
+        "en": "Sector-agnostic pioneer across Southeast Asia backing early-to-growth founders in Vietnam across agri-fintech, edtech, AI applications, and digital infrastructure."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "vertex-ventures-southeast-asia-india",
+      "name": "Vertex Ventures Southeast Asia & India",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Series A", "Series B+"],
+      "ticketSize": "$2M – $12M",
+      "checkMinUsd": 2000000,
+      "checkMaxUsd": 12000000,
+      "sectors": ["B2B SaaS", "Fintech", "AI / DeepTech", "Consumer"],
+      "notableVietnamPortfolio": ["Validus", "Nium", "PatSnap"],
+      "websiteUrl": "https://www.vertexventures.sg",
+      "submissionUrl": "https://www.vertexventures.sg",
+      "thesis": {
+        "vi": "Quỹ đầu tư khu vực nòng cốt thuộc mạng lưới Vertex của Temasek, đầu tư vào các công ty phần mềm doanh nghiệp, fintech và deep-tech tăng trưởng cao trên khắp Đông Nam Á.",
+        "en": "Anchor regional venture fund backed by Temasek's Vertex network, investing in high-growth enterprise software, fintech, and deep-tech leaders across SEA."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "earth-venture-capital",
+      "name": "Earth Venture Capital",
+      "hq": "Vietnam",
+      "offices": ["Ho Chi Minh City"],
+      "stages": ["Pre-Seed", "Seed"],
+      "ticketSize": "$200K – $1.5M",
+      "checkMinUsd": 200000,
+      "checkMaxUsd": 1500000,
+      "sectors": ["AI / DeepTech", "Agnostic"],
+      "notableVietnamPortfolio": ["Orbillion Bio"],
+      "websiteUrl": "https://www.earth.vc",
+      "submissionUrl": "https://www.earth.vc",
+      "thesis": {
+        "vi": "Quỹ đầu tư công nghệ khí hậu toàn cầu có cội rễ tại Việt Nam, hậu thuẫn founder giai đoạn sớm ứng dụng AI, năng lượng sạch và công nghệ khử các-bon trong công nghiệp.",
+        "en": "Vietnam-rooted global climate-tech venture fund backing early-stage founders leveraging AI, clean energy, and industrial decarbonization technologies."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "quest-ventures",
+      "name": "Quest Ventures",
+      "hq": "Singapore",
+      "offices": ["Singapore"],
+      "stages": ["Pre-Seed", "Seed"],
+      "ticketSize": "$150K – $1M",
+      "checkMinUsd": 150000,
+      "checkMaxUsd": 1000000,
+      "sectors": ["B2B SaaS", "Consumer", "AI / DeepTech", "Agnostic"],
+      "notableVietnamPortfolio": ["Carousell", "99.co", "ShopBack"],
+      "websiteUrl": "https://www.questventures.com",
+      "submissionUrl": "https://www.questventures.com",
+      "thesis": {
+        "vi": "Quỹ đầu tư hàng đầu châu Á, hỗ trợ các startup kinh tế số có khả năng mở rộng quy mô tại các thị trường Đông Nam Á mới nổi bao gồm Việt Nam.",
+        "en": "Top venture fund in Asia supporting scalable digital economy startups across emerging Southeast Asian markets including Vietnam."
+      },
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "mekong-capital",
+      "name": "Mekong Capital",
+      "hq": "Vietnam",
+      "offices": ["Ho Chi Minh City"],
+      "stages": ["Series B+"],
+      "ticketSize": "$10M – $35M",
+      "checkMinUsd": 10000000,
+      "checkMaxUsd": 35000000,
+      "sectors": ["Consumer", "Agnostic"],
+      "notableVietnamPortfolio": ["F88", "Pharmacity", "Pizza 4P's", "Gene Solutions"],
+      "websiteUrl": "https://www.mekongcapital.com",
+      "submissionUrl": "https://www.mekongcapital.com",
+      "thesis": {
+        "vi": "Nhà đầu tư tăng trưởng và giai đoạn muộn tiên phong tại Việt Nam, áp dụng đầu tư dựa trên tầm nhìn (Vision Driven Investing) để mở rộng các thương hiệu bán lẻ, y tế và công nghệ dẫn đầu thị trường.",
+        "en": "Vietnam's pioneering growth-equity and late-stage consumer investor applying Vision Driven Investing to scale market-leading retail, healthcare, and tech-enabled brands."
       },
       "lastVerified": "2026-12-13"
     }

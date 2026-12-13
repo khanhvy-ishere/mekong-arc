@@ -8,7 +8,7 @@ import { faqJsonLd } from "@/components/FaqBlock";
 export const metadata: Metadata = {
   title: "VC Directory — Vietnam & SEA",
   description:
-    "Filterable directory of 10 active Vietnam & Southeast Asia venture capital funds — stage, ticket size, sector, thesis and deck submission links. Verified 2026-12-13.",
+    "Filterable directory of 20 active Vietnam & Southeast Asia venture capital funds — stage, ticket size, sector, thesis and deck submission links. Verified 2026-12-13.",
   alternates: { canonical: "/directory" },
 };
 
