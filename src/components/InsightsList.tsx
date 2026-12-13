@@ -8,6 +8,7 @@ import { CitationButton } from "@/components/CitationButton";
 import { InsightsFilter } from "@/components/InsightsFilter";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
 import { SITE_CONFIG } from "@/config/site";
+import { formatMeta, t, useUiLang } from "@/lib/i18n";
 
 // Category color coding for the compact feed labels.
 const CATEGORY_COLOR: Record<string, string> = {
@@ -33,6 +34,7 @@ export function InsightsList({ insights }: { insights: InsightMeta[] }) {
 }
 
 function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
+  const lang = useUiLang();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
   const categories = Array.from(new Set(insights.map((i) => i.category))).sort();
@@ -71,13 +73,13 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
           categories={categories}
           active={active}
           counts={counts}
-          allLabel="Tất cả / All"
+          allLabel={t("allLabel", lang)}
           onChange={setActive}
         />
         {core.length > 0 && (
           <section className="mt-10" aria-label="Core research">
             <h2 className="flex items-center gap-3 text-[0.7rem] font-extrabold uppercase tracking-[0.2em] text-slate-500">
-              Core Research
+              {t("coreResearch", lang)}
               <span className="h-px flex-1 bg-divider" aria-hidden />
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -90,7 +92,7 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
         {feed.length > 0 && (
           <section className="mt-12" aria-label="Latest signals and post-mortems">
             <h2 className="flex items-center gap-3 text-[0.7rem] font-extrabold uppercase tracking-[0.2em] text-slate-500">
-              Latest Signals &amp; Post-Mortems
+              {t("latestSignals", lang)}
               <span className="h-px flex-1 bg-divider" aria-hidden />
             </h2>
             <div className="mt-5">
@@ -111,13 +113,13 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
         categories={categories}
         active={active}
         counts={counts}
-        allLabel="Tất cả / All"
+        allLabel={t("allLabel", lang)}
         onChange={setActive}
       />
       <div className="mt-8 space-y-5">
         {visible.length === 0 && (
           <p className="rounded border border-divider bg-offwhite px-4 py-8 text-center text-sm text-slate-500">
-            No memos in this category yet.
+            {t("noMemosCategory", lang)}
           </p>
         )}
         {visible.map((insight) => (
@@ -133,8 +135,7 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
                 VI / EN
               </span>
               <span className="num text-[0.7rem] font-semibold text-slate-400">
-                {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} · Updated{" "}
-                <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
+                {formatMeta(insight.readingTime, insight.lastUpdated, lang)}
               </span>
             </div>
             <h2 className="mt-3 font-display text-xl font-bold text-midnight">
@@ -160,7 +161,7 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
                 href={`/insights/${insight.slug}`}
                 className="inline-flex items-center gap-1 text-sm font-bold text-royal hover:underline"
               >
-                Read memo <IconArrowUpRight size={14} />
+                {t("readMemo", lang)} <IconArrowUpRight size={14} />
               </Link>
               <CitationButton
                 title={insight.title}
@@ -176,6 +177,7 @@ function InsightsListInner({ insights }: { insights: InsightMeta[] }) {
 
 // Large editorial card: title + summary + BLUF + keyMetrics box.
 function CoreResearchCard({ insight }: { insight: InsightMeta }) {
+  const lang = useUiLang();
   return (
     <article className="flex flex-col rounded-lg border border-divider bg-canvas p-6 shadow-sm transition hover:border-royal">
       <div className="flex flex-wrap items-center gap-2">
@@ -186,8 +188,7 @@ function CoreResearchCard({ insight }: { insight: InsightMeta }) {
           VI / EN
         </span>
         <span className="num text-[0.7rem] font-semibold text-slate-400">
-          {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} ·{" "}
-          <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
+          {formatMeta(insight.readingTime, insight.lastUpdated, lang)}
         </span>
       </div>
       <h3 className="mt-3 font-display text-2xl font-bold leading-snug text-midnight">
@@ -224,7 +225,7 @@ function CoreResearchCard({ insight }: { insight: InsightMeta }) {
           href={`/insights/${insight.slug}`}
           className="inline-flex items-center gap-1 text-sm font-bold text-royal hover:underline"
         >
-          Read memo <IconArrowUpRight size={14} />
+          {t("readMemo", lang)} <IconArrowUpRight size={14} />
         </Link>
         <CitationButton
           title={insight.title}
@@ -237,6 +238,7 @@ function CoreResearchCard({ insight }: { insight: InsightMeta }) {
 
 // Compact timeline row: date + color-coded category + title + 1-line summary.
 function FeedRow({ insight }: { insight: InsightMeta }) {
+  const lang = useUiLang();
   const color = CATEGORY_COLOR[insight.category] ?? "text-slate-500";
   return (
     <article className="group border-b border-divider py-4 first:border-t">
@@ -266,7 +268,8 @@ function FeedRow({ insight }: { insight: InsightMeta }) {
           </p>
         </div>
         <span className="num shrink-0 text-[0.65rem] font-semibold text-slate-400 sm:ml-auto">
-          {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")}
+          {insight.readingTime.replace(/\s*(read|đọc|phút đọc|min read)\s*$/i, "").trim()}
+          {lang === "vi" ? " phút đọc" : " min read"}
         </span>
       </div>
     </article>

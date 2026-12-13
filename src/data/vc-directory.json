@@ -816,7 +816,11 @@
         "en": "Vietnam's pioneering startup accelerator and early-stage venture firm (founded 2014) running a 12-week intensive cohort with 70+ investments across consumer, SaaS, and fintech."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "operatingModel": {
+        "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
+        "en": "Accelerator & Pre-Seed VC Fund"
+      }
     },
     {
       "id": "viisa",
@@ -851,7 +855,11 @@
         "en": "Corporate-backed acceleration program (FPT, Dragon Capital, Hanwha) offering a 3-month HCMC cohort, $100K+ technical credits, enterprise pilot access, and follow-on seed capital."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "operatingModel": {
+        "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
+        "en": "Accelerator & Pre-Seed VC Fund"
+      }
     },
     {
       "id": "dmz-vietnam",
@@ -886,7 +894,11 @@
         "en": "Part of the global DMZ network supporting early-stage tech founders in Vietnam with 1-on-1 mentorship, corporate pilot partnerships, and seed-stage capital up to $350K."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "operatingModel": {
+        "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
+        "en": "Accelerator & Pre-Seed VC Fund"
+      }
     },
     {
       "id": "bk-holdings-bk-fund",
@@ -917,7 +929,11 @@
         "en": "Technology transfer and incubation arm of Hanoi University of Science and Technology (HUST) operating Lab2Market, BK Fund Accelerator, and the Vietnam-Japan Incubation Program."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "operatingModel": {
+        "vi": "Vườn Ưươm & Quỹ Vốn hạt nhân Spin-Off",
+        "en": "Incubator & Spin-Off Seed Fund"
+      }
     },
     {
       "id": "shtp-ic",

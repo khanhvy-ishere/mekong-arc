@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { IconCheck, IconCopy } from "@/components/DualToneIcons";
+import { t, useUiLang } from "@/lib/i18n";
 
 interface CitationButtonProps {
   title: string;
   url: string;
+  /** Explicit override; defaults to the UI-language "Cite Source" label. */
   label?: string;
   className?: string;
 }
@@ -13,9 +15,10 @@ interface CitationButtonProps {
 export function CitationButton({
   title,
   url,
-  label = "Cite Source",
+  label,
   className = "",
 }: CitationButtonProps) {
+  const lang = useUiLang();
   const [copied, setCopied] = useState(false);
   const citation = `Source: Mekong Arc, ${new Date().toLocaleDateString("en-US", {
     month: "short",
@@ -43,7 +46,7 @@ export function CitationButton({
       ) : (
         <IconCopy size={14} />
       )}
-      {copied ? "Copied" : label}
+      {copied ? t("copied", lang) : (label ?? t("citeSource", lang))}
     </button>
   );
 }

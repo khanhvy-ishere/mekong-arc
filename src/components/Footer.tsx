@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { Logo } from "@/components/Logo";
+import { FooterLangText } from "@/components/FooterLangText";
 
 export function Footer() {
   return (
@@ -36,8 +37,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <a href="/llms.txt" className="text-slate-300 hover:text-white">
-                llms.txt (AI-readable)
+              <a
+                href="/llms.txt"
+                className="text-[0.7rem] text-slate-500 hover:text-white"
+              >
+                llms.txt
               </a>
             </li>
           </ul>
@@ -88,10 +92,7 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
             reserved.
           </p>
-          <p>
-            Bilingual VI / EN research hub · Static-generated for humans &
-            AI crawlers.
-          </p>
+          <FooterLangText />
         </div>
       </div>
     </footer>

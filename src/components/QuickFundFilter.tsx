@@ -1,38 +1,55 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { Fund } from "@/lib/directory";
 import { STAGES, SECTORS, HQ_LOCATIONS } from "@/config/site";
 import { DirectoryTable } from "@/components/DirectoryTable";
 import { IconSearch } from "@/components/DualToneIcons";
+import { HybridModelBadge } from "@/components/HybridModelBadge";
+import { t, useUiLang, type UiCopyKey } from "@/lib/i18n";
 
 // Display grouping for the directory sections — keyed by organizationType.
 const GROUPS: {
   key: Fund["organizationType"];
-  label: string;
-  hint: string;
+  labelKey: UiCopyKey;
+  hintKey: UiCopyKey;
 }[] = [
   {
     key: "VC Fund",
-    label: "Venture Capital Funds",
-    hint: "Investment funds writing checks across Vietnam & SEA",
+    labelKey: "groupVcFunds",
+    hintKey: "groupVcFundsHint",
   },
   {
     key: "Incubator / Accelerator",
-    label: "Incubators & Accelerators",
-    hint: "Programs building founders — grants, cohorts, pilots",
+    labelKey: "groupIncubators",
+    hintKey: "groupIncubatorsHint",
   },
   {
     key: "Ecosystem Support Fund",
-    label: "Ecosystem Support",
-    hint: "Non-profit & public-private readiness programs",
+    labelKey: "groupEcosystem",
+    hintKey: "groupEcosystemHint",
   },
 ];
 
 interface QuickFundFilterProps {
   funds: Fund[];
+  /** Compact homepage preview: first 8 rows only, no pill filters, with a
+   *  CTA to the full directory. */
   compact?: boolean;
+  previewCount?: number;
 }
+
+const PREVIEW_ORDER = [
+  "vsv-capital",
+  "do-ventures",
+  "thinkzone-ventures",
+  "vinacapital-ventures",
+  "monks-hill-ventures",
+  "golden-gate-ventures",
+  "antler-vietnam",
+  "mekong-capital",
+] as const;
 
 function PillGroup({
   label,
@@ -72,7 +89,12 @@ function PillGroup({
   );
 }
 
-export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps) {
+export function QuickFundFilter({
+  funds,
+  compact = false,
+  previewCount = 8,
+}: QuickFundFilterProps) {
+  const lang = useUiLang();
   const [keyword, setKeyword] = useState("");
   const [stages, setStages] = useState<string[]>([]);
   const [sectors, setSectors] = useState<string[]>([]);
@@ -113,72 +135,116 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
 
   const hasActiveFilter = keyword || stages.length || sectors.length || hqs.length > 0;
 
+  const clearAll = () => {
+    setKeyword("");
+    setStages([]);
+    setSectors([]);
+    setHqs([]);
+  };
+
+  // Compact preview: a fixed set of representative orgs, one flat table.
+  if (compact) {
+    const byId = new Map(funds.map((f) => [f.id, f]));
+    const preview = PREVIEW_ORDER.map((id) => byId.get(id)).filter(
+      (f): f is Fund => f !== undefined,
+    );
+    const rows = (preview.length > 0 ? preview : funds).slice(0, previewCount);
+
+    return (
+      <div className="rounded-lg border border-divider bg-canvas shadow-sm">
+        <div className="border-b border-divider px-4 py-3">
+          <h2 className="font-display text-base font-bold text-midnight">
+            {t("groupVcFunds", lang)}
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500">
+            {t("directoryPreviewNote", lang)}
+          </p>
+        </div>
+        <DirectoryTable funds={rows} />
+        <div className="border-t border-divider px-4 py-3 text-center">
+          <Link
+            href="/directory"
+            className="text-sm font-bold text-royal transition hover:underline"
+          >
+            {t("viewAllOrganizations", lang).replace("{total}", String(funds.length))}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const visibleGroups = GROUPS.filter((g) =>
     filtered.some((f) => f.organizationType === g.key),
   );
 
   return (
     <div className="rounded-lg border border-divider bg-canvas shadow-sm">
-      <div className="flex items-center gap-2 border-b border-divider px-4 py-3">
-        <IconSearch size={18} />
+      <div className="flex items-center gap-2.5 rounded-t-lg border border-b-0 border-divider bg-canvas px-4 py-3 transition focus-within:border-royal focus-within:ring-2 focus-within:ring-royal/20">
+        <IconSearch size={18} className="shrink-0 text-slate-600" />
         <label htmlFor="fund-search" className="sr-only">
-          Search VC funds
+          {t("searchFund", lang)}
         </label>
         <input
           id="fund-search"
           type="search"
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
-          placeholder="Tìm quỹ / search funds — name, sector, portfolio…"
-          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+          placeholder={t("searchPlaceholder", lang)}
+          className="w-full bg-transparent text-sm font-medium text-midnight outline-none placeholder:text-slate-500"
         />
         {hasActiveFilter && (
           <button
             type="button"
-            onClick={() => {
-              setKeyword("");
-              setStages([]);
-              setSectors([]);
-              setHqs([]);
-            }}
+            onClick={clearAll}
             className="shrink-0 text-xs font-semibold text-crimson hover:underline"
           >
-            Clear all
+            {t("clearAll", lang)}
           </button>
         )}
       </div>
-      <div className={`flex flex-col gap-3 px-4 py-3 ${compact ? "" : "sm:flex-row sm:flex-wrap"}`}>
+      <div className="flex flex-col gap-3 border-x border-divider px-4 py-3 sm:flex-row sm:flex-wrap">
         <PillGroup
-          label="Stage"
+          label={t("stage", lang)}
           options={STAGES}
           active={stages}
           onToggle={toggle(stages, setStages)}
         />
         <PillGroup
-          label="Sector"
+          label={t("sector", lang)}
           options={SECTORS}
           active={sectors}
           onToggle={toggle(sectors, setSectors)}
         />
         <PillGroup
-          label="HQ"
+          label={t("headquarters", lang)}
           options={HQ_LOCATIONS}
           active={hqs}
           onToggle={toggle(hqs, setHqs)}
         />
       </div>
-      <div className="border-t border-divider">
-        <div className="flex items-center justify-between px-4 py-2 text-xs font-semibold text-slate-500">
+      <div className="rounded-b-lg border border-divider">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-divider px-4 py-2 text-xs font-semibold text-slate-500">
           <span>
-            {filtered.length} / {funds.length} organizations
+            {t("showingOf", lang)
+              .replace("{shown}", String(filtered.length))
+              .replace("{total}", String(funds.length))}
           </span>
-          <span className="text-slate-400">
-            Data verified 2026-12-13 · USD
+          <span className="flex items-center gap-3">
+            <span className="text-slate-400">{t("dataVerified", lang)}</span>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={clearAll}
+                className="font-semibold text-crimson hover:underline"
+              >
+                {t("clearAll", lang)}
+              </button>
+            )}
           </span>
         </div>
 
         {visibleGroups.length === 0 && (
-          <DirectoryTable funds={[]} />
+          <DirectoryTable funds={[]} bare />
         )}
 
         {visibleGroups.map((group, gi) => {
@@ -189,18 +255,25 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
             <section
               key={group.key}
               className={gi > 0 ? "border-t border-divider" : ""}
-              aria-label={group.label}
+              aria-label={t(group.labelKey, lang)}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-1 pt-4">
                 <h3 className="font-display text-base font-bold text-midnight">
-                  {group.label}
+                  {t(group.labelKey, lang)}
                   <span className="ml-2 align-middle text-xs font-semibold text-slate-400">
                     {groupFunds.length}
                   </span>
                 </h3>
-                <p className="text-[0.7rem] text-slate-500">{group.hint}</p>
+                {group.key === "Incubator / Accelerator" && (
+                  <HybridModelBadge />
+                )}
+                <p className="text-[0.7rem] text-slate-500">
+                  {t(group.hintKey, lang)}
+                </p>
               </div>
-              <DirectoryTable funds={groupFunds} bare />
+              {/* Caption appears once per page — only the first group's
+                  table renders it; siblings set hideCaption. */}
+              <DirectoryTable funds={groupFunds} bare hideCaption={gi > 0} />
             </section>
           );
         })}

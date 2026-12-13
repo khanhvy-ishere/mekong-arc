@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconCheck, IconCopy } from "@/components/DualToneIcons";
+import { t, useUiLang } from "@/lib/i18n";
 
 function toGfmTable(table: HTMLTableElement): string {
   const rows = Array.from(table.querySelectorAll("tr")).map((tr) =>
@@ -23,6 +24,7 @@ function toGfmTable(table: HTMLTableElement): string {
 // feeds its inner markup (thead/tbody/tr/th/td) as children — so the
 // component must render a real <table> itself and pass children through.
 export function MdxTable({ children }: { children?: React.ReactNode }) {
+  const lang = useUiLang();
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -42,12 +44,12 @@ export function MdxTable({ children }: { children?: React.ReactNode }) {
       <button
         type="button"
         onClick={copy}
-        aria-label="Copy table as Markdown"
-        title="Copy Table (Markdown)"
+        aria-label={t("copyTableAria", lang)}
+        title={t("copyTableMarkdown", lang)}
         className="mdx-table-copy"
       >
         {copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
-        {copied ? "Copied" : "Copy Table (Markdown)"}
+        {copied ? t("copied", lang) : t("copyTableMarkdown", lang)}
       </button>
       <div className="mdx-table-scroller">
         <table>{children}</table>

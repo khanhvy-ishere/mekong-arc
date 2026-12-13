@@ -92,8 +92,15 @@ export default function DirectoryPage() {
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
         Verified ticket sizes, stages, sectors and investment theses across all
         {taxonomy.total} organizations. Click any row to expand the full
-        thesis, notable portfolio and direct deck-submission link. Semantic
-        HTML tables — machine-readable and 1-click citable.
+        thesis, notable portfolio and direct deck-submission link.
+      </p>
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500">
+        Classification note: some organizations are hybrid — they run
+        acceleration / incubation programs <em>and</em> write cheques. These
+        carry an{" "}
+        <span className="font-semibold text-midnight">operating-model</span>{" "}
+        annotation under their type badge (e.g. VSV Capital, VIISA, DMZ
+        Vietnam, BK Fund).
       </p>
 
       <div className="mt-8">

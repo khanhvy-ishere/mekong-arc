@@ -12,6 +12,7 @@ import {
   getTranslation,
 } from "@/lib/insights";
 import { CitationButton } from "@/components/CitationButton";
+import { MemoMeta } from "@/components/MemoMeta";
 import { FaqBlock, faqJsonLd } from "@/components/FaqBlock";
 import { StickyToc } from "@/components/StickyToc";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
@@ -143,17 +144,13 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
         {insight.title}
       </h1>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-500">
-        <span className="num">
-          {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} · Updated{" "}
-          <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
-        </span>
+        <MemoMeta
+          readingTime={insight.readingTime}
+          lastUpdated={insight.lastUpdated}
+        />
         <span aria-hidden>·</span>
         <span>Source: Mekong Arc</span>
-        <CitationButton
-          title={insight.title}
-          url={canonicalUrl}
-          label="Cite Source"
-        />
+        <CitationButton title={insight.title} url={canonicalUrl} />
       </div>
 
       {/* BLUF Executive Summary Box (mandatory) */}

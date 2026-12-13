@@ -21,6 +21,9 @@ export interface Fund {
   thesis: FundThesis;
   lastVerified: string;
   organizationType: "VC Fund" | "Incubator / Accelerator" | "Ecosystem Support Fund";
+  /** Hybrid orgs that both run an acceleration program AND write cheques —
+   *  surfaced in the directory table as an extra annotation. */
+  operatingModel?: { vi: string; en: string };
 }
 
 export interface DirectoryDataset {

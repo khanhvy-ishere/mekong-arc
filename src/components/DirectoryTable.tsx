@@ -11,18 +11,23 @@ import {
   IconCopy,
 } from "@/components/DualToneIcons";
 import { DataDisclaimer } from "@/components/DataDisclaimer";
+import { t, useUiLang } from "@/lib/i18n";
 
 // Month names are hand-rolled instead of toLocaleDateString("en-US") because
 // Node's small-icu builds fall back to other locales for English formatting.
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function formatVerified(iso: string): string {
+// EN: "Verified: Dec 2026". VI: "Xác minh: Tháng 12/2026" — the label itself
+// comes from the copy table, the date format is language-aware here.
+function formatVerified(iso: string, lang: "vi" | "en"): string {
   const m = /^(\d{4})-(\d{2})/.exec(iso);
   if (!m) return iso;
+  if (lang === "vi") return `${Number(m[2])}/${m[1]}`;
   return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
 function SuggestUpdateButton({ fund }: { fund?: Fund }) {
+  const lang = useUiLang();
   const subject = encodeURIComponent(
     `[Mekong Arc Data Update] - ${fund ? fund.name : "VC Directory"}`,
   );
@@ -35,16 +40,17 @@ function SuggestUpdateButton({ fund }: { fund?: Fund }) {
       onClick={(e) => e.stopPropagation()}
       className="inline-flex items-center gap-1 rounded border border-divider bg-offwhite px-2 py-1 text-[0.7rem] font-semibold text-midnight transition hover:border-royal hover:text-royal"
     >
-      Suggest Data Update
+      {t("suggestDataUpdate", lang)}
     </a>
   );
 }
 
 function CopyFundButton({ fund }: { fund: Fund }) {
+  const lang = useUiLang();
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(getFundSummary(fund));
+      await navigator.clipboard.writeText(getFundSummary(fund, lang));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -61,7 +67,7 @@ function CopyFundButton({ fund }: { fund: Fund }) {
       className="inline-flex items-center gap-1 rounded border border-divider bg-offwhite px-2 py-1 text-[0.7rem] font-semibold text-midnight transition hover:border-royal hover:text-royal"
     >
       {copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
-      {copied ? "Copied" : "Copy Fund Summary"}
+      {copied ? t("copied", lang) : t("copyFundSummary", lang)}
     </button>
   );
 }
@@ -77,28 +83,31 @@ const TYPE_STYLE: Record<Fund["organizationType"], string> = {
 const AI_SECTOR_HINTS = ["ai", "artificial intelligence", "deep tech", "deep-tech", "deeptech", "technology"];
 const EARLY_STAGE_HINTS = ["pre-seed", "seed"];
 
-function recommendedMemos(fund: Fund): { slug: string; title: string; reason: string }[] {
-  const recs: { slug: string; title: string; reason: string }[] = [];
+function recommendedMemos(fund: Fund): { slug: string; title: string; reasonVi: string; reasonEn: string }[] {
+  const recs: { slug: string; title: string; reasonVi: string; reasonEn: string }[] = [];
   const sectors = fund.sectors.map((s) => s.toLowerCase());
   const stages = fund.stages.map((s) => s.toLowerCase());
   if (sectors.some((s) => AI_SECTOR_HINTS.some((hint) => s.includes(hint)))) {
     recs.push({
       slug: "ai-applications-vietnam-thesis",
       title: "AI Applications in Vietnam: Investment Thesis",
-      reason: "Phù hợp với luận điểm đầu tư AI/DeepTech",
+      reasonVi: "Phù hợp với luận điểm đầu tư AI/DeepTech",
+      reasonEn: "Matches the AI/DeepTech investment thesis",
     });
   }
   if (stages.some((s) => EARLY_STAGE_HINTS.some((hint) => s.includes(hint)))) {
     recs.push({
       slug: "vietnam-seed-capital-map",
       title: "Vietnam Seed Capital Map",
-      reason: "Bức tranh vốn Pre-Seed/Seed tại Việt Nam",
+      reasonVi: "Bức tranh vốn Pre-Seed/Seed tại Việt Nam",
+      reasonEn: "Vietnam Pre-Seed/Seed capital landscape",
     });
   }
   return recs;
 }
 
 function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void }) {
+  const lang = useUiLang();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -132,10 +141,16 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
             >
               {fund.organizationType}
             </span>
+            {fund.operatingModel && (
+              <p className="mt-1 text-[0.7rem] font-semibold italic text-slate-500">
+                {lang === "vi" ? fund.operatingModel.vi : fund.operatingModel.en}
+              </p>
+            )}
             <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-midnight">
               {fund.name}
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
+              <span className="font-semibold">{t("headquarters", lang)}:</span>{" "}
               {fund.hq}
               {fund.offices.length > 0 && ` · ${fund.offices.join(" · ")}`}
             </p>
@@ -143,7 +158,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close profile"
+            aria-label={t("closeProfile", lang)}
             className="shrink-0 rounded-full border border-divider px-2.5 py-1 text-sm font-bold text-slate-500 transition hover:border-crimson hover:text-crimson"
           >
             ✕
@@ -154,25 +169,25 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <div>
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
-                Ticket Size
+                {t("ticketSize", lang)}
               </dt>
               <dd className="num mt-0.5 font-semibold text-royal">{fund.ticketSize}</dd>
             </div>
             <div>
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
-                Stages
+                {t("stages", lang)}
               </dt>
               <dd className="mt-0.5 text-slate-700">{fund.stages.join(" · ")}</dd>
             </div>
             <div className="col-span-2">
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
-                Sectors
+                {t("sectors", lang)}
               </dt>
               <dd className="mt-0.5 text-slate-700">{fund.sectors.join(" · ")}</dd>
             </div>
             <div className="col-span-2">
               <dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
-                Notable Portfolio
+                {t("notablePortfolio", lang)}
               </dt>
               <dd className="mt-0.5 text-slate-700">
                 {fund.notableVietnamPortfolio.join(" · ")}
@@ -181,7 +196,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           </dl>
 
           <h4 className="mt-5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
-            Investment Thesis
+            {t("investmentThesis", lang)}
           </h4>
           <p className="mt-1 text-sm leading-relaxed text-midnight">{fund.thesis.vi}</p>
           <p className="mt-1.5 text-sm italic leading-relaxed text-slate-600">
@@ -191,7 +206,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           {recommendedMemos(fund).length > 0 && (
             <div className="mt-5 rounded-lg border border-royal/25 bg-royal/5 p-4">
               <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-royal">
-                Đọc thêm / Related Research
+                {t("relatedResearch", lang)}
               </p>
               <ul className="mt-2.5 space-y-2">
                 {recommendedMemos(fund).map((memo) => (
@@ -209,7 +224,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
                         />
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500">
-                        {memo.reason}
+                        {lang === "vi" ? memo.reasonVi : memo.reasonEn}
                       </span>
                     </Link>
                   </li>
@@ -228,7 +243,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded bg-crimson px-3 py-2 text-xs font-bold text-white transition hover:bg-[#9d0017]"
           >
-            Submit Deck <IconArrowUpRight size={13} />
+            {t("submitDeck", lang)} <IconArrowUpRight size={13} />
           </a>
           <a
             href={fund.websiteUrl}
@@ -236,12 +251,12 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded border border-divider bg-canvas px-3 py-2 text-xs font-semibold text-royal transition hover:border-royal"
           >
-            Website <IconArrowUpRight size={12} />
+            {t("website", lang)} <IconArrowUpRight size={12} />
           </a>
           <CopyFundButton fund={fund} />
           <SuggestUpdateButton fund={fund} />
           <span className="num ml-auto text-[0.65rem] text-slate-400">
-            Verified {formatVerified(fund.lastVerified)}
+            {t("verifiedLabel", lang)} {formatVerified(fund.lastVerified, lang)}
           </span>
         </div>
       </div>
@@ -254,16 +269,19 @@ interface DirectoryTableProps {
   /** Hide the repeated table header + suggest-update bar (used when the
    *  parent renders several grouped tables in one panel). */
   bare?: boolean;
+  /** Omit the screen-reader caption (used when a sibling table already
+   *  provides it — the caption must appear only once per page view). */
+  hideCaption?: boolean;
 }
 
-export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
+export function DirectoryTable({ funds, bare = false, hideCaption = false }: DirectoryTableProps) {
+  const lang = useUiLang();
   const [profileId, setProfileId] = useState<string | null>(null);
 
   if (funds.length === 0) {
     return (
       <p className="px-4 py-10 text-center text-sm text-slate-500">
-        No organizations match your filters. Try removing a filter or clearing
-        the keyword.
+        {t("noResults", lang)}
       </p>
     );
   }
@@ -274,22 +292,20 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
     <>
       <div className="overflow-x-auto">
         <table className="data-table">
-          <caption className="sr-only">
-            Vietnam & SEA venture capital fund directory — filterable by
-            keyword, stage, sector, organization type and headquarters. Click
-            an organization name to open its profile.
-          </caption>
+          {!hideCaption && (
+            <caption className="sr-only">{t("tableCaption", lang)}</caption>
+          )}
           {!bare && (
             <thead>
               <tr>
-                <th scope="col">Organization</th>
-                <th scope="col">Type</th>
-                <th scope="col">HQ</th>
-                <th scope="col">Ticket</th>
-                <th scope="col">Sectors</th>
-                <th scope="col">Verified</th>
+                <th scope="col">{t("thOrganization", lang)}</th>
+                <th scope="col">{t("thType", lang)}</th>
+                <th scope="col">{t("thHeadquarters", lang)}</th>
+                <th scope="col">{t("thTicket", lang)}</th>
+                <th scope="col">{t("thSectors", lang)}</th>
+                <th scope="col">{t("thVerified", lang)}</th>
                 <th scope="col">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions", lang)}</span>
                 </th>
               </tr>
             </thead>
@@ -301,7 +317,7 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
                   <button
                     type="button"
                     onClick={() => setProfileId(fund.id)}
-                    title={`View ${fund.name} profile`}
+                    title={`${t("viewProfile", lang)} ${fund.name}`}
                     className="text-left underline decoration-divider decoration-2 underline-offset-4 transition hover:text-royal hover:decoration-royal"
                   >
                     {fund.name}
@@ -313,6 +329,13 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
                   >
                     {fund.organizationType}
                   </span>
+                  {fund.operatingModel && (
+                    <span className="mt-1 block whitespace-normal text-[0.65rem] font-medium italic leading-snug text-slate-500">
+                      {lang === "vi"
+                        ? fund.operatingModel.vi
+                        : fund.operatingModel.en}
+                    </span>
+                  )}
                 </td>
                 <td className="whitespace-nowrap text-slate-600">{fund.hq}</td>
                 <td className="num whitespace-nowrap font-semibold text-royal">
@@ -324,7 +347,7 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
                     className="num inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700"
                     title={`Last verified: ${fund.lastVerified}`}
                   >
-                    {`Verified: ${formatVerified(fund.lastVerified)}`}
+                    {`${t("verifiedLabel", lang)}: ${formatVerified(fund.lastVerified, lang)}`}
                   </span>
                 </td>
                 <td className="whitespace-nowrap text-right">
@@ -335,7 +358,7 @@ export function DirectoryTable({ funds, bare = false }: DirectoryTableProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 rounded border border-divider px-2 py-1 text-[0.7rem] font-semibold text-royal transition hover:border-royal"
                     >
-                      Website <IconArrowUpRight size={12} />
+                      {t("website", lang)} <IconArrowUpRight size={12} />
                     </a>
                     <SuggestUpdateButton fund={fund} />
                   </div>
