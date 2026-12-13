@@ -2,9 +2,32 @@
 
 import { useMemo, useState } from "react";
 import type { Fund } from "@/lib/directory";
-import { STAGES, SECTORS, HQ_LOCATIONS, ORG_TYPES } from "@/config/site";
+import { STAGES, SECTORS, HQ_LOCATIONS } from "@/config/site";
 import { DirectoryTable } from "@/components/DirectoryTable";
 import { IconSearch } from "@/components/DualToneIcons";
+
+// Display grouping for the directory sections — keyed by organizationType.
+const GROUPS: {
+  key: Fund["organizationType"];
+  label: string;
+  hint: string;
+}[] = [
+  {
+    key: "VC Fund",
+    label: "Venture Capital Funds",
+    hint: "Investment funds writing checks across Vietnam & SEA",
+  },
+  {
+    key: "Incubator / Accelerator",
+    label: "Incubators & Accelerators",
+    hint: "Programs building founders — grants, cohorts, pilots",
+  },
+  {
+    key: "Ecosystem Support Fund",
+    label: "Ecosystem Support",
+    hint: "Non-profit & public-private readiness programs",
+  },
+];
 
 interface QuickFundFilterProps {
   funds: Fund[];
@@ -54,7 +77,6 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
   const [stages, setStages] = useState<string[]>([]);
   const [sectors, setSectors] = useState<string[]>([]);
   const [hqs, setHqs] = useState<string[]>([]);
-  const [orgTypes, setOrgTypes] = useState<string[]>([]);
 
   const toggle = (list: string[], setList: (v: string[]) => void) => (
     value: string,
@@ -71,8 +93,6 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
       if (sectors.length && !fund.sectors.some((s) => sectors.includes(s)))
         return false;
       if (hqs.length && !hqs.includes(fund.hq)) return false;
-      if (orgTypes.length && !orgTypes.includes(fund.organizationType))
-        return false;
       if (kw) {
         const haystack = [
           fund.name,
@@ -89,10 +109,13 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
       }
       return true;
     });
-  }, [funds, keyword, stages, sectors, hqs, orgTypes]);
+  }, [funds, keyword, stages, sectors, hqs]);
 
-  const hasActiveFilter =
-    keyword || stages.length || sectors.length || hqs.length || orgTypes.length > 0;
+  const hasActiveFilter = keyword || stages.length || sectors.length || hqs.length > 0;
+
+  const visibleGroups = GROUPS.filter((g) =>
+    filtered.some((f) => f.organizationType === g.key),
+  );
 
   return (
     <div className="rounded-lg border border-divider bg-canvas shadow-sm">
@@ -117,7 +140,6 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
               setStages([]);
               setSectors([]);
               setHqs([]);
-              setOrgTypes([]);
             }}
             className="shrink-0 text-xs font-semibold text-crimson hover:underline"
           >
@@ -144,23 +166,44 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
           active={hqs}
           onToggle={toggle(hqs, setHqs)}
         />
-        <PillGroup
-          label="Type"
-          options={ORG_TYPES}
-          active={orgTypes}
-          onToggle={toggle(orgTypes, setOrgTypes)}
-        />
       </div>
       <div className="border-t border-divider">
         <div className="flex items-center justify-between px-4 py-2 text-xs font-semibold text-slate-500">
           <span>
-            {filtered.length} / {funds.length} funds
+            {filtered.length} / {funds.length} organizations
           </span>
           <span className="text-slate-400">
             Data verified 2026-12-13 · USD
           </span>
         </div>
-        <DirectoryTable funds={filtered} />
+
+        {visibleGroups.length === 0 && (
+          <DirectoryTable funds={[]} />
+        )}
+
+        {visibleGroups.map((group, gi) => {
+          const groupFunds = filtered.filter(
+            (f) => f.organizationType === group.key,
+          );
+          return (
+            <section
+              key={group.key}
+              className={gi > 0 ? "border-t border-divider" : ""}
+              aria-label={group.label}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-1 pt-4">
+                <h3 className="font-display text-base font-bold text-midnight">
+                  {group.label}
+                  <span className="ml-2 align-middle text-xs font-semibold text-slate-400">
+                    {groupFunds.length}
+                  </span>
+                </h3>
+                <p className="text-[0.7rem] text-slate-500">{group.hint}</p>
+              </div>
+              <DirectoryTable funds={groupFunds} bare />
+            </section>
+          );
+        })}
       </div>
     </div>
   );
