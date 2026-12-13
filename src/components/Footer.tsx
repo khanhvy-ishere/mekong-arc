@@ -1,7 +1,13 @@
-import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { Logo } from "@/components/Logo";
-import { FooterText, FooterTagline, FooterPrivacyLink } from "@/components/FooterLangText";
+import {
+  FooterText,
+  FooterTagline,
+  FooterPrivacyLink,
+  FooterNavLinks,
+  FooterNavigateHeader,
+  FooterConnectHeader,
+} from "@/components/FooterLangText";
 
 export function Footer() {
   return (
@@ -15,24 +21,10 @@ export function Footer() {
         </div>
         <div>
           <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-sky">
-            Navigate
+            <FooterNavigateHeader />
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <Link href="/insights" className="text-slate-300 hover:text-white">
-                Insights & Memos
-              </Link>
-            </li>
-            <li>
-              <Link href="/directory" className="text-slate-300 hover:text-white">
-                VC Directory
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="text-slate-300 hover:text-white">
-                Research Methodology
-              </Link>
-            </li>
+            <FooterNavLinks />
             <li>
               <FooterPrivacyLink />
             </li>
@@ -48,7 +40,7 @@ export function Footer() {
         </div>
         <div>
           <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-sky">
-            Connect
+            <FooterConnectHeader />
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
             {SITE_CONFIG.substackUrl && (

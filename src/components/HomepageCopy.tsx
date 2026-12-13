@@ -22,15 +22,17 @@ export function Hero() {
         {t("heroSubheadline", lang)}
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-3">
+        {/* Primary CTA: high contrast filled button */}
         <Link
           href="/directory"
-          className="inline-flex items-center gap-1.5 rounded bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#9d0017]"
+          className="inline-flex items-center gap-1.5 rounded bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800"
         >
           {t("heroCtaPrimary", lang)}
         </Link>
+        {/* Secondary CTA: ghost/outline button */}
         <Link
           href="/insights?category=Post-Mortem"
-          className="inline-flex items-center gap-1.5 rounded border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition hover:border-sky hover:text-sky"
+          className="inline-flex items-center gap-1.5 rounded border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
         >
           {t("heroCtaSecondary", lang)} <IconArrowUpRight size={14} />
         </Link>
@@ -135,7 +137,6 @@ export function DirectoryPreviewHeading() {
       <h2 className="font-display text-xl font-bold text-midnight">
         {t("directoryPreviewTitle", lang)}
       </h2>
-      <p className="mt-1 text-sm text-slate-500">{t("directoryPreviewSub", lang)}</p>
     </>
   );
 }

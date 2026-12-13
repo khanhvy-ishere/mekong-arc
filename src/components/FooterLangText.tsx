@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
-import { useUiLang } from "@/lib/i18n";
+import { useUiLang, NAV_LINKS } from "@/lib/i18n";
 
 // Footer value proposition — Failory voice, follows the EN|VI toggle.
 // Technical architecture details live on /about, not the footer.
@@ -21,6 +21,33 @@ export function FooterText() {
 export function FooterTagline() {
   const lang = useUiLang();
   return <>{lang === "vi" ? SITE_CONFIG.taglineVi : SITE_CONFIG.taglineEn}</>;
+}
+
+// Footer navigation links — bilingual, follows EN|VI toggle.
+export function FooterNavLinks() {
+  const lang = useUiLang();
+  return (
+    <>
+      {NAV_LINKS.map((link) => (
+        <li key={link.href}>
+          <Link href={link.href} className="text-slate-300 hover:text-white">
+            {lang === "vi" ? link.vi : link.en}
+          </Link>
+        </li>
+      ))}
+    </>
+  );
+}
+
+// Footer section headers — bilingual.
+export function FooterNavigateHeader() {
+  const lang = useUiLang();
+  return <>{lang === "vi" ? "Điều hướng" : "Navigate"}</>;
+}
+
+export function FooterConnectHeader() {
+  const lang = useUiLang();
+  return <>{lang === "vi" ? "Kết nối" : "Connect"}</>;
 }
 
 // Footer privacy/terms link — bilingual, follows EN|VI toggle.

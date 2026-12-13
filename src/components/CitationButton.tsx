@@ -25,7 +25,8 @@ export function CitationButton({
     year: "numeric",
   })} — ${title} ${url}`;
 
-  async function copy() {
+  async function copy(e: React.MouseEvent) {
+    e.stopPropagation();
     try {
       await navigator.clipboard.writeText(citation);
       setCopied(true);

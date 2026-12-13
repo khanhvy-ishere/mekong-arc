@@ -12,6 +12,7 @@ import {
 } from "@/components/DualToneIcons";
 import { DataDisclaimer } from "@/components/DataDisclaimer";
 import { t, useUiLang } from "@/lib/i18n";
+import { formatOrgSubtitle } from "@/lib/directory-labels";
 
 // Month names are hand-rolled instead of toLocaleDateString("en-US") because
 // Node's small-icu builds fall back to other locales for English formatting.
@@ -317,7 +318,8 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
 
   return (
     <>
-      <div className="overflow-x-auto">
+      {/* Desktop table (hidden on mobile) */}
+      <div className="hidden overflow-x-auto md:block">
         <table className="data-table">
           {!hideCaption && (
             <caption className="sr-only">{t("tableCaption", lang)}</caption>
@@ -326,11 +328,8 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
             <thead>
               <tr>
                 <th scope="col">{t("thOrganization", lang)}</th>
-                <th scope="col">{t("thType", lang)}</th>
-                <th scope="col">{t("thHeadquarters", lang)}</th>
                 <th scope="col">{t("thTicket", lang)}</th>
                 <th scope="col">{t("thSectors", lang)}</th>
-                <th scope="col">{t("thVerified", lang)}</th>
                 <th scope="col">
                   <span className="sr-only">{t("actions", lang)}</span>
                 </th>
@@ -340,60 +339,135 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
           <tbody>
             {funds.map((fund) => (
               <tr key={fund.id} className="transition hover:bg-offwhite">
-                <td className="font-bold text-midnight">
+                {/* Column 1: Organization (name + subtitle) */}
+                <td>
                   <button
                     type="button"
                     onClick={() => setProfileId(fund.id)}
                     title={`${t("viewProfile", lang)} ${fund.name}`}
-                    className="text-left underline decoration-divider decoration-2 underline-offset-4 transition hover:text-royal hover:decoration-royal"
+                    className="text-left"
                   >
-                    {fund.name}
+                    <span className="block font-semibold text-slate-900">{fund.name}</span>
+                    <span className="block text-xs text-slate-500">
+                      {formatOrgSubtitle(fund, lang)}
+                    </span>
                   </button>
                 </td>
-                <td className="whitespace-nowrap">
-                  <span
-                    className={`inline-flex rounded-full border px-2 py-0.5 text-[0.6rem] font-bold ${TYPE_STYLE[fund.organizationType]}`}
-                  >
-                    {fund.organizationType}
-                  </span>
-                  {fund.operatingModel && (
-                    <span className="mt-1 block whitespace-normal text-[0.65rem] font-medium italic leading-snug text-slate-500">
-                      {lang === "vi"
-                        ? fund.operatingModel.vi
-                        : fund.operatingModel.en}
-                    </span>
-                  )}
-                </td>
-                <td className="whitespace-nowrap text-slate-600">{fund.hq}</td>
-                <td className="num whitespace-nowrap font-semibold text-royal">
+                {/* Column 2: Ticket Size (monospace) */}
+                <td className="num whitespace-nowrap text-sm font-semibold text-royal">
                   {fund.ticketSize}
                 </td>
-                <td className="text-slate-600">{fund.sectors.join(" · ")}</td>
-                <td className="whitespace-nowrap">
-                  <span
-                    className="num inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700"
-                    title={`Last verified: ${fund.lastVerified}`}
-                  >
-                    {`${t("verifiedLabel", lang)}: ${formatVerified(fund.lastVerified, lang)}`}
-                  </span>
+                {/* Column 3: Sectors (max 3 tags + overflow badge) */}
+                <td className="text-slate-600">
+                  <div className="flex flex-wrap gap-1">
+                    {fund.sectors.slice(0, 3).map((sector) => (
+                      <span
+                        key={sector}
+                        className="rounded border border-divider bg-offwhite px-1.5 py-0.5 text-[0.65rem] font-medium"
+                      >
+                        {sector}
+                      </span>
+                    ))}
+                    {fund.sectors.length > 3 && (
+                      <span className="rounded border border-divider bg-offwhite px-1.5 py-0.5 text-[0.65rem] font-bold text-slate-500">
+                        +{fund.sectors.length - 3}
+                      </span>
+                    )}
+                  </div>
                 </td>
+                {/* Column 4: Links (external link + profile arrow) */}
                 <td className="whitespace-nowrap text-right">
-                  <div className="flex items-center justify-end gap-1.5">
+                  <div className="flex items-center justify-end gap-2">
                     <a
                       href={fund.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded border border-divider px-2 py-1 text-[0.7rem] font-semibold text-royal transition hover:border-royal"
+                      className="inline-flex items-center text-slate-400 transition hover:text-royal"
+                      title={lang === "vi" ? "Website chính thức" : "Official website"}
                     >
-                      {t("website", lang)} <IconArrowUpRight size={12} />
+                      <IconArrowUpRight size={16} />
                     </a>
-                    <SuggestUpdateButton fund={fund} />
+                    <button
+                      type="button"
+                      onClick={() => setProfileId(fund.id)}
+                      className="inline-flex items-center rounded border border-divider px-2 py-1 text-sm font-bold text-royal transition hover:border-royal"
+                      title={t("viewProfile", lang)}
+                    >
+                      →
+                    </button>
                   </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile stacked cards (hidden on desktop) */}
+      <div className="space-y-3 md:hidden">
+        {funds.map((fund) => (
+          <div
+            key={fund.id}
+            className="rounded-lg border border-divider bg-canvas p-4 shadow-sm transition hover:border-royal"
+          >
+            {/* Top row: name + subtitle on left, ticket badge on right */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex-1">
+                <button
+                  type="button"
+                  onClick={() => setProfileId(fund.id)}
+                  className="text-left"
+                >
+                  <span className="block font-semibold text-slate-900">{fund.name}</span>
+                  <span className="block text-xs text-slate-500">
+                    {formatOrgSubtitle(fund, lang)}
+                  </span>
+                </button>
+              </div>
+              <span className="num shrink-0 rounded border border-divider bg-offwhite px-2 py-1 text-xs font-semibold text-royal">
+                {fund.ticketSize}
+              </span>
+            </div>
+
+            {/* Bottom row: sectors on left, links on right */}
+            <div className="mt-3 flex items-end justify-between gap-3">
+              <div className="flex flex-wrap gap-1">
+                {fund.sectors.slice(0, 3).map((sector) => (
+                  <span
+                    key={sector}
+                    className="rounded border border-divider bg-offwhite px-1.5 py-0.5 text-[0.65rem] font-medium text-slate-600"
+                  >
+                    {sector}
+                  </span>
+                ))}
+                {fund.sectors.length > 3 && (
+                  <span className="rounded border border-divider bg-offwhite px-1.5 py-0.5 text-[0.65rem] font-bold text-slate-500">
+                    +{fund.sectors.length - 3}
+                  </span>
+                )}
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={fund.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-slate-400 transition hover:text-royal"
+                  title={lang === "vi" ? "Website chính thức" : "Official website"}
+                >
+                  <IconArrowUpRight size={16} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setProfileId(fund.id)}
+                  className="inline-flex items-center rounded border border-divider px-2 py-1 text-sm font-bold text-royal transition hover:border-royal"
+                  title={t("viewProfile", lang)}
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       {profile && <OrgProfileModal fund={profile} onClose={() => setProfileId(null)} />}

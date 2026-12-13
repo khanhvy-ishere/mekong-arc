@@ -53,9 +53,10 @@ export default function HomePage() {
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {insights.map((insight) => (
-            <article
+            <Link
               key={insight.slug}
-              className="group flex flex-col rounded-lg border border-divider bg-canvas p-5 shadow-sm transition hover:border-royal"
+              href={`/insights/${insight.slug}?lang=${insight.language}`}
+              className="group relative flex flex-col rounded-lg border border-divider bg-canvas p-5 shadow-sm transition hover:border-royal"
             >
               <div className="flex items-center justify-between">
                 <span className="rounded bg-offwhite px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-royal">
@@ -65,13 +66,8 @@ export default function HomePage() {
                   VI / EN
                 </span>
               </div>
-              <h3 className="mt-3 font-display text-lg font-bold leading-snug text-midnight">
-                <Link
-                  href={`/insights/${insight.slug}?lang=${insight.language}`}
-                  className="group-hover:text-royal"
-                >
-                  {insight.title}
-                </Link>
+              <h3 className="mt-3 font-display text-lg font-bold leading-snug text-midnight group-hover:text-royal">
+                {insight.title}
               </h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                 {insight.summary}
@@ -82,13 +78,14 @@ export default function HomePage() {
                   lastUpdated={insight.lastUpdated}
                 />
               </div>
-              <div className="mt-3">
+              {/* Citation button: positioned absolutely, stops propagation */}
+              <div className="absolute bottom-4 right-4 z-10">
                 <CitationButton
                   title={insight.title}
                   url={`${SITE_CONFIG.url}/insights/${insight.slug}`}
                 />
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
