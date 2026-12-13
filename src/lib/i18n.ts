@@ -149,19 +149,92 @@ const UI_COPY = {
   // Directory groups
   groupVcFunds: { vi: "Quỹ Đầu tư Mạo hiểm", en: "Venture Capital Funds" },
   groupVcFundsHint: {
-    vi: "Các quỹ đầu tư giải ngân trên toàn Việt Nam & Đông Nam Á",
-    en: "Investment funds writing checks across Vietnam & SEA",
+    vi: "Các quỹ đang thực sự ký tấm séc tại Việt Nam & Đông Nam Á",
+    en: "Funds actually signing checks across Vietnam & SEA",
   },
   groupIncubators: { vi: "Vườn ươm & Chương trình Tăng tốc", en: "Incubators & Accelerators" },
   groupIncubatorsHint: {
-    vi: "Chương trình đồng hành cùng nhà sáng lập — tài trợ, cohort, pilot",
-    en: "Programs building founders — grants, cohorts, pilots",
+    vi: "Chương trình cho founder giai đoạn sớm — tài trợ, cohort, pilot",
+    en: "Early-stage programs — grants, cohorts, pilots",
   },
   groupEcosystem: { vi: "Hỗ trợ Hệ sinh thái", en: "Ecosystem Support" },
   groupEcosystemHint: {
-    vi: "Chương trình phi lợi nhuận & hợp tác công tư về năng lực khởi nghiệp",
-    en: "Non-profit & public-private readiness programs",
+    vi: "Chương trình phi lợi nhuận & hợp tác công tư giúp startup sẵn sàng gọi vốn",
+    en: "Non-profit & public-private programs that get startups funding-ready",
   },
+
+  // Directory page
+  directoryTitle: {
+    vi: "Danh bạ 30 Quỹ VC, Vườn ươm & Tổ chức Hỗ trợ tại Việt Nam",
+    en: "Vietnam VC Funds, Accelerators & Startup Support Directory",
+  },
+  directoryKicker: { vi: "Dữ liệu thực, không PR", en: "Real data, no PR spin" },
+  directorySubtitle: {
+    vi: "Gồm {vc} Quỹ VC · {inc} Vườn ươm & Chương trình Tăng tốc · {eco} Tổ chức Hỗ trợ. Bấm vào từng đơn vị để xem quy mô tấm séc, khẩu vị ngành và cách nộp hồ sơ.",
+    en: "{total} active organizations: {vc} VC Funds · {inc} Incubators & Accelerators · {eco} Ecosystem Support. Click any row to check ticket sizes, focus sectors, and how to reach them.",
+  },
+  directoryBody: {
+    vi: "Tất cả {total} đơn vị đều có quy mô tấm séc, giai đoạn, ngành ưu tiên và luận điểm đầu tư đã kiểm chứng. Bấm vào từng dòng để xem chi tiết và link nộp hồ sơ trực tiếp.",
+    en: "All {total} organizations list verified ticket sizes, stages, focus sectors and theses. Click any row to see the full picture and the direct submission link.",
+  },
+  directoryHybridNote: {
+    vi: "Lưu ý cách phân loại: một số đơn vị làm cả hai — vừa chạy chương trình tăng tốc / ươm tạo, vừa tự bỏ vốn. Những đơn vị này có ghi chú mô hình vận hành ngay dưới nhãn loại hình (ví dụ VSV Capital, VIISA, DMZ Vietnam, BK Fund).",
+    en: "Classification note: some organizations do both — run an acceleration / incubation program and write cheques. These carry an operating-model note under their type badge (e.g. VSV Capital, VIISA, DMZ Vietnam, BK Fund).",
+  },
+
+  // About / methodology — why we exist (Failory voice)
+  aboutKicker: { vi: "Giới thiệu", en: "About" },
+  aboutTitle: {
+    vi: "Vì sao có Mekong Arc",
+    en: "Why Mekong Arc Exists",
+  },
+  aboutStory: {
+    vi: "Nhiều founder mất hàng tháng trời gửi deck cho những quỹ không hợp khẩu vị, còn nhà đầu tư khu vực lại thiếu góc nhìn thực địa tại Việt Nam. Chúng tôi hệ thống hóa dữ liệu công khai, phỏng vấn người trong cuộc và ghi lại các bài học thất bại để cả hai phía ra quyết định chuẩn xác hơn.",
+    en: "Founders waste months pitching the wrong funds, and regional investors struggle to separate PR hype from ground reality in Vietnam. We organize public deal data, interview operators, and document startup failures so both sides make sharper decisions.",
+  },
+  aboutMethodTitle: {
+    vi: "Cách chúng tôi kiểm chứng mọi con số",
+    en: "How We Verify Every Number",
+  },
+  aboutMethodIntro: {
+    vi: "Mọi khẳng định trong memo đều gắn đúng một trong bốn nhãn dưới đây. Nhờ vậy bạn biết ngay đâu là dữ liệu đã kiểm chứng, đâu là quan sát thực địa, đâu là mô hình tính toán và đâu là lời cược có kiểm soát.",
+    en: "Every claim in every memo carries exactly one of the four labels below. You instantly know what is verified, what is observed on the ground, what is modelled, and what is a bet.",
+  },
+  layerFactBody: {
+    vi: "Mọi khẳng định truy về nguồn công khai tier 1–3 kèm ghi rõ nguồn và thời điểm: công bố quỹ, hồ sơ danh mục, đăng ký cơ quan chức năng. Không có con số nào vào memo mà thiếu nguồn.",
+    en: "Every claim traces to a Tier 1–3 public source with attribution and timestamp: fund disclosures, portfolio filings, regulatory registries. No number enters a memo without provenance.",
+  },
+  layerObservationTitle: { vi: "Quan sát Thực địa", en: "Ground Observations" },
+  layerObservationBody: {
+    vi: "Mô hình dòng vốn quan sát được từ người vận hành và founder tại Việt Nam / Đông Nam Á — luôn ghi rõ là quan sát, không bao giờ trình bày như sự thật đã chốt.",
+    en: "Deal-flow patterns seen across operators and founders in Vietnam / SEA — labelled as observation, never presented as settled fact.",
+  },
+  layerAnalysisTitle: { vi: "Tính toán Có mở", en: "Open Calculations" },
+  layerAnalysisBody: {
+    vi: "Tính quy mô thị trường từ dưới lên và mô hình đơn vị kinh tế. Mọi giả định đều hiển thị, số liệu tái tạo được từ nguồn đã trích dẫn.",
+    en: "Bottom-up market sizing and unit-economics modelling. Assumptions are shown, and every figure is reproducible from cited inputs.",
+  },
+  layerHypothesisTitle: { vi: "Luận điểm Có thể Sai", en: "Falsifiable Theses" },
+  layerHypothesisBody: {
+    vi: "Mọi luận điểm hướng tương lai đều đi kèm kịch bản xấu nhất — điều gì phải đúng thì chúng tôi mới sai. Giả định nào cũng kiểm chứng được và có ngày.",
+    en: "Forward-looking theses ship with an explicit worst case — what would have to be true for us to be wrong. Every hypothesis is falsifiable and dated.",
+  },
+  layerFactTitle: { vi: "Dữ liệu Gốc Đã Kiểm chứng", en: "Verified Primary Data" },
+  aboutTechTitle: {
+    vi: "Cách Mekong Arc được xây",
+    en: "How Mekong Arc Is Built",
+  },
+  aboutTechBody: {
+    vi: "Trang web chạy tĩnh — tải nhanh, không cơ sở dữ liệu, không gì có thể sập. Mọi bảng dữ liệu là HTML chuẩn và mỗi trang có dữ liệu cấu trúc để máy đọc và công cụ tìm hiểu đúng nội dung. Bản tóm tắt Markdown toàn trang có tại /llms.txt. Mọi memo và thẻ quỹ có nút trích dẫn 1 nút — sao chép nguyên chuỗi nguồn, không phải gõ lại.",
+    en: "The site is static — instant loads, no database, nothing to break. Every data table is semantic HTML and every page carries structured data so machines read it correctly. A clean Markdown summary of everything lives at /llms.txt. Every memo and fund card has a 1-click citation — copy the exact attribution string instead of retyping it.",
+  },
+  aboutConnectTitle: { vi: "Liên hệ & Nộp hồ sơ", en: "Connect & Submit" },
+  aboutConnectBody: {
+    vi: "Founder: nộp deck qua link trên từng trang quỹ trong ",
+    en: "Founders: submit decks through each fund’s page in the ",
+  },
+  aboutConnectLink: { vi: "Danh bạ Quỹ", en: "VC Directory" },
+  aboutConnectBody2: { vi: ". Nhà nghiên cứu và nhà đầu tư: email ", en: ". Researchers and LPs: email " },
 
   // DirectoryTable
   tableCaption: {
@@ -195,58 +268,99 @@ const UI_COPY = {
   submitDeck: { vi: "Nộp hồ sơ (Deck)", en: "Submit Deck" },
   verifiedLabel: { vi: "Xác minh", en: "Verified" },
 
-  // Homepage
-  heroSubheadline: {
-    vi: "Memo đầu tư chứng minh được bằng bằng chứng thực chiến, thông tin thị trường đã kiểm chứng và danh bạ quỹ không ma sát dành cho Việt Nam & Đông Nam Á — song ngữ, sẵn sàng trích dẫn.",
-    en: "Where founders and venture capital converge. Proof-of-work investment memos, verified market intelligence, and a zero-friction VC directory for Vietnam & SEA — bilingual, citation-ready.",
+  // Homepage — Failory voice: direct, concrete, zero fluff.
+  heroEyebrow: {
+    vi: "DỮ LIỆU ĐẦU TƯ & KHỞI NGHIỆP VIỆT NAM – ĐNÁ",
+    en: "VIETNAM & SEA VENTURE INTELLIGENCE",
   },
-  getMemos: { vi: "Nhận bản tin phân tích mới qua email", en: "Get new memos in your inbox" },
-  featuredMemos: { vi: "Memo Nổi bật", en: "Featured Memos" },
+  heroHeadline: {
+    vi: "Dữ liệu gọi vốn thực tế, bài học thất bại và danh bạ quỹ đang rót vốn tại Việt Nam.",
+    en: "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam.",
+  },
+  heroSubheadline: {
+    vi: "Không tô hồng truyền thông. Tra cứu nhanh khẩu vị của 30 quỹ VC & vườn ươm, mổ xẻ lý do startup gãy đổ và đọc bản tin 5 phút mỗi tuần về dòng vốn mới.",
+    en: "No fluff or PR spin. Browse 30 verified funds and incubators, dissect why early-stage startups fail, and get a 5-minute weekly brief on where capital is moving.",
+  },
+  heroCtaPrimary: {
+    vi: "Tra cứu 30 Quỹ & Vườn ươm →",
+    en: "Explore 30 Funds & Incubators →",
+  },
+  heroCtaSecondary: {
+    vi: "Đọc Bảo tàng Thất bại",
+    en: "Read Failure Post-Mortems",
+  },
+  newsletterTitle: {
+    vi: "Nhận bản tin 5 phút mỗi tuần về dòng vốn & bài học startup Việt.",
+    en: "Get the 5-minute weekly brief on Vietnam’s startup & VC market.",
+  },
+  subscribeButton: { vi: "Đăng ký miễn phí", en: "Subscribe Free" },
+  opening: { vi: "✓ Đang mở…", en: "✓ Opening…" },
+  featuredMemos: {
+    vi: "Phân tích Thực chiến: Mô hình nào Sống, Mô hình nào Gãy?",
+    en: "Deep Dives: What Actually Works (and What Breaks)",
+  },
   featuredMemosSub: {
-    vi: "Nghiên cứu chứng minh bằng thực chiến · Song ngữ VI / EN · Trích dẫn 1 nút",
-    en: "Proof-of-work research · VI / EN · 1-click citation",
+    vi: "Mỗi memo mở đầu bằng 3 gạch đầu dòng và số liệu chính — nắm ý cốt lõi trong 15 giây.",
+    en: "Every memo opens with 3 bullets and key numbers — the core insight in 15 seconds.",
   },
   allInsightsLink: { vi: "Tất cả Chuyên đề", en: "All insights" },
   updatedPrefix: { vi: "Cập nhật", en: "Updated" },
-  pillarMemosTitle: { vi: "Memo Chứng minh Thực chiến", en: "Proof-of-Work Memos" },
+  pillarMemosTitle: { vi: "Phân tích Không Tô hồng", en: "Analysis Without the Hype" },
   pillarMemosBody: {
-    vi: "Memo nghiên cứu chuẩn đầu tư với điều hành BLUF — luận điểm, chỉ số và kịch bản phản biện (bear case).",
-    en: "Investment-grade research memos with BLUF executive summaries — thesis, metrics, and red-team bear cases.",
+    vi: "Mỗi memo có luận điểm, số liệu kiểm chứng được và cả kịch bản xấu nhất — điều gì phải đúng thì chúng tôi mới sai. Bạn đọc để ra quyết định, không để thuộc lòng.",
+    en: "Every memo ships a thesis, verifiable numbers, and the worst case — what would have to be true for us to be wrong. Read it to decide, not to recite.",
   },
-  pillarDirectoryTitle: { vi: "Danh bạ Quỹ Đã Kiểm chứng", en: "Verified VC Directory" },
+  pillarDirectoryTitle: { vi: "30 Quỹ, Khẩu vị Rõ ràng", en: "30 Funds, Appetites Spelled Out" },
   pillarDirectoryBody: {
-    vi: "30 tổ chức hệ sinh thái Việt Nam & Đông Nam Á — 20 quỹ VC, 8 vườn ươm & chương trình tăng tốc, 2 tổ chức hỗ trợ — kèm quy mô đầu tư, giai đoạn, lĩnh vực và danh mục, xác minh 12/2026.",
-    en: "30 Vietnam & SEA ecosystem organizations — 20 VC funds, 8 incubators & accelerators, 2 ecosystem support — with ticket sizes, stages, sectors and portfolio, verified Dec 2026.",
+    vi: "20 quỹ VC, 8 vườn ươm & chương trình tăng tốc, 2 tổ chức hỗ trợ — kèm quy mô tấm séc, giai đoạn và ngành quỹ thực sự rót vốn. Xác minh 12/2026.",
+    en: "20 VC funds, 8 incubators & accelerators, 2 support organizations — with check sizes, stages and the sectors they actually fund. Verified Dec 2026.",
   },
   pillarIntelligenceTitle: {
-    vi: "Dữ liệu Kiểm chứng, Trích dẫn Minh bạch",
-    en: "Verified, Citable Intelligence",
+    vi: "Số liệu Kiểm chứng, Nguồn Mở",
+    en: "Verified Numbers, Open Sources",
   },
   pillarIntelligenceBody: {
-    vi: "Dữ liệu đầu tư mạo hiểm đã kiểm chứng, có nguồn trích dẫn minh bạch dành cho Founder, Quỹ đầu tư và Nhà nghiên cứu hệ sinh thái.",
-    en: "Verified, citable venture intelligence and ecosystem benchmarks built for founders, LPs, and researchers.",
+    vi: "Mọi con số đều gắn nguồn công khai — NIC, BCG, VPCA, hồ sơ quỹ. Bạn trích dẫn được, đối chiếu được và sai ở đâu biết ở đó.",
+    en: "Every number links to a public source — NIC, BCG, VPCA, fund filings. Cite it, cross-check it, and know exactly where we could be wrong.",
   },
-  directoryCtaTitle: { vi: "Tìm đúng quỹ chỉ với một cú nhấp.", en: "Find the right fund in one click." },
+  directoryCtaTitle: {
+    vi: "Ngừng gửi deck cho quỹ sai khẩu vị.",
+    en: "Stop pitching the wrong investors.",
+  },
   directoryCtaBody: {
-    vi: "Lọc theo giai đoạn, lĩnh vực và trụ sở. Mở bất kỳ quỹ nào để xem toàn bộ luận điểm, danh mục tiêu biểu và liên kết nộp hồ sơ trực tiếp.",
-    en: "Filter by stage, sector and HQ. Expand any fund for its full thesis, notable portfolio and a direct deck-submission link.",
+    vi: "Lọc theo quy mô tấm séc, giai đoạn và ngành. Bấm vào quỹ nào cũng thấy ngay khẩu vị đầu tư và link nộp hồ sơ trực tiếp.",
+    en: "Filter by check size, stage and sector. Every fund card shows its appetite up front, with a direct deck-submission link.",
   },
-  exploreDirectory: { vi: "Khám phá Danh bạ Quỹ", en: "Explore VC Directory" },
+  exploreDirectory: {
+    vi: "Khám phá Danh bạ Quỹ",
+    en: "Explore VC Directory",
+  },
+  directoryPreviewTitle: {
+    vi: "Quỹ nào đang rót vốn cho Startup Việt?",
+    en: "Who’s Funding Startups in Vietnam?",
+  },
+  directoryPreviewSub: {
+    vi: "Lọc thẳng theo quy mô tấm séc, giai đoạn và ngành nghề để không gửi nhầm pitch deck.",
+    en: "Filter by check size, stage, and sector so you stop pitching the wrong investors.",
+  },
   viewAllOrganizations: {
-    vi: "Xem toàn bộ {total} tổ chức hệ sinh thái →",
-    en: "View all {total} ecosystem organizations →",
+    vi: "Xem toàn bộ {total} quỹ & tổ chức →",
+    en: "View all {total} funds & organizations →",
   },
   directoryPreviewNote: {
-    vi: "Bảng xem trước 8 tổ chức tiêu biểu — bộ lọc đầy đủ có tại trang Danh bạ.",
-    en: "Preview of 8 representative organizations — full filtering lives on the Directory page.",
+    vi: "Tám tổ chức đại diện — lọc đầy đủ theo giai đoạn, ngành và trụ sở có tại trang Danh bạ.",
+    en: "Eight representative organizations — full filtering by stage, sector and HQ lives on the Directory page.",
   },
 
   // Insights portal (editorial layout)
-  portalKicker: { vi: "Nghiên cứu · Song ngữ VI / EN", en: "Research · Bilingual VI / EN" },
-  portalTitle: { vi: "Chuyên đề & Phân tích Đầu tư", en: "Insights & Investment Analysis" },
+  portalKicker: { vi: "PHÂN TÍCH ĐẦU TƯ · VIỆT NAM & ĐNÁ", en: "INVESTMENT ANALYSIS · VIETNAM & SEA" },
+  portalTitle: {
+    vi: "Chuyên đề & Phân tích Đầu tư",
+    en: "Insights & Investment Analysis",
+  },
   portalIntro: {
-    vi: "Mỗi memo mở đầu bằng điều hành BLUF — luận điểm 3 gạch đầu dòng và chỉ số chính — để bạn nắm ý cốt lõi trong 15 giây. Toàn bộ dữ liệu hiển thị dạng bảng ngữ nghĩa và trích dẫn được với một cú nhấp.",
-    en: "Every memo opens with a BLUF executive summary — 3-bullet thesis and key metrics — so you extract the core insight in 15 seconds. All data renders as semantic tables and is 1-click citable.",
+    vi: "Mỗi memo mở đầu bằng 3 gạch đầu dòng và số liệu chính — bạn nắm ý cốt lõi trong 15 giây, đọc tiếp nếu muốn đào sâu. Số liệu đều gắn nguồn công khai.",
+    en: "Every memo opens with 3 bullets and key numbers — you get the core insight in 15 seconds, then read on if you want depth. Every figure links to a public source.",
   },
   leadStoryLabel: { vi: "Bài Phân tích Tiêu điểm", en: "Lead Story" },
   wireTitle: { vi: "Điểm tin & Tín hiệu mới", en: "Latest Wire & Signals" },

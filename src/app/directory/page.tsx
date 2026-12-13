@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
-import { directoryData, getAllFunds, getOrgTypeCounts } from "@/lib/directory";
+import { directoryData, getAllFunds } from "@/lib/directory";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
 import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBlock";
 import { DataDisclaimer } from "@/components/DataDisclaimer";
 import { faqJsonLd } from "@/components/FaqBlock";
+import { DirectoryHeader, DirectoryFootnote } from "@/components/DirectoryHeader";
 
 export const metadata: Metadata = {
-  title: "VC Directory — Vietnam & SEA",
+  title: "Vietnam VC Funds, Accelerators & Startup Support Directory",
   description:
-    "Filterable directory of 30 Vietnam & Southeast Asia ecosystem organizations — 20 VC funds, 8 incubators & accelerators, 2 ecosystem support — with stage, ticket size, sector, organization type, thesis and submission links. Verified 2026-12-13.",
+    "30 active organizations: 20 VC funds, 8 incubators & accelerators, 2 ecosystem support. Click any row to check ticket sizes, focus sectors, and how to reach them. Verified 2026-12-13.",
   alternates: { canonical: "/directory" },
 };
 
@@ -62,7 +63,6 @@ function datasetJsonLd() {
 
 export default function DirectoryPage() {
   const funds = getAllFunds();
-  const taxonomy = getOrgTypeCounts();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -73,35 +73,7 @@ export default function DirectoryPage() {
         }}
       />
 
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson">
-        Zero-Friction Data
-      </p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-midnight sm:text-4xl">
-        VC Directory — Vietnam &amp; SEA
-      </h1>
-      <p className="num mt-3 max-w-3xl text-sm font-semibold leading-relaxed text-midnight">
-        {taxonomy.total} Ecosystem Organizations:{" "}
-        {taxonomy.vcFunds} VC Funds · {taxonomy.incubators} Incubators &amp;
-        Accelerators · {taxonomy.ecosystemSupport} Ecosystem Support
-      </p>
-      <p className="mt-1.5 max-w-3xl text-sm italic leading-relaxed text-slate-500">
-        {taxonomy.total} Tổ chức Hệ sinh thái: {taxonomy.vcFunds} Quỹ VC ·{" "}
-        {taxonomy.incubators} Vườn ươm &amp; Chương trình Tăng tốc ·{" "}
-        {taxonomy.ecosystemSupport} Tổ chức Hỗ trợ
-      </p>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Verified ticket sizes, stages, sectors and investment theses across all
-        {taxonomy.total} organizations. Click any row to expand the full
-        thesis, notable portfolio and direct deck-submission link.
-      </p>
-      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500">
-        Classification note: some organizations are hybrid — they run
-        acceleration / incubation programs <em>and</em> write cheques. These
-        carry an{" "}
-        <span className="font-semibold text-midnight">operating-model</span>{" "}
-        annotation under their type badge (e.g. VSV Capital, VIISA, DMZ
-        Vietnam, BK Fund).
-      </p>
+      <DirectoryHeader />
 
       <div className="mt-8">
         <QuickFundFilter funds={funds} />
@@ -109,15 +81,7 @@ export default function DirectoryPage() {
 
       <DataDisclaimer />
 
-      <p className="mt-6 text-xs leading-relaxed text-slate-500">
-        Methodology: {directoryData.metadata.methodology}. Last verified{" "}
-        {directoryData.metadata.lastVerified}. Currency: USD. Cite as:{" "}
-        <em>
-          Mekong Arc VC Directory, verified {directoryData.metadata.lastVerified}{" "}
-          — {SITE_CONFIG.url}/directory
-        </em>
-        .
-      </p>
+      <DirectoryFootnote />
 
       <DirectoryFaqBlock />
     </div>

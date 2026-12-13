@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { Logo } from "@/components/Logo";
-import { FooterLangText } from "@/components/FooterLangText";
+import { FooterText, FooterTagline } from "@/components/FooterLangText";
 
 export function Footer() {
   return (
@@ -10,10 +10,7 @@ export function Footer() {
         <div>
           <Logo dark />
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            {SITE_CONFIG.taglineEn}
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-500">
-            {SITE_CONFIG.taglineVi}
+            <FooterTagline />
           </p>
         </div>
         <div>
@@ -92,7 +89,7 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
             reserved.
           </p>
-          <FooterLangText />
+          <FooterText />
         </div>
       </div>
     </footer>

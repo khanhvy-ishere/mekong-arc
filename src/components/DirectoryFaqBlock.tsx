@@ -20,7 +20,7 @@ export const DIRECTORY_FAQS: FaqItem[] = [
   {
     question: "How do founders submit a deck to a fund in the directory?",
     answer:
-      "Expand any fund row to reveal the full investment thesis, notable portfolio and a 'Submit Deck' button that links directly to that fund's official submission channel — zero-friction, no intermediary forms.",
+      "Expand any fund row to see the full thesis, notable portfolio and a 'Submit Deck' button that opens the fund's official submission channel directly — no intermediary forms.",
   },
 ];
 

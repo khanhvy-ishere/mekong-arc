@@ -1,27 +1,41 @@
 "use client";
 
+import Link from "next/link";
 import { t, useUiLang } from "@/lib/i18n";
-import { IconBook, IconChart, IconGlobe } from "@/components/DualToneIcons";
+import { IconBook, IconChart, IconGlobe, IconArrowUpRight } from "@/components/DualToneIcons";
 
-// Language-reactive copy fragments for the homepage (server component).
-// The hero H1 stays VI-first as the brand statement; every supporting label
-// flips entirely with the EN|VI toggle.
+// Language-reactive copy fragments for the homepage (used inside server
+// components). Every fragment flips entirely with the EN|VI toggle.
 
-export function HeroLangText() {
+// Hero: eyebrow + headline + subheadline + dual CTAs (all spec copy).
+export function Hero() {
   const lang = useUiLang();
   return (
-    <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-      {t("heroSubheadline", lang)}
-    </p>
-  );
-}
-
-export function Kicker() {
-  const lang = useUiLang();
-  return (
-    <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-sky">
-      {t("getMemos", lang)}
-    </p>
+    <>
+      <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.22em] text-sky">
+        {t("heroEyebrow", lang)}
+      </p>
+      <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+        {t("heroHeadline", lang)}
+      </h1>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        {t("heroSubheadline", lang)}
+      </p>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <Link
+          href="/directory"
+          className="inline-flex items-center gap-1.5 rounded bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#9d0017]"
+        >
+          {t("heroCtaPrimary", lang)}
+        </Link>
+        <Link
+          href="/insights?category=Post-Mortem"
+          className="inline-flex items-center gap-1.5 rounded border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition hover:border-sky hover:text-sky"
+        >
+          {t("heroCtaSecondary", lang)} <IconArrowUpRight size={14} />
+        </Link>
+      </div>
+    </>
   );
 }
 
@@ -112,4 +126,16 @@ export function DirectoryCtaBody() {
 export function ExploreDirectory() {
   const lang = useUiLang();
   return <>{t("exploreDirectory", lang)}</>;
+}
+
+export function DirectoryPreviewHeading() {
+  const lang = useUiLang();
+  return (
+    <>
+      <h2 className="font-display text-xl font-bold text-midnight">
+        {t("directoryPreviewTitle", lang)}
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">{t("directoryPreviewSub", lang)}</p>
+    </>
+  );
 }

@@ -143,6 +143,7 @@ export function QuickFundFilter({
   };
 
   // Compact preview: a fixed set of representative orgs, one flat table.
+  // Title/subtitle ("Who's funding startups in Vietnam?") render above.
   if (compact) {
     const byId = new Map(funds.map((f) => [f.id, f]));
     const preview = PREVIEW_ORDER.map((id) => byId.get(id)).filter(
@@ -153,10 +154,7 @@ export function QuickFundFilter({
     return (
       <div className="rounded-lg border border-divider bg-canvas shadow-sm">
         <div className="border-b border-divider px-4 py-3">
-          <h2 className="font-display text-base font-bold text-midnight">
-            {t("groupVcFunds", lang)}
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="text-xs text-slate-500">
             {t("directoryPreviewNote", lang)}
           </p>
         </div>

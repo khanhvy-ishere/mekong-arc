@@ -2,13 +2,11 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { getAllInsights } from "@/lib/insights";
 import { getAllFunds } from "@/lib/directory";
-import { SubstackForm } from "@/components/SubstackForm";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
 import { CitationButton } from "@/components/CitationButton";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
 import {
-  HeroLangText,
-  Kicker,
+  Hero,
   FeaturedHeading,
   AllInsightsLink,
   MemoMeta,
@@ -16,7 +14,9 @@ import {
   DirectoryCtaTitle,
   DirectoryCtaBody,
   ExploreDirectory,
+  DirectoryPreviewHeading,
 } from "@/components/HomepageCopy";
+import { HeroNewsletter } from "@/components/HeroNewsletter";
 
 export default function HomePage() {
   const allInsights = getAllInsights();
@@ -26,23 +26,18 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Route 1 — Compact Midnight Navy Hero (30% dark) */}
+      {/* Hero — Failory voice: what you get, no fluff */}
       <section className="hero-midnight">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
           <div className="arc-vector mb-8 h-0.5 w-24 rounded-full" aria-hidden />
-          <h1 className="max-w-3xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
-            Điểm giao thoa giữa nhà sáng lập và{" "}
-            <span className="italic text-sky">vốn đầu tư mạo hiểm.</span>
-          </h1>
-          <HeroLangText />
-          <div className="mt-8">
-            <Kicker />
-            <SubstackForm dark />
+          <Hero />
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <HeroNewsletter />
           </div>
         </div>
       </section>
 
-      {/* Featured Memos Grid — above the fold, right after the hero */}
+      {/* Featured Deep Dives — above the fold, right after the hero */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="flex items-end justify-between">
           <div>
@@ -98,11 +93,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Compact directory preview — CTA to the full /directory filters */}
+      {/* Directory preview — "Who's funding startups in Vietnam?" */}
       <section
         className="mx-auto -mt-2 max-w-6xl px-4 pb-14 sm:px-6"
         aria-label="Directory preview"
       >
+        <div className="mb-4">
+          <DirectoryPreviewHeading />
+        </div>
         <QuickFundFilter funds={funds} compact />
       </section>
 

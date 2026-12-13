@@ -1,10 +1,12 @@
 export const SITE_CONFIG = {
   name: "Mekong Arc",
   brandSuffix: "Venture Intelligence",
-  taglineEn: "Where founders and venture capital converge.",
-  taglineVi: "Điểm giao thoa giữa nhà sáng lập và vốn đầu tư mạo hiểm.",
+  taglineEn:
+    "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam.",
+  taglineVi:
+    "Dữ liệu gọi vốn thực tế, bài học thất bại và danh bạ quỹ đang rót vốn tại Việt Nam.",
   description:
-    "Canonical bilingual (VI/EN) research & data hub for Vietnam and Southeast Asia venture capital — proof-of-work investment memos, verified market intelligence, and a zero-friction VC directory.",
+    "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam — 30 verified funds and incubators, bilingual VI/EN, every number sourced.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mekong-arc-web.vercel.app",
   substackUrl: "",
   linkedinUrl: "",
