@@ -47,26 +47,30 @@ export function Footer() {
             Connect
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <a
-                href={SITE_CONFIG.substackUrl}
-                className="text-slate-300 hover:text-white"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Substack
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE_CONFIG.linkedinUrl}
-                className="text-slate-300 hover:text-white"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                LinkedIn
-              </a>
-            </li>
+            {SITE_CONFIG.substackUrl && (
+              <li>
+                <a
+                  href={SITE_CONFIG.substackUrl}
+                  className="text-slate-300 hover:text-white"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Substack
+                </a>
+              </li>
+            )}
+            {SITE_CONFIG.linkedinUrl && (
+              <li>
+                <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  className="text-slate-300 hover:text-white"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  LinkedIn
+                </a>
+              </li>
+            )}
             <li>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}

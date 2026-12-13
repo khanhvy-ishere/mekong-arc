@@ -7,6 +7,22 @@ export function SubstackForm({ dark = false }: { dark?: boolean }) {
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
 
+  // Social links hidden until real URLs are configured — show email CTA instead.
+  if (!SITE_CONFIG.substackUrl) {
+    return (
+      <a
+        href={`mailto:${SITE_CONFIG.email}?subject=Subscribe%20to%20Mekong%20Arc`}
+        className={`inline-flex h-10 items-center rounded px-4 text-sm font-bold transition ${
+          dark
+            ? "bg-crimson text-white hover:bg-[#9d0017]"
+            : "border border-divider bg-canvas text-midnight hover:border-royal"
+        }`}
+      >
+        {SITE_CONFIG.email}
+      </a>
+    );
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email) return;

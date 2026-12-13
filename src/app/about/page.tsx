@@ -127,7 +127,10 @@ export default function AboutPage() {
           <Link href="/directory" className="font-semibold text-royal hover:underline">
             VC Directory
           </Link>
-          . Researchers and LPs: reach us on Substack or LinkedIn — or email{" "}
+          .{" "}
+          {SITE_CONFIG.substackUrl || SITE_CONFIG.linkedinUrl
+            ? "Researchers and LPs: reach us on Substack or LinkedIn — or email "
+            : "Researchers and LPs: email "}
           <a
             href={`mailto:${SITE_CONFIG.email}`}
             className="font-semibold text-royal hover:underline"
@@ -136,24 +139,30 @@ export default function AboutPage() {
           </a>
           .
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href={SITE_CONFIG.substackUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded bg-crimson px-4 py-2 text-sm font-bold text-white transition hover:bg-[#9d0017]"
-          >
-            Subscribe on Substack <IconArrowUpRight size={14} />
-          </a>
-          <a
-            href={SITE_CONFIG.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded border border-divider bg-canvas px-4 py-2 text-sm font-bold text-midnight transition hover:border-royal"
-          >
-            LinkedIn <IconArrowUpRight size={14} />
-          </a>
-        </div>
+        {(SITE_CONFIG.substackUrl || SITE_CONFIG.linkedinUrl) && (
+          <div className="mt-4 flex flex-wrap gap-3">
+            {SITE_CONFIG.substackUrl && (
+              <a
+                href={SITE_CONFIG.substackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded bg-crimson px-4 py-2 text-sm font-bold text-white transition hover:bg-[#9d0017]"
+              >
+                Subscribe on Substack <IconArrowUpRight size={14} />
+              </a>
+            )}
+            {SITE_CONFIG.linkedinUrl && (
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded border border-divider bg-canvas px-4 py-2 text-sm font-bold text-midnight transition hover:border-royal"
+              >
+                LinkedIn <IconArrowUpRight size={14} />
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
