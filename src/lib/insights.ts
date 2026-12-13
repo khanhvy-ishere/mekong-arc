@@ -18,6 +18,7 @@ export interface InsightMeta {
   bluf: string[];
   metrics: { label: string; value: string }[];
   featured: boolean;
+  draft?: boolean;
 }
 
 export interface Insight extends InsightMeta {
@@ -31,6 +32,7 @@ export const INSIGHT_CATEGORIES = [
   "Market Map",
   "Weekly Signal",
   "Post-Mortem",
+  "Builder Radar",
 ] as const;
 
 // FAQ content is authored per memo (keyed by translationSlug + language) and
@@ -147,6 +149,7 @@ function readMetaFile(
     bluf: data.tldr ?? data.bluf ?? [],
     metrics: data.keyMetrics ?? data.metrics ?? [],
     featured: data.featured ?? false,
+    draft: data.draft ?? false,
   };
 }
 
@@ -157,7 +160,7 @@ export const getAllInsights = cache((): InsightMeta[] => {
     .readdirSync(viDir)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => readMetaFile(f.replace(/\.mdx$/, ""), "vi"))
-    .filter((m): m is InsightMeta => m !== null)
+    .filter((m): m is InsightMeta => m !== null && !m.draft)
     .sort((a, b) => {
       // Canonical verticals first (in INSIGHT_CATEGORIES order), then by date.
       const rank = (cat: string) => {

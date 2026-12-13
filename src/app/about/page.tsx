@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IconArrowUpRight, IconBook, IconChart, IconGlobe } from "@/components/DualToneIcons";
 import { AboutBody } from "@/components/AboutBody";
+import { EditorialStandards } from "@/components/EditorialStandards";
 
 export const metadata: Metadata = {
   title: "About & Research Methodology",
@@ -21,6 +22,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <AboutBody icons={layerIcons} />
+      <EditorialStandards />
     </div>
   );
 }

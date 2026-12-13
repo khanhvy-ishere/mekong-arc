@@ -69,6 +69,7 @@ export const INSIGHT_TABS: {
   { value: "Market Map", vi: "Bản đồ Thị trường", en: "Market Map" },
   { value: "Weekly Signal", vi: "Tín hiệu Tuần", en: "Weekly Signal" },
   { value: "Post-Mortem", vi: "Bảo tàng Thất bại", en: "Post-Mortem" },
+  { value: "Builder Radar", vi: "Builder Radar — Đội ngũ Tiềm năng", en: "Builder Radar — Early Teams" },
   { value: "Curated Sources", vi: "Nguồn Tham chiếu", en: "Curated Sources" },
 ];
 
@@ -112,6 +113,13 @@ export const INSIGHT_CATEGORY_ITEMS: {
     en: "Post-Mortem",
     descVi: "Giải phẫu các trường hợp thất bại thực tế & bài học phòng tránh.",
     descEn: "Autopsies of real failure cases & lessons to avoid them.",
+  },
+  {
+    category: "Builder Radar",
+    vi: "Builder Radar — Đội ngũ Tiềm năng",
+    en: "Builder Radar — Early Teams",
+    descVi: "Giới thiệu các đội ngũ kỹ thuật tiềm năng trước vòng gọi vốn chính thức.",
+    descEn: "Spotlight on high-potential engineering teams ahead of official fundraise.",
   },
 ];
 

@@ -147,6 +147,23 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
             >
               {fund.organizationType}
             </span>
+            {fund.activityStatus && (
+              <span
+                className={`ml-2 inline-flex rounded-full px-2 py-0.5 text-[0.6rem] font-bold ${
+                  fund.activityStatus === "active"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : fund.activityStatus === "selective"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                {fund.activityStatus === "active"
+                  ? lang === "vi" ? "Đang giải ngân tích cực" : "Actively Deploying"
+                  : fund.activityStatus === "selective"
+                  ? lang === "vi" ? "Giải ngân chọn lọc" : "Selective"
+                  : lang === "vi" ? "Ít giao dịch mới" : "Quiet"}
+              </span>
+            )}
             {fund.operatingModel && (
               <p className="mt-1 text-[0.7rem] font-semibold italic text-slate-500">
                 {lang === "vi" ? fund.operatingModel.vi : fund.operatingModel.en}
@@ -260,6 +277,22 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
               </p>
             </div>
           )}
+
+          {fund.verificationNote &&
+            (fund.verificationNote.vi || fund.verificationNote.en) && (
+              <div className="mt-4 rounded-lg border border-royal/20 bg-royal/5 px-4 py-3">
+                <p className="text-[0.65rem] font-bold uppercase tracking-wider text-royal">
+                  {lang === "vi"
+                    ? "Ghi chú Kiểm chứng Thực địa"
+                    : "Field Verification Note"}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                  {lang === "vi"
+                    ? fund.verificationNote.vi || fund.verificationNote.en
+                    : fund.verificationNote.en || fund.verificationNote.vi}
+                </p>
+              </div>
+            )}
 
           <DataDisclaimer compact />
         </div>

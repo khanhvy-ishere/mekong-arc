@@ -47,6 +47,11 @@
       "pitchApproach": {
         "vi": "Ưu tiên warm intro qua portfolio founder. Nộp hồ sơ qua form website, phản hồi trong 5-7 ngày làm việc.",
         "en": "Warm intros via portfolio founders preferred. Submit via website form, response within 5-7 business days."
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "Đã xác nhận với founder F99 (portfolio) rằng quỹ đang giải ngân đều 2-3 deal/quý.",
+        "en": "Confirmed with F99 founder (portfolio) that fund deploys 2-3 deals per quarter consistently."
       }
     },
     {
@@ -86,6 +91,11 @@
       "pitchApproach": {
         "vi": "Chấp nhận cold email nhưng tỷ lệ phản hồi thấp. Kết nối qua sự kiện startup hoặc giới thiệu từ đối tác là cách hiệu quả nhất.",
         "en": "Accepts cold emails but low response rate. Best approached via startup events or partner referrals."
+      },
+      "activityStatus": "selective",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -125,6 +135,11 @@
       "pitchApproach": {
         "vi": "Tham gia cohort định kỳ hàng quý. Startup giai đoạn Pre-Seed nên đăng ký sớm trước deadline 2 tuần.",
         "en": "Quarterly cohort-based. Pre-Seed startups should register at least 2 weeks before deadline."
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -162,7 +177,12 @@
         "en": "Local institutional VC leveraging corporate distribution networks to scale early-stage Vietnamese startups across B2B, fintech, and consumer tech."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "vinventures",
@@ -194,7 +214,12 @@
         "en": "Technology investment fund backed by Vingroup focusing on AI, semiconductors, cloud computing, and high-IP tech startups."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "monks-hill-ventures",
@@ -229,7 +254,12 @@
         "en": "Entrepreneur-backed VC partnering with technical founders building category-defining Southeast Asian platforms."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "wavemaker-partners",
@@ -264,7 +294,12 @@
         "en": "Leading early-stage SEA investor focused on enterprise software, deep tech, and industrial automation."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "golden-gate-ventures",
@@ -299,7 +334,12 @@
         "en": "Backs foundational commerce, consumer fintech, and digital healthcare infrastructure across Vietnam and SEA."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "antler-vietnam",
@@ -331,7 +371,12 @@
         "en": "Day-zero investor backing founders from team formation and validation through Pre-Seed capital."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "nextrans",
@@ -367,7 +412,12 @@
         "en": "Cross-border VC active in Vietnam since 2015, focusing on SME digitization and domestic consumer platforms."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "vinacapital-ventures",
@@ -402,7 +452,12 @@
         "en": "Technology venture arm of VinaCapital backing high-growth Vietnamese startups building digital infrastructure, fintech, and logistics networks with enterprise ecosystem access."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "cyberagent-capital",
@@ -438,7 +493,12 @@
         "en": "Asia-focused venture arm of CyberAgent Inc. with a long-standing Ho Chi Minh City presence, backing early-stage internet, SaaS, and AI startups with Japan-SEA cross-border support."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "500-global-southeast-asia",
@@ -472,7 +532,12 @@
         "en": "High-velocity early-stage global venture firm actively backing Vietnamese founders building scalable software, AI, and consumer products for regional and global markets."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "jungle-ventures",
@@ -506,7 +571,12 @@
         "en": "Singapore-headquartered regional venture firm partnering with category-defining Southeast Asian and Vietnamese startups from Series A through growth stages."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "openspace-ventures",
@@ -538,7 +608,12 @@
         "en": "Disciplined multi-stage Southeast Asian investor focused on transformative B2B and consumer technology companies with strong unit economics and operational rigor."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "east-ventures",
@@ -572,7 +647,12 @@
         "en": "Sector-agnostic pioneer across Southeast Asia backing early-to-growth founders in Vietnam across agri-fintech, edtech, AI applications, and digital infrastructure."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "vertex-ventures-southeast-asia-india",
@@ -606,7 +686,12 @@
         "en": "Anchor regional venture fund backed by Temasek's Vertex network, investing in high-growth enterprise software, fintech, and deep-tech leaders across SEA."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "earth-venture-capital",
@@ -636,7 +721,12 @@
         "en": "Vietnam-rooted global climate-tech venture fund backing early-stage founders leveraging AI, clean energy, and industrial decarbonization technologies."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "quest-ventures",
@@ -670,7 +760,12 @@
         "en": "Top venture fund in Asia supporting scalable digital economy startups across emerging Southeast Asian markets including Vietnam."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "mekong-capital",
@@ -702,7 +797,12 @@
         "en": "Vietnam's pioneering growth-equity and late-stage consumer investor applying Vision Driven Investing to scale market-leading retail, healthcare, and tech-enabled brands."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "VC Fund"
+      "organizationType": "VC Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "nic",
@@ -733,7 +833,12 @@
         "en": "Government-backed national innovation hub under the Ministry of Planning and Investment supporting tech incubation, AI/semiconductor talent, regulatory sandboxes, and ecosystem co-programs like UniVentures."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "svf",
@@ -764,7 +869,12 @@
         "en": "Vietnam's first socialized non-profit startup support foundation providing investment readiness coaching (Co4Growth), mentor matching, and provincial innovation ecosystem consulting."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Ecosystem Support Fund"
+      "organizationType": "Ecosystem Support Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "block71-vietnam",
@@ -797,7 +907,12 @@
         "en": "NUS Enterprise-backed innovation hub in HCMC and Hanoi running the UniVentures university incubation program ($250K award pool) and the 84X B2B retail-tech accelerator with Singapore market access."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "vsv-capital",
@@ -835,6 +950,11 @@
       "operatingModel": {
         "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
         "en": "Accelerator & Pre-Seed VC Fund"
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -874,6 +994,11 @@
       "operatingModel": {
         "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
         "en": "Accelerator & Pre-Seed VC Fund"
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -913,6 +1038,11 @@
       "operatingModel": {
         "vi": "Chương trình Tăng tốc & Quỹ VC Giai đoạn sớm",
         "en": "Accelerator & Pre-Seed VC Fund"
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -948,6 +1078,11 @@
       "operatingModel": {
         "vi": "Vườn Ưươm & Quỹ Vốn hạt nhân Spin-Off",
         "en": "Incubator & Spin-Off Seed Fund"
+      },
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
       }
     },
     {
@@ -977,7 +1112,12 @@
         "en": "Public technology incubator inside Saigon Hi-Tech Park providing R&D lab access, hardware/AIoT/semiconductor prototyping support, IP commercialization, and investor pitch matchmaking."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "ueh-institute-innovation",
@@ -1007,7 +1147,12 @@
         "en": "University of Economics Ho Chi Minh City innovation institute running a structured 6-month incubation track, regulatory/business sandbox, and regional academic-industry demo days."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Incubator / Accelerator"
+      "organizationType": "Incubator / Accelerator",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     },
     {
       "id": "dnes-danang",
@@ -1040,7 +1185,12 @@
         "en": "Central Vietnam's flagship public-private startup incubator running the 3-to-6-month FINC+ interactive incubation cohort, coworking hub, and the annual SURF startup conference."
       },
       "lastVerified": "2026-12-13",
-      "organizationType": "Ecosystem Support Fund"
+      "organizationType": "Ecosystem Support Fund",
+      "activityStatus": "active",
+      "verificationNote": {
+        "vi": "",
+        "en": ""
+      }
     }
   ]
 }

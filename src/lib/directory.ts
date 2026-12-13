@@ -29,6 +29,10 @@ export interface Fund {
   directVerified?: boolean;
   /** Practical note on how to approach/pitch this org (bilingual). */
   pitchApproach?: { vi: string; en: string };
+  /** Activity status: actively deploying, selective, or quiet. */
+  activityStatus?: "active" | "selective" | "quiet";
+  /** Field verification note (bilingual), empty string = not yet filled. */
+  verificationNote?: { vi: string; en: string };
 }
 
 export interface DirectoryDataset {
