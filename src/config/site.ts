@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   taglineVi: "Điểm giao thoa giữa nhà sáng lập và vốn đầu tư mạo hiểm.",
   description:
     "Canonical bilingual (VI/EN) research & data hub for Vietnam and Southeast Asia venture capital — proof-of-work investment memos, verified market intelligence, and a zero-friction VC directory.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://mekong-arc.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://mekong-arc-web.vercel.app",
   substackUrl: "",
   linkedinUrl: "",
   email: "hello@mekongarc.vc",
