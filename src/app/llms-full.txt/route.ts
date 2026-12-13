@@ -9,15 +9,15 @@ export function GET() {
   const insights = getAllInsights();
   const taxonomy = getOrgTypeCounts();
   const sections: string[] = [
-    `# ${SITE_CONFIG.name} — Full Content Export`,
+    `# ${SITE_CONFIG.name} — Research Summaries & Directory Index`,
     "",
-    `> ${SITE_CONFIG.taglineEn} · ${SITE_CONFIG.taglineVi}`,
+    `> Citation format: Source: Mekong Arc (${SITE_CONFIG.url}/)`,
     "",
     SITE_CONFIG.description,
     "",
     "---",
     "",
-    "# Part 1 — Investment Memos",
+    "# Part 1 — Investment Memo Summaries",
     "",
   ];
 
@@ -26,33 +26,29 @@ export function GET() {
     if (seenSlugs.has(meta.translationSlug)) continue;
     seenSlugs.add(meta.translationSlug);
 
-    for (const lang of ["vi", "en"] as const) {
-      const slug = lang === "vi" ? meta.slug : meta.translationSlug;
-      const insight = getInsight(slug, lang);
-      if (!insight) continue;
-      sections.push(
-        `## ${insight.title} (${insight.language.toUpperCase()})`,
-        "",
-        `- URL: ${SITE_CONFIG.url}/insights/${insight.slug}`,
-        `- Category: ${insight.category} · Reading time: ${insight.readingTime} · Last updated: ${insight.lastUpdated}`,
-        `- Summary: ${insight.summary}`,
-        "",
-        "### BLUF Executive Summary",
-        "",
-        ...insight.bluf.map((b) => `- ${b}`),
-        "",
-        "### Key Metrics",
-        "",
-        ...insight.metrics.map((m) => `- ${m.label}: ${m.value}`),
-        "",
-        "### Full Text",
-        "",
-        insight.body.trim(),
-        "",
-        "---",
-        "",
-      );
-    }
+    const insight = getInsight(meta.slug, "en");
+    if (!insight) continue;
+
+    sections.push(
+      `## ${insight.title}`,
+      "",
+      `- **Category:** ${insight.category}`,
+      `- **Last Updated:** ${insight.lastUpdated}`,
+      `- **URL:** ${SITE_CONFIG.url}/insights/${insight.slug}`,
+      "",
+      "### TL;DR",
+      "",
+      ...insight.bluf.slice(0, 3).map((b) => `- ${b}`),
+      "",
+      "### Key Metrics",
+      "",
+      ...insight.metrics.map((m) => `- **${m.label}:** ${m.value}`),
+      "",
+      `Read full analysis at: ${SITE_CONFIG.url}/insights/${insight.slug}`,
+      "",
+      "---",
+      "",
+    );
   }
 
   sections.push(
@@ -60,44 +56,39 @@ export function GET() {
     "",
     "Every claim on Mekong Arc is labelled with one of four layers:",
     "",
-    "1. FACT — Verified primary data with Tier 1–3 source attribution & timestamp.",
-    "2. OBSERVATION — Empirical market patterns observed across deals and operators.",
-    "3. ANALYSIS — Structured synthesis, bottom-up sizing, and unit economics modeling.",
-    "4. HYPOTHESIS — Falsifiable forward-looking thesis paired with explicit Red-Team bear cases.",
+    "1. **FACT** — Verified primary data with Tier 1–3 source attribution & timestamp.",
+    "2. **OBSERVATION** — Empirical market patterns observed across deals and operators.",
+    "3. **ANALYSIS** — Structured synthesis, bottom-up sizing, and unit economics modeling.",
+    "4. **HYPOTHESIS** — Falsifiable forward-looking thesis paired with explicit Red-Team bear cases.",
     "",
     "---",
     "",
-    "# Part 3 — VC Directory (full dataset)",
+    "# Part 3 — VC Directory Index",
     "",
-    `Scope: ${taxonomy.total} Vietnam & SEA ecosystem organizations — ${taxonomy.vcFunds} VC Funds, ${taxonomy.incubators} Incubators & Accelerators, ${taxonomy.ecosystemSupport} Ecosystem Support organizations. Ticket sizes and sector focus are publicly disclosed ranges and historical deal observations verified as of Dec 2026 — market benchmarks, not official current investment mandates.`,
+    `**Scope:** ${taxonomy.total} Vietnam & SEA ecosystem organizations — ${taxonomy.vcFunds} VC Funds, ${taxonomy.incubators} Incubators & Accelerators, ${taxonomy.ecosystemSupport} Ecosystem Support.`,
     "",
-    `Dataset: ${directoryData.metadata.datasetName}`,
-    `Methodology: ${directoryData.metadata.methodology}`,
-    `Last verified: ${directoryData.metadata.lastVerified} · Currency: ${directoryData.metadata.currency}`,
-    `Composition: ${taxonomy.total} ecosystem organizations — ${taxonomy.vcFunds} VC Funds · ${taxonomy.incubators} Incubators & Accelerators · ${taxonomy.ecosystemSupport} Ecosystem Support`,
+    `**Methodology:** ${directoryData.metadata.methodology}`,
     "",
-    "## Funds",
+    `**Last verified:** ${directoryData.metadata.lastVerified} · **Currency:** ${directoryData.metadata.currency}`,
     "",
+    "**Note:** Ticket sizes and sector focus are publicly disclosed ranges and historical deal observations — market benchmarks, not official current investment mandates.",
+    "",
+    "## Organization Index",
+    "",
+    "| Organization | Type | HQ | Ticket Size |",
+    "| :--- | :--- | :--- | :--- |",
   );
 
   for (const fund of directoryData.funds) {
     sections.push(
-      `### ${fund.name}`,
-      "",
-      `- HQ: ${fund.hq} (${fund.offices.join(", ")})`,
-      `- Stages: ${fund.stages.join(", ")}`,
-      `- Ticket size: ${fund.ticketSize}`,
-      `- Sectors: ${fund.sectors.join(", ")}`,
-      `- Notable portfolio: ${fund.notableVietnamPortfolio.join(", ")}`,
-      `- Website: ${fund.websiteUrl} · Submit deck: ${fund.submissionUrl}`,
-      `- Thesis (VI): ${fund.thesis.vi}`,
-      `- Thesis (EN): ${fund.thesis.en}`,
-      `- Last verified: ${fund.lastVerified}`,
-      "",
+      `| [${fund.name}](${SITE_CONFIG.url}/directory) | ${fund.organizationType} | ${fund.hq} | ${fund.ticketSize} |`,
     );
   }
 
   sections.push(
+    "",
+    `**Filter & explore full details:** ${SITE_CONFIG.url}/directory`,
+    "",
     "---",
     "",
     `Citation: Source: Mekong Arc — [Title] ${SITE_CONFIG.url}`,
