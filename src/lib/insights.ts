@@ -24,6 +24,15 @@ export interface Insight extends InsightMeta {
   body: string;
 }
 
+// The four canonical editorial verticals. Categories outside this list still
+// render (badge + filter pill), they just sort last.
+export const INSIGHT_CATEGORIES = [
+  "Investment Thesis",
+  "Market Map",
+  "Weekly Signal",
+  "Post-Mortem",
+] as const;
+
 // FAQ content is authored per memo (keyed by translationSlug + language) and
 // rendered as an accordion block plus FAQPage JSON-LD for AI citation.
 const INSIGHT_FAQS: Record<string, Record<string, { question: string; answer: string }[]>> = {
@@ -149,7 +158,15 @@ export const getAllInsights = cache((): InsightMeta[] => {
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => readMetaFile(f.replace(/\.mdx$/, ""), "vi"))
     .filter((m): m is InsightMeta => m !== null)
-    .sort((a, b) => (a.lastUpdated < b.lastUpdated ? 1 : -1));
+    .sort((a, b) => {
+      // Canonical verticals first (in INSIGHT_CATEGORIES order), then by date.
+      const rank = (cat: string) => {
+        const i = INSIGHT_CATEGORIES.indexOf(cat as (typeof INSIGHT_CATEGORIES)[number]);
+        return i === -1 ? INSIGHT_CATEGORIES.length : i;
+      };
+      if (rank(a.category) !== rank(b.category)) return rank(a.category) - rank(b.category);
+      return a.lastUpdated < b.lastUpdated ? 1 : -1;
+    });
 });
 
 export const getInsight = cache(
