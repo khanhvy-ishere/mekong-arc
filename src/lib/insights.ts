@@ -41,7 +41,7 @@ const INSIGHT_FAQS: Record<string, Record<string, { question: string; answer: st
       {
         question: "Thị trường VC Việt Nam năm 2025 có quy mô bao nhiêu?",
         answer:
-          "Việt Nam ghi nhận $509M giải ngân qua 103 thương vụ với 119 quỹ hoạt động trong năm 2025 — dòng vốn tập trung ở phân khúc $1M–$25M và không có thương vụ nào vượt $100M, giữ mặt bằng định giá giai đoạn sớm ở mức hợp lý.",
+          "Việt Nam ghi nhận $509M giải ngân qua 103 thương vụ với 119 nhà đầu tư hoạt động trong năm 2025 (gồm quỹ nội địa, quỹ khu vực, CVC và các nhóm giao dịch) — dòng vốn tập trung ở phân khúc $1M–$25M và không có thương vụ nào vượt $100M, giữ mặt bằng định giá giai đoạn sớm ở mức hợp lý.",
       },
       {
         question: "4 mô hình quỹ VC đặc trưng tại Việt Nam là gì?",
@@ -82,7 +82,7 @@ const INSIGHT_FAQS: Record<string, Record<string, { question: string; answer: st
       {
         question: "How large is Vietnam's venture capital market in 2025?",
         answer:
-          "Vietnam recorded $509M deployed across 103 deals with 119 active funds in 2025 — capital concentrated in the $1M–$25M band with zero $100M+ mega-rounds, keeping early-stage valuations disciplined.",
+          "Vietnam recorded $509M deployed across 103 deals with 119 active investors in 2025 (domestic, regional, CVC and deal-making groups) — capital concentrated in the $1M–$25M band with zero $100M+ mega-rounds, keeping early-stage valuations disciplined.",
       },
       {
         question: "What are the four VC operating archetypes in Vietnam?",

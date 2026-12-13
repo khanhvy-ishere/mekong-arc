@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
-import { directoryData, getAllFunds } from "@/lib/directory";
+import { directoryData, getAllFunds, getOrgTypeCounts } from "@/lib/directory";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
 import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBlock";
+import { DataDisclaimer } from "@/components/DataDisclaimer";
 import { faqJsonLd } from "@/components/FaqBlock";
 
 export const metadata: Metadata = {
   title: "VC Directory — Vietnam & SEA",
   description:
-    "Filterable directory of 30 active Vietnam & Southeast Asia VC funds, incubators and accelerators — stage, ticket size, sector, organization type, thesis and submission links. Verified 2026-12-13.",
+    "Filterable directory of 30 Vietnam & Southeast Asia ecosystem organizations — 20 VC funds, 8 incubators & accelerators, 2 ecosystem support — with stage, ticket size, sector, organization type, thesis and submission links. Verified 2026-12-13.",
   alternates: { canonical: "/directory" },
 };
 
@@ -20,7 +21,7 @@ function datasetJsonLd() {
       {
         "@type": "Dataset",
         name: directoryData.metadata.datasetName,
-        description: `${directoryData.metadata.methodology}. ${directoryData.metadata.totalFunds} active funds verified ${directoryData.metadata.lastVerified}.`,
+        description: `${directoryData.metadata.methodology}. ${directoryData.metadata.totalFunds} active Vietnam & SEA ecosystem organizations (20 VC funds, 8 incubators & accelerators, 2 ecosystem support) verified ${directoryData.metadata.lastVerified}.`,
         url: `${SITE_CONFIG.url}/directory`,
         license: `${SITE_CONFIG.url}/about`,
         creator: {
@@ -61,6 +62,7 @@ function datasetJsonLd() {
 
 export default function DirectoryPage() {
   const funds = getAllFunds();
+  const taxonomy = getOrgTypeCounts();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -77,16 +79,28 @@ export default function DirectoryPage() {
       <h1 className="mt-2 font-display text-3xl font-bold text-midnight sm:text-4xl">
         VC Directory — Vietnam &amp; SEA
       </h1>
+      <p className="num mt-3 max-w-3xl text-sm font-semibold leading-relaxed text-midnight">
+        {taxonomy.total} Ecosystem Organizations:{" "}
+        {taxonomy.vcFunds} VC Funds · {taxonomy.incubators} Incubators &amp;
+        Accelerators · {taxonomy.ecosystemSupport} Ecosystem Support
+      </p>
+      <p className="mt-1.5 max-w-3xl text-sm italic leading-relaxed text-slate-500">
+        {taxonomy.total} Tổ chức Hệ sinh thái: {taxonomy.vcFunds} Quỹ VC ·{" "}
+        {taxonomy.incubators} Vườn ươm &amp; Chương trình Tăng tốc ·{" "}
+        {taxonomy.ecosystemSupport} Tổ chức Hỗ trợ
+      </p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-        {directoryData.metadata.totalFunds} active funds with verified ticket
-        sizes, stages, sectors and investment theses. Click any row to expand
-        the full thesis, notable portfolio and direct deck-submission link.
-        Semantic HTML tables — machine-readable and 1-click citable.
+        Verified ticket sizes, stages, sectors and investment theses across all
+        {taxonomy.total} organizations. Click any row to expand the full
+        thesis, notable portfolio and direct deck-submission link. Semantic
+        HTML tables — machine-readable and 1-click citable.
       </p>
 
       <div className="mt-8">
         <QuickFundFilter funds={funds} />
       </div>
+
+      <DataDisclaimer />
 
       <p className="mt-6 text-xs leading-relaxed text-slate-500">
         Methodology: {directoryData.metadata.methodology}. Last verified{" "}

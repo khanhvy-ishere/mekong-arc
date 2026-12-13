@@ -5,7 +5,7 @@ export const DIRECTORY_FAQS: FaqItem[] = [
   {
     question: "How many funds are in the Mekong Arc VC directory?",
     answer:
-      "The directory tracks 30 organizations across Vietnam and Southeast Asia — 20 actively investing venture capital funds plus 10 incubators, accelerators and ecosystem support programs — each with verified ticket sizes, investment stages, sector focus, organization type, bilingual theses and direct submission links. The dataset was last verified on 2026-12-13.",
+      "The directory tracks 30 ecosystem organizations across Vietnam and Southeast Asia — 20 actively investing venture capital funds, 8 incubators & accelerator programs, and 2 startup ecosystem support organizations — each with verified ticket sizes, investment stages, sector focus, organization type, bilingual theses and direct submission links. Ticket sizes reflect publicly disclosed ranges and historical deal observations as of December 2026. The dataset was last verified on 2026-12-13.",
   },
   {
     question: "How current is the directory data and how is it verified?",

@@ -1,12 +1,13 @@
 import { SITE_CONFIG } from "@/config/site";
 import { getAllInsights, getInsight } from "@/lib/insights";
-import { directoryData } from "@/lib/directory";
+import { directoryData, getOrgTypeCounts } from "@/lib/directory";
 
 export const dynamic = "force-static";
 export const revalidate = false;
 
 export function GET() {
   const insights = getAllInsights();
+  const taxonomy = getOrgTypeCounts();
   const sections: string[] = [
     `# ${SITE_CONFIG.name} — Full Content Export`,
     "",
@@ -68,9 +69,12 @@ export function GET() {
     "",
     "# Part 3 — VC Directory (full dataset)",
     "",
+    `Scope: ${taxonomy.total} Vietnam & SEA ecosystem organizations — ${taxonomy.vcFunds} VC Funds, ${taxonomy.incubators} Incubators & Accelerators, ${taxonomy.ecosystemSupport} Ecosystem Support organizations. Ticket sizes and sector focus are publicly disclosed ranges and historical deal observations verified as of Dec 2026 — market benchmarks, not official current investment mandates.`,
+    "",
     `Dataset: ${directoryData.metadata.datasetName}`,
     `Methodology: ${directoryData.metadata.methodology}`,
     `Last verified: ${directoryData.metadata.lastVerified} · Currency: ${directoryData.metadata.currency}`,
+    `Composition: ${taxonomy.total} ecosystem organizations — ${taxonomy.vcFunds} VC Funds · ${taxonomy.incubators} Incubators & Accelerators · ${taxonomy.ecosystemSupport} Ecosystem Support`,
     "",
     "## Funds",
     "",

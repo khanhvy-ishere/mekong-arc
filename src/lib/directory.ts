@@ -39,6 +39,20 @@ export const directoryData = directoryJson as unknown as DirectoryDataset;
 
 export const getAllFunds = (): Fund[] => directoryData.funds;
 
+// Canonical taxonomy split (20 VC Funds / 8 Incubators & Accelerators /
+// 2 Ecosystem Support) — derived from the dataset, never hard-coded.
+export function getOrgTypeCounts() {
+  const funds = directoryData.funds;
+  const count = (type: Fund["organizationType"]) =>
+    funds.filter((f) => f.organizationType === type).length;
+  return {
+    total: funds.length,
+    vcFunds: count("VC Fund"),
+    incubators: count("Incubator / Accelerator"),
+    ecosystemSupport: count("Ecosystem Support Fund"),
+  };
+}
+
 export function getFundSummary(fund: Fund, lang: "vi" | "en" = "en"): string {
   return [
     `${fund.name} (${fund.hq}) — ${fund.ticketSize}`,

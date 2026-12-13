@@ -10,6 +10,7 @@ import {
   IconCheck,
   IconCopy,
 } from "@/components/DualToneIcons";
+import { DataDisclaimer } from "@/components/DataDisclaimer";
 
 // Month names are hand-rolled instead of toLocaleDateString("en-US") because
 // Node's small-icu builds fall back to other locales for English formatting.
@@ -216,6 +217,8 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
               </ul>
             </div>
           )}
+
+          <DataDisclaimer compact />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-divider bg-offwhite px-5 py-3.5">

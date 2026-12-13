@@ -1,12 +1,13 @@
 import { SITE_CONFIG } from "@/config/site";
 import { getAllInsights } from "@/lib/insights";
-import { directoryData } from "@/lib/directory";
+import { directoryData, getOrgTypeCounts } from "@/lib/directory";
 
 export const dynamic = "force-static";
 export const revalidate = false;
 
 export function GET() {
   const insights = getAllInsights();
+  const taxonomy = getOrgTypeCounts();
   const lines: string[] = [
     `# ${SITE_CONFIG.name} (${SITE_CONFIG.brandSuffix})`,
     "",
@@ -19,7 +20,7 @@ export function GET() {
     "",
     `- [Home](${SITE_CONFIG.url}/): bilingual hero, quick VC filter, featured memos`,
     `- [Insights & Memos](${SITE_CONFIG.url}/insights): proof-of-work research memos with BLUF executive summaries (VI/EN)`,
-    `- [VC Directory](${SITE_CONFIG.url}/directory): ${directoryData.metadata.totalFunds} verified Vietnam & SEA VC funds with ticket sizes, stages, sectors, theses`,
+    `- [VC Directory](${SITE_CONFIG.url}/directory): ${taxonomy.total} verified Vietnam & SEA ecosystem organizations — ${taxonomy.vcFunds} VC Funds, ${taxonomy.incubators} Incubators & Accelerators, ${taxonomy.ecosystemSupport} Ecosystem Support — with ticket sizes, stages, sectors, theses`,
     `- [About & Methodology](${SITE_CONFIG.url}/about): 4-layer epistemic standard (FACT / OBSERVATION / ANALYSIS / HYPOTHESIS)`,
     `- [Full dataset for LLMs](${SITE_CONFIG.url}/llms-full.txt): complete Markdown export of all memos and the full VC directory JSON`,
     "",
@@ -38,7 +39,7 @@ export function GET() {
     "## Dataset Snapshot",
     "",
     `- Name: ${directoryData.metadata.datasetName}`,
-    `- Funds: ${directoryData.metadata.totalFunds}`,
+    `- Organizations: ${taxonomy.total} (${taxonomy.vcFunds} VC Funds · ${taxonomy.incubators} Incubators & Accelerators · ${taxonomy.ecosystemSupport} Ecosystem Support)`,
     `- Methodology: ${directoryData.metadata.methodology}`,
     `- Last verified: ${directoryData.metadata.lastVerified}`,
     "",
