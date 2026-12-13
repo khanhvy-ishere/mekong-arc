@@ -57,6 +57,27 @@ export const NAV_LINKS: {
   { href: "/about", vi: "Phương pháp", en: "Methodology" },
 ];
 
+// Canonical editorial verticals (nav + sub-nav order), plus the pseudo-tab
+// "Curated Sources" which renders the source hub instead of memos.
+export const INSIGHT_TABS: {
+  value: string;
+  vi: string;
+  en: string;
+}[] = [
+  { value: "All", vi: "Tất cả", en: "All" },
+  { value: "Investment Thesis", vi: "Luận điểm Đầu tư", en: "Investment Thesis" },
+  { value: "Market Map", vi: "Bản đồ Thị trường", en: "Market Map" },
+  { value: "Weekly Signal", vi: "Tín hiệu Tuần", en: "Weekly Signal" },
+  { value: "Post-Mortem", vi: "Bảo tàng Thất bại", en: "Post-Mortem" },
+  { value: "Curated Sources", vi: "Nguồn Tham chiếu", en: "Curated Sources" },
+];
+
+// Category label lookup for bilingual chrome (falls back to the raw string).
+export function categoryLabel(category: string, lang: UiLang): string {
+  const hit = INSIGHT_TABS.find((tab) => tab.value === category);
+  return hit ? (lang === "vi" ? hit.vi : hit.en) : category;
+}
+
 export const INSIGHT_CATEGORY_ITEMS: {
   category: string;
   vi: string;
@@ -220,6 +241,32 @@ const UI_COPY = {
     en: "Preview of 8 representative organizations — full filtering lives on the Directory page.",
   },
 
+  // Insights portal (editorial layout)
+  portalKicker: { vi: "Nghiên cứu · Song ngữ VI / EN", en: "Research · Bilingual VI / EN" },
+  portalTitle: { vi: "Chuyên đề & Phân tích Đầu tư", en: "Insights & Investment Analysis" },
+  portalIntro: {
+    vi: "Mỗi memo mở đầu bằng điều hành BLUF — luận điểm 3 gạch đầu dòng và chỉ số chính — để bạn nắm ý cốt lõi trong 15 giây. Toàn bộ dữ liệu hiển thị dạng bảng ngữ nghĩa và trích dẫn được với một cú nhấp.",
+    en: "Every memo opens with a BLUF executive summary — 3-bullet thesis and key metrics — so you extract the core insight in 15 seconds. All data renders as semantic tables and is 1-click citable.",
+  },
+  leadStoryLabel: { vi: "Bài Phân tích Tiêu điểm", en: "Lead Story" },
+  wireTitle: { vi: "Điểm tin & Tín hiệu mới", en: "Latest Wire & Signals" },
+  sectionThesis: { vi: "Luận điểm Đầu tư & Bản đồ Thị trường", en: "Investment Thesis & Market Map" },
+  sectionWeekly: { vi: "Tín hiệu Tuần", en: "Weekly Signal" },
+  sectionPostMortem: { vi: "Bảo tàng Thất bại", en: "Post-Mortem" },
+  viewAll: { vi: "Xem tất cả →", en: "View all →" },
+  sourcesPanelTitle: { vi: "Hệ thống Nguồn Tin Chính thống & Khu vực", en: "Curated News Sources Hub" },
+  sourcesPanelIntro: {
+    vi: "Hệ thống nguồn tham chiếu 3 tầng mà mọi memo của Mekong Arc dựa vào — mở trực tiếp từng nguồn để đối chứng.",
+    en: "The three-tier reference system behind every Mekong Arc memo — open any source to cross-check.",
+  },
+  usagePrinciplesTitle: { vi: "Nguyên tắc sử dụng nguồn của Mekong Arc", en: "Mekong Arc Source Usage Principles" },
+  usagePrinciplesBody: {
+    vi: "Ưu tiên nguồn Nhà nước (Báo Chính phủ, Bộ KH&CN, NIC) cho số liệu vĩ mô và chính sách; kết hợp báo kinh tế trong nước (VIR, VnExpress) với nguồn khu vực (KrASIA, BackScoop) khi đối chiếu thương vụ và xu hướng thị trường.",
+    en: "State sources (Government newspaper, MOST, NIC) lead on macro figures and policy; domestic business press (VIR, VnExpress) is cross-checked against regional outlets (KrASIA, BackScoop) for deals and market trends.",
+  },
+  openSource: { vi: "Mở nguồn", en: "Open source" },
+  sourcesCountLabel: { vi: "Nguồn tham chiếu", en: "Curated sources" },
+
   // Insights list / memo meta
   readMemo: { vi: "Đọc memo", en: "Read memo" },
   noMemosCategory: {
@@ -239,6 +286,12 @@ export function t(key: UiCopyKey, lang: UiLang): string {
 
 // Memo metadata line — "8 phút đọc · Cập nhật 13/12/2026" vs
 // "8 min read · Updated 2026-12-13". readingTime keeps only its numeric part.
+// "8 phút đọc" / "8 min read" — numeric part of readingTime, language-aware.
+export function readingMinutes(readingTime: string, lang: UiLang): string {
+  const minutes = readingTime.replace(/\D+/g, "");
+  return lang === "vi" ? `${minutes} phút đọc` : `${minutes} min read`;
+}
+
 export function formatMeta(readingTime: string, lastUpdated: string, lang: UiLang): string {
   const minutes = readingTime.replace(/\D+/g, "");
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(lastUpdated);

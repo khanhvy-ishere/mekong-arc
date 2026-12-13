@@ -18,6 +18,7 @@ import { StickyToc } from "@/components/StickyToc";
 import { IconArrowUpRight } from "@/components/DualToneIcons";
 import { MdxTable } from "@/components/MdxTable";
 import { RelatedSolution } from "@/components/mdx/RelatedSolution";
+import { NewsWireItem } from "@/components/mdx/NewsWireItem";
 import { headingComponents } from "@/mdx-components";
 
 interface PageProps {
@@ -104,6 +105,7 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
     ...headingComponents,
     table: MdxTable,
     RelatedSolution,
+    NewsWireItem,
   };
 
   return (
