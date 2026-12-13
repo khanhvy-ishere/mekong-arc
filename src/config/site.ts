@@ -11,6 +11,7 @@ export const SITE_CONFIG = {
   substackUrl: "",
   linkedinUrl: "",
   email: "hello@mekongarc.vc",
+  contactEmail: "khanhvyng.forwork@gmail.com",
   aiCrawlers: [
     "OAI-SearchBot",
     "OAI-Overdrive",

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { useUiLang } from "@/lib/i18n";
 
@@ -20,4 +21,14 @@ export function FooterText() {
 export function FooterTagline() {
   const lang = useUiLang();
   return <>{lang === "vi" ? SITE_CONFIG.taglineVi : SITE_CONFIG.taglineEn}</>;
+}
+
+// Footer privacy/terms link — bilingual, follows EN|VI toggle.
+export function FooterPrivacyLink() {
+  const lang = useUiLang();
+  return (
+    <Link href="/privacy-terms" className="text-slate-300 hover:text-white">
+      {lang === "vi" ? "Quyền riêng tư & Điều khoản" : "Privacy & Terms"}
+    </Link>
+  );
 }

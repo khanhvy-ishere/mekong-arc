@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { Logo } from "@/components/Logo";
-import { FooterText, FooterTagline } from "@/components/FooterLangText";
+import { FooterText, FooterTagline, FooterPrivacyLink } from "@/components/FooterLangText";
 
 export function Footer() {
   return (
@@ -32,6 +32,9 @@ export function Footer() {
               <Link href="/about" className="text-slate-300 hover:text-white">
                 Research Methodology
               </Link>
+            </li>
+            <li>
+              <FooterPrivacyLink />
             </li>
             <li>
               <a
