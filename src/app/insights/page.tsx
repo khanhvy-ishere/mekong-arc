@@ -48,7 +48,7 @@ export default function InsightsPage() {
                 VI / EN
               </span>
               <span className="text-[0.7rem] font-semibold text-slate-400">
-                {insight.readingTime} read · Updated{" "}
+                {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} · Updated{" "}
                 <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
               </span>
             </div>

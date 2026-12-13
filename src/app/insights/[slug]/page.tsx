@@ -117,7 +117,7 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
       </h1>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-500">
         <span>
-          {insight.readingTime} read · Updated{" "}
+          {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")} · Updated{" "}
           <time dateTime={insight.lastUpdated}>{insight.lastUpdated}</time>
         </span>
         <span aria-hidden>·</span>

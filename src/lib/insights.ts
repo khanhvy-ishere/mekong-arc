@@ -17,6 +17,7 @@ export interface InsightMeta {
   lastUpdated: string;
   bluf: string[];
   metrics: { label: string; value: string }[];
+  featured: boolean;
 }
 
 export interface Insight extends InsightMeta {
@@ -38,13 +39,14 @@ function readMetaFile(
     language,
     translationSlug: data.translationSlug ?? slug,
     title: data.title ?? slug,
-    summary: data.summary ?? "",
+    summary: data.description ?? data.summary ?? "",
     category: data.category ?? "Research",
     tags: data.tags ?? [],
     readingTime: data.readingTime ?? "—",
     lastUpdated: data.lastUpdated ?? "",
-    bluf: data.bluf ?? [],
-    metrics: data.metrics ?? [],
+    bluf: data.tldr ?? data.bluf ?? [],
+    metrics: data.keyMetrics ?? data.metrics ?? [],
+    featured: data.featured ?? false,
   };
 }
 

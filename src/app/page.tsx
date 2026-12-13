@@ -8,7 +8,9 @@ import { CitationButton } from "@/components/CitationButton";
 import { IconArrowUpRight, IconBook, IconChart, IconGlobe } from "@/components/DualToneIcons";
 
 export default function HomePage() {
-  const insights = getAllInsights().slice(0, 3);
+  const allInsights = getAllInsights();
+  const featured = allInsights.filter((i) => i.featured);
+  const insights = (featured.length > 0 ? featured : allInsights).slice(0, 3);
   const funds = getAllFunds();
 
   return (
@@ -88,7 +90,9 @@ export default function HomePage() {
                 {insight.summary}
               </p>
               <div className="mt-4 flex items-center justify-between border-t border-divider pt-3 text-[0.7rem] font-semibold text-slate-500">
-                <span>{insight.readingTime} read</span>
+                <span>
+                  {insight.readingTime.replace(/\s*(read|đọc)\s*$/i, "")}
+                </span>
                 <time dateTime={insight.lastUpdated}>
                   Updated {insight.lastUpdated}
                 </time>
