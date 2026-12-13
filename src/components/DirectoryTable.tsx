@@ -121,6 +121,15 @@ export function DirectoryTable({ funds }: { funds: Fund[] }) {
                       className={`transition-transform ${open ? "rotate-180" : ""}`}
                     />
                   </span>
+                  <span
+                    className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[0.6rem] font-bold ${
+                      fund.organizationType === "VC Fund"
+                        ? "border-royal/30 bg-royal/5 text-royal"
+                        : "border-crimson/30 bg-crimson/5 text-crimson"
+                    }`}
+                  >
+                    {fund.organizationType}
+                  </span>
                 </td>
                 <td className="whitespace-nowrap text-slate-600">{fund.hq}</td>
                 <td className="text-slate-600">{fund.stages.join(" · ")}</td>

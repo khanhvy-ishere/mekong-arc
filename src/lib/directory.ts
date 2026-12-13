@@ -20,6 +20,7 @@ export interface Fund {
   submissionUrl: string;
   thesis: FundThesis;
   lastVerified: string;
+  organizationType: "VC Fund" | "Incubator / Accelerator" | "Ecosystem Support Fund";
 }
 
 export interface DirectoryDataset {

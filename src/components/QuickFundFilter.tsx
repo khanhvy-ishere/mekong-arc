@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Fund } from "@/lib/directory";
-import { STAGES, SECTORS, HQ_LOCATIONS } from "@/config/site";
+import { STAGES, SECTORS, HQ_LOCATIONS, ORG_TYPES } from "@/config/site";
 import { DirectoryTable } from "@/components/DirectoryTable";
 import { IconSearch } from "@/components/DualToneIcons";
 
@@ -54,6 +54,7 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
   const [stages, setStages] = useState<string[]>([]);
   const [sectors, setSectors] = useState<string[]>([]);
   const [hqs, setHqs] = useState<string[]>([]);
+  const [orgTypes, setOrgTypes] = useState<string[]>([]);
 
   const toggle = (list: string[], setList: (v: string[]) => void) => (
     value: string,
@@ -70,6 +71,8 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
       if (sectors.length && !fund.sectors.some((s) => sectors.includes(s)))
         return false;
       if (hqs.length && !hqs.includes(fund.hq)) return false;
+      if (orgTypes.length && !orgTypes.includes(fund.organizationType))
+        return false;
       if (kw) {
         const haystack = [
           fund.name,
@@ -86,10 +89,10 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
       }
       return true;
     });
-  }, [funds, keyword, stages, sectors, hqs]);
+  }, [funds, keyword, stages, sectors, hqs, orgTypes]);
 
   const hasActiveFilter =
-    keyword || stages.length || sectors.length || hqs.length > 0;
+    keyword || stages.length || sectors.length || hqs.length || orgTypes.length > 0;
 
   return (
     <div className="rounded-lg border border-divider bg-canvas shadow-sm">
@@ -114,6 +117,7 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
               setStages([]);
               setSectors([]);
               setHqs([]);
+              setOrgTypes([]);
             }}
             className="shrink-0 text-xs font-semibold text-crimson hover:underline"
           >
@@ -139,6 +143,12 @@ export function QuickFundFilter({ funds, compact = false }: QuickFundFilterProps
           options={HQ_LOCATIONS}
           active={hqs}
           onToggle={toggle(hqs, setHqs)}
+        />
+        <PillGroup
+          label="Type"
+          options={ORG_TYPES}
+          active={orgTypes}
+          onToggle={toggle(orgTypes, setOrgTypes)}
         />
       </div>
       <div className="border-t border-divider">

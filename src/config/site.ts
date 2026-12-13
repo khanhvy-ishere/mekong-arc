@@ -34,3 +34,9 @@ export const SECTORS = [
 ] as const;
 
 export const HQ_LOCATIONS = ["Vietnam", "Singapore", "SEA Regional"] as const;
+
+export const ORG_TYPES = [
+  "VC Fund",
+  "Incubator / Accelerator",
+  "Ecosystem Support Fund",
+] as const;

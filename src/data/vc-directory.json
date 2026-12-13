@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "datasetName": "Vietnam & Southeast Asia Active Venture Capital Directory",
+    "datasetName": "Vietnam & Southeast Asia Active Venture Capital & Startup Ecosystem Directory",
     "source": "Mekong Arc (Venture Intelligence)",
     "methodology": "Verified via official fund disclosures, portfolio filings, and Tier 1-2 ecosystem reports",
     "lastVerified": "2026-12-13",
-    "totalFunds": 20,
+    "totalFunds": 30,
     "currency": "USD"
   },
   "funds": [
@@ -12,381 +12,1004 @@
       "id": "do-ventures",
       "name": "Do Ventures",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$200K – $2M",
       "checkMinUsd": 200000,
       "checkMaxUsd": 2000000,
-      "sectors": ["Consumer", "B2B SaaS", "Fintech"],
-      "notableVietnamPortfolio": ["F99", "Manabie", "Palexy", "VUIHOC", "Bizzi"],
+      "sectors": [
+        "Consumer",
+        "B2B SaaS",
+        "Fintech"
+      ],
+      "notableVietnamPortfolio": [
+        "F99",
+        "Manabie",
+        "Palexy",
+        "VUIHOC",
+        "Bizzi"
+      ],
       "websiteUrl": "https://doventures.vc",
       "submissionUrl": "https://doventures.vc/contact",
       "thesis": {
         "vi": "Tập trung vào các startup công nghệ tiêu dùng và B2B giải quyết bài toán tăng trưởng của tầng lớp trung lưu tại Việt Nam.",
         "en": "Early-stage VC backing consumer and B2B technology startups capturing Vietnam's rising middle-class digital adoption."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "touchstone-partners",
       "name": "Touchstone Partners",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Seed", "Series A"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$500K – $3M",
       "checkMinUsd": 500000,
       "checkMaxUsd": 3000000,
-      "sectors": ["AI / DeepTech", "Fintech", "B2B SaaS"],
-      "notableVietnamPortfolio": ["Medigo", "Selex Motors", "Forte Biotech", "strive"],
+      "sectors": [
+        "AI / DeepTech",
+        "Fintech",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "Medigo",
+        "Selex Motors",
+        "Forte Biotech",
+        "strive"
+      ],
       "websiteUrl": "https://touchstone.vc",
       "submissionUrl": "https://touchstone.vc/pitch",
       "thesis": {
         "vi": "Ưu tiên công nghệ lõi, chuyển đổi xanh, y tế số và các giải pháp nâng cao năng suất doanh nghiệp tại Việt Nam.",
         "en": "Invests in high-impact tech across healthcare, climate/EV infrastructure, fintech, and enterprise productivity in Vietnam."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "ascend-vietnam-ventures",
       "name": "Ascend Vietnam Ventures",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
       "ticketSize": "$100K – $1M",
       "checkMinUsd": 100000,
       "checkMaxUsd": 1000000,
-      "sectors": ["AI / DeepTech", "B2B SaaS", "Consumer"],
-      "notableVietnamPortfolio": ["Trusting Social", "Kilo", "Virtual Internships", "Turing"],
+      "sectors": [
+        "AI / DeepTech",
+        "B2B SaaS",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Trusting Social",
+        "Kilo",
+        "Virtual Internships",
+        "Turing"
+      ],
       "websiteUrl": "https://ascendvietnam.com",
       "submissionUrl": "https://ascendvietnam.com",
       "thesis": {
         "vi": "Chuyên sâu giai đoạn Seed tại Việt Nam, kết nối đội ngũ kỹ thuật bản địa với mạng lưới quỹ toàn cầu cho vòng Series A.",
         "en": "Seed-focused Vietnam fund bridging local engineering talent with global follow-on capital for Series A."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "thinkzone-ventures",
       "name": "ThinkZone Ventures",
       "hq": "Vietnam",
-      "offices": ["Hanoi", "Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Hanoi",
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$100K – $1.5M",
       "checkMinUsd": 100000,
       "checkMaxUsd": 1500000,
-      "sectors": ["B2B SaaS", "Fintech", "Consumer"],
-      "notableVietnamPortfolio": ["Gimo", "Edupia", "Fundiin", "EM&AI", "Utop"],
+      "sectors": [
+        "B2B SaaS",
+        "Fintech",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Gimo",
+        "Edupia",
+        "Fundiin",
+        "EM&AI",
+        "Utop"
+      ],
       "websiteUrl": "https://thinkzone.vc",
       "submissionUrl": "https://thinkzone.vc",
       "thesis": {
         "vi": "Quỹ nội địa kết hợp nguồn lực từ các tập đoàn lớn tại Việt Nam để hỗ trợ startup giai đoạn đầu mở rộng kênh phân phối và hạ tầng vận hành.",
         "en": "Local institutional VC leveraging corporate distribution networks to scale early-stage Vietnamese startups across B2B, fintech, and consumer tech."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "vinventures",
       "name": "VinVentures",
       "hq": "Vietnam",
-      "offices": ["Hanoi"],
-      "stages": ["Seed", "Series A", "Series B+"],
+      "offices": [
+        "Hanoi"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
       "ticketSize": "$500K – $5M",
       "checkMinUsd": 500000,
       "checkMaxUsd": 5000000,
-      "sectors": ["AI / DeepTech", "B2B SaaS", "Consumer"],
-      "notableVietnamPortfolio": ["AI & Enterprise Tech Ecosystem"],
+      "sectors": [
+        "AI / DeepTech",
+        "B2B SaaS",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "AI & Enterprise Tech Ecosystem"
+      ],
       "websiteUrl": "https://vinventures.vn",
       "submissionUrl": "https://vinventures.vn",
       "thesis": {
         "vi": "Quỹ đầu tư công nghệ được hậu thuẫn bởi Vingroup, tập trung vào AI, bán dẫn, điện toán đám mây và các sản phẩm công nghệ hàm lượng chất xám cao.",
         "en": "Technology investment fund backed by Vingroup focusing on AI, semiconductors, cloud computing, and high-IP tech startups."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "monks-hill-ventures",
       "name": "Monk's Hill Ventures",
       "hq": "SEA Regional",
-      "offices": ["Singapore", "Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Singapore",
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$500K – $5M",
       "checkMinUsd": 500000,
       "checkMaxUsd": 5000000,
-      "sectors": ["B2B SaaS", "AI / DeepTech", "Fintech"],
-      "notableVietnamPortfolio": ["ELSA Speak", "Glints", "Ninja Van"],
+      "sectors": [
+        "B2B SaaS",
+        "AI / DeepTech",
+        "Fintech"
+      ],
+      "notableVietnamPortfolio": [
+        "ELSA Speak",
+        "Glints",
+        "Ninja Van"
+      ],
       "websiteUrl": "https://monkshill.com",
       "submissionUrl": "https://monkshill.com",
       "thesis": {
         "vi": "Quỹ do các cựu founder điều hành, hậu thuẫn các đội ngũ kỹ thuật xuất sắc xây dựng nền tảng công nghệ quy mô toàn Đông Nam Á.",
         "en": "Entrepreneur-backed VC partnering with technical founders building category-defining Southeast Asian platforms."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "wavemaker-partners",
       "name": "Wavemaker Partners",
       "hq": "SEA Regional",
-      "offices": ["Singapore", "Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Singapore",
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$250K – $2.5M",
       "checkMinUsd": 250000,
       "checkMaxUsd": 2500000,
-      "sectors": ["B2B SaaS", "AI / DeepTech"],
-      "notableVietnamPortfolio": ["MindX", "FoodMap", "Dat Bike", "Nano Technologies"],
+      "sectors": [
+        "B2B SaaS",
+        "AI / DeepTech"
+      ],
+      "notableVietnamPortfolio": [
+        "MindX",
+        "FoodMap",
+        "Dat Bike",
+        "Nano Technologies"
+      ],
       "websiteUrl": "https://wavemaker.vc/sea",
       "submissionUrl": "https://wavemaker.vc/sea",
       "thesis": {
         "vi": "Tập trung mạnh vào phần mềm doanh nghiệp (Enterprise Tech), DeepTech và tự động hóa chuỗi cung ứng tại Đông Nam Á.",
         "en": "Leading early-stage SEA investor focused on enterprise software, deep tech, and industrial automation."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "golden-gate-ventures",
       "name": "Golden Gate Ventures",
       "hq": "Singapore",
-      "offices": ["Singapore", "Ho Chi Minh City", "Hanoi"],
-      "stages": ["Seed", "Series A"],
+      "offices": [
+        "Singapore",
+        "Ho Chi Minh City",
+        "Hanoi"
+      ],
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$500K – $4M",
       "checkMinUsd": 500000,
       "checkMaxUsd": 4000000,
-      "sectors": ["Consumer", "Fintech", "B2B SaaS"],
-      "notableVietnamPortfolio": ["KiotViet", "Tiki", "BuyMed (Thuocsi)"],
+      "sectors": [
+        "Consumer",
+        "Fintech",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "KiotViet",
+        "Tiki",
+        "BuyMed (Thuocsi)"
+      ],
       "websiteUrl": "https://goldengate.vc",
       "submissionUrl": "https://goldengate.vc",
       "thesis": {
         "vi": "Hậu thuẫn các nền tảng hạ tầng thương mại, tài chính tiêu dùng và y tế số quy mô lớn tại Việt Nam và khu vực.",
         "en": "Backs foundational commerce, consumer fintech, and digital healthcare infrastructure across Vietnam and SEA."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "antler-vietnam",
       "name": "Antler Vietnam",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Pre-Seed"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed"
+      ],
       "ticketSize": "$100K – $250K",
       "checkMinUsd": 100000,
       "checkMaxUsd": 250000,
-      "sectors": ["Agnostic", "AI / DeepTech", "B2B SaaS"],
-      "notableVietnamPortfolio": ["Buymed", "Alterno", "Rever"],
+      "sectors": [
+        "Agnostic",
+        "AI / DeepTech",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "Buymed",
+        "Alterno",
+        "Rever"
+      ],
       "websiteUrl": "https://antler.co/location/vietnam",
       "submissionUrl": "https://antler.co/apply",
       "thesis": {
         "vi": "Đầu tư từ giai đoạn hình thành đội ngũ (Day Zero), hỗ trợ founder tìm co-founder, kiểm chứng ý tưởng và rót vốn Pre-Seed.",
         "en": "Day-zero investor backing founders from team formation and validation through Pre-Seed capital."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "nextrans",
       "name": "Nextrans",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City", "Seoul"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Ho Chi Minh City",
+        "Seoul"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$100K – $1M",
       "checkMinUsd": 100000,
       "checkMaxUsd": 1000000,
-      "sectors": ["Consumer", "B2B SaaS", "Fintech"],
-      "notableVietnamPortfolio": ["Base.vn", "Jamja", "Ecomobi", "TopCV"],
+      "sectors": [
+        "Consumer",
+        "B2B SaaS",
+        "Fintech"
+      ],
+      "notableVietnamPortfolio": [
+        "Base.vn",
+        "Jamja",
+        "Ecomobi",
+        "TopCV"
+      ],
       "websiteUrl": "https://nextrans.vn",
       "submissionUrl": "https://nextrans.vn",
       "thesis": {
         "vi": "Quỹ đầu tư Hàn Quốc hoạt động bền bỉ tại Việt Nam từ 2015, ưu tiên các mô hình chuyển đổi số SME và tiêu dùng nội địa.",
         "en": "Cross-border VC active in Vietnam since 2015, focusing on SME digitization and domestic consumer platforms."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "vinacapital-ventures",
       "name": "VinaCapital Ventures",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Seed", "Series A", "Series B+"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
       "ticketSize": "$500K – $10M",
       "checkMinUsd": 500000,
       "checkMaxUsd": 10000000,
-      "sectors": ["Fintech", "B2B SaaS", "Agnostic"],
-      "notableVietnamPortfolio": ["Koina", "Wee Digital", "Dutycast", "FastGo"],
+      "sectors": [
+        "Fintech",
+        "B2B SaaS",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "Koina",
+        "Wee Digital",
+        "Dutycast",
+        "FastGo"
+      ],
       "websiteUrl": "https://vinacapital.com",
       "submissionUrl": "https://vinacapital.com/ventures",
       "thesis": {
         "vi": "Ban đầu tư công nghệ của VinaCapital, hậu thuẫn các startup Việt tăng trưởng nhanh xây dựng hạ tầng số, fintech và mạng lưới logistics với lợi thế hệ sinh thái doanh nghiệp.",
         "en": "Technology venture arm of VinaCapital backing high-growth Vietnamese startups building digital infrastructure, fintech, and logistics networks with enterprise ecosystem access."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "cyberagent-capital",
       "name": "CyberAgent Capital",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$200K – $3M",
       "checkMinUsd": 200000,
       "checkMaxUsd": 3000000,
-      "sectors": ["Consumer", "B2B SaaS", "Fintech", "AI / DeepTech"],
-      "notableVietnamPortfolio": ["Tiki", "Foody", "Topica", "CleverAds"],
+      "sectors": [
+        "Consumer",
+        "B2B SaaS",
+        "Fintech",
+        "AI / DeepTech"
+      ],
+      "notableVietnamPortfolio": [
+        "Tiki",
+        "Foody",
+        "Topica",
+        "CleverAds"
+      ],
       "websiteUrl": "https://www.cyberagentcapital.com",
       "submissionUrl": "https://www.cyberagentcapital.com",
       "thesis": {
         "vi": "Ban đầu tư châu Á của CyberAgent Inc. hiện diện lâu dài tại TP.HCM, hỗ trợ startup internet, SaaS và AI giai đoạn sớm với nguồn lực xuyên biên giới Nhật Bản – Đông Nam Á.",
         "en": "Asia-focused venture arm of CyberAgent Inc. with a long-standing Ho Chi Minh City presence, backing early-stage internet, SaaS, and AI startups with Japan-SEA cross-border support."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "500-global-southeast-asia",
       "name": "500 Global (Southeast Asia)",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Pre-Seed", "Seed"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
       "ticketSize": "$100K – $500K",
       "checkMinUsd": 100000,
       "checkMaxUsd": 500000,
-      "sectors": ["Agnostic", "AI / DeepTech", "B2B SaaS", "Consumer"],
-      "notableVietnamPortfolio": ["Sky Mavis", "ELSA Speak", "Trusting Social"],
+      "sectors": [
+        "Agnostic",
+        "AI / DeepTech",
+        "B2B SaaS",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Sky Mavis",
+        "ELSA Speak",
+        "Trusting Social"
+      ],
       "websiteUrl": "https://500.co",
       "submissionUrl": "https://500.co/southeast-asia",
       "thesis": {
         "vi": "Quỹ đầu tư sớm toàn cầu với nhịp độ nhanh, tích cực hỗ trợ founder Việt Nam xây dựng sản phẩm phần mềm, AI và tiêu dùng có thể mở rộng ra thị trường khu vực và toàn cầu.",
         "en": "High-velocity early-stage global venture firm actively backing Vietnamese founders building scalable software, AI, and consumer products for regional and global markets."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "jungle-ventures",
       "name": "Jungle Ventures",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Series A", "Series B+"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Series A",
+        "Series B+"
+      ],
       "ticketSize": "$3M – $15M",
       "checkMinUsd": 3000000,
       "checkMaxUsd": 15000000,
-      "sectors": ["Fintech", "B2B SaaS", "Consumer", "Agnostic"],
-      "notableVietnamPortfolio": ["KiotViet", "Dat Bike", "Timo"],
+      "sectors": [
+        "Fintech",
+        "B2B SaaS",
+        "Consumer",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "KiotViet",
+        "Dat Bike",
+        "Timo"
+      ],
       "websiteUrl": "https://www.jungle.vc",
       "submissionUrl": "https://www.jungle.vc",
       "thesis": {
         "vi": "Quỹ đầu tư khu vực có trụ sở tại Singapore, đồng hành cùng các startup Đông Nam Á và Việt Nam định hình lại thị trường từ Series A đến giai đoạn tăng trưởng.",
         "en": "Singapore-headquartered regional venture firm partnering with category-defining Southeast Asian and Vietnamese startups from Series A through growth stages."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "openspace-ventures",
       "name": "Openspace Ventures",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Series A", "Series B+"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Series A",
+        "Series B+"
+      ],
       "ticketSize": "$2M – $10M",
       "checkMinUsd": 2000000,
       "checkMaxUsd": 10000000,
-      "sectors": ["Fintech", "B2B SaaS", "Consumer"],
-      "notableVietnamPortfolio": ["Finhay", "Nano Technologies (VUI App)"],
+      "sectors": [
+        "Fintech",
+        "B2B SaaS",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Finhay",
+        "Nano Technologies (VUI App)"
+      ],
       "websiteUrl": "https://www.openspace.vc",
       "submissionUrl": "https://www.openspace.vc",
       "thesis": {
         "vi": "Nhà đầu tư đa giai đoạn có kỷ luật tại Đông Nam Á, tập trung vào các công ty công nghệ B2B và tiêu dùng mang tính chuyển đổi với unit economics vững chắc.",
         "en": "Disciplined multi-stage Southeast Asian investor focused on transformative B2B and consumer technology companies with strong unit economics and operational rigor."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "east-ventures",
       "name": "East Ventures",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Pre-Seed", "Seed", "Series A"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed",
+        "Series A"
+      ],
       "ticketSize": "$250K – $5M",
       "checkMinUsd": 250000,
       "checkMaxUsd": 5000000,
-      "sectors": ["Agnostic", "AI / DeepTech", "B2B SaaS"],
-      "notableVietnamPortfolio": ["Traveloka", "MindX", "Ruangguru"],
+      "sectors": [
+        "Agnostic",
+        "AI / DeepTech",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "Traveloka",
+        "MindX",
+        "Ruangguru"
+      ],
       "websiteUrl": "https://east.vc",
       "submissionUrl": "https://east.vc",
       "thesis": {
         "vi": "Nhà đầu tư tiên phong không giới hạn lĩnh vực trên khắp Đông Nam Á, hậu thuẫn founder Việt Nam từ sớm đến tăng trưởng trong agri-fintech, edtech, ứng dụng AI và hạ tầng số.",
         "en": "Sector-agnostic pioneer across Southeast Asia backing early-to-growth founders in Vietnam across agri-fintech, edtech, AI applications, and digital infrastructure."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "vertex-ventures-southeast-asia-india",
       "name": "Vertex Ventures Southeast Asia & India",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Series A", "Series B+"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Series A",
+        "Series B+"
+      ],
       "ticketSize": "$2M – $12M",
       "checkMinUsd": 2000000,
       "checkMaxUsd": 12000000,
-      "sectors": ["B2B SaaS", "Fintech", "AI / DeepTech", "Consumer"],
-      "notableVietnamPortfolio": ["Validus", "Nium", "PatSnap"],
+      "sectors": [
+        "B2B SaaS",
+        "Fintech",
+        "AI / DeepTech",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Validus",
+        "Nium",
+        "PatSnap"
+      ],
       "websiteUrl": "https://www.vertexventures.sg",
       "submissionUrl": "https://www.vertexventures.sg",
       "thesis": {
         "vi": "Quỹ đầu tư khu vực nòng cốt thuộc mạng lưới Vertex của Temasek, đầu tư vào các công ty phần mềm doanh nghiệp, fintech và deep-tech tăng trưởng cao trên khắp Đông Nam Á.",
         "en": "Anchor regional venture fund backed by Temasek's Vertex network, investing in high-growth enterprise software, fintech, and deep-tech leaders across SEA."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "earth-venture-capital",
       "name": "Earth Venture Capital",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Pre-Seed", "Seed"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
       "ticketSize": "$200K – $1.5M",
       "checkMinUsd": 200000,
       "checkMaxUsd": 1500000,
-      "sectors": ["AI / DeepTech", "Agnostic"],
-      "notableVietnamPortfolio": ["Orbillion Bio"],
+      "sectors": [
+        "AI / DeepTech",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "Orbillion Bio"
+      ],
       "websiteUrl": "https://www.earth.vc",
       "submissionUrl": "https://www.earth.vc",
       "thesis": {
         "vi": "Quỹ đầu tư công nghệ khí hậu toàn cầu có cội rễ tại Việt Nam, hậu thuẫn founder giai đoạn sớm ứng dụng AI, năng lượng sạch và công nghệ khử các-bon trong công nghiệp.",
         "en": "Vietnam-rooted global climate-tech venture fund backing early-stage founders leveraging AI, clean energy, and industrial decarbonization technologies."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "quest-ventures",
       "name": "Quest Ventures",
       "hq": "Singapore",
-      "offices": ["Singapore"],
-      "stages": ["Pre-Seed", "Seed"],
+      "offices": [
+        "Singapore"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
       "ticketSize": "$150K – $1M",
       "checkMinUsd": 150000,
       "checkMaxUsd": 1000000,
-      "sectors": ["B2B SaaS", "Consumer", "AI / DeepTech", "Agnostic"],
-      "notableVietnamPortfolio": ["Carousell", "99.co", "ShopBack"],
+      "sectors": [
+        "B2B SaaS",
+        "Consumer",
+        "AI / DeepTech",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "Carousell",
+        "99.co",
+        "ShopBack"
+      ],
       "websiteUrl": "https://www.questventures.com",
       "submissionUrl": "https://www.questventures.com",
       "thesis": {
         "vi": "Quỹ đầu tư hàng đầu châu Á, hỗ trợ các startup kinh tế số có khả năng mở rộng quy mô tại các thị trường Đông Nam Á mới nổi bao gồm Việt Nam.",
         "en": "Top venture fund in Asia supporting scalable digital economy startups across emerging Southeast Asian markets including Vietnam."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
     },
     {
       "id": "mekong-capital",
       "name": "Mekong Capital",
       "hq": "Vietnam",
-      "offices": ["Ho Chi Minh City"],
-      "stages": ["Series B+"],
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Series B+"
+      ],
       "ticketSize": "$10M – $35M",
       "checkMinUsd": 10000000,
       "checkMaxUsd": 35000000,
-      "sectors": ["Consumer", "Agnostic"],
-      "notableVietnamPortfolio": ["F88", "Pharmacity", "Pizza 4P's", "Gene Solutions"],
+      "sectors": [
+        "Consumer",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "F88",
+        "Pharmacity",
+        "Pizza 4P's",
+        "Gene Solutions"
+      ],
       "websiteUrl": "https://www.mekongcapital.com",
       "submissionUrl": "https://www.mekongcapital.com",
       "thesis": {
         "vi": "Nhà đầu tư tăng trưởng và giai đoạn muộn tiên phong tại Việt Nam, áp dụng đầu tư dựa trên tầm nhìn (Vision Driven Investing) để mở rộng các thương hiệu bán lẻ, y tế và công nghệ dẫn đầu thị trường.",
         "en": "Vietnam's pioneering growth-equity and late-stage consumer investor applying Vision Driven Investing to scale market-leading retail, healthcare, and tech-enabled brands."
       },
-      "lastVerified": "2026-12-13"
+      "lastVerified": "2026-12-13",
+      "organizationType": "VC Fund"
+    },
+    {
+      "id": "nic",
+      "name": "Vietnam National Innovation Center (NIC)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Grants & Non-Equity Support",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 50000,
+      "sectors": [
+        "AI / DeepTech",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "UniVentures Cohort",
+        "STEM & AI Ecosystem"
+      ],
+      "websiteUrl": "https://nic.gov.vn",
+      "submissionUrl": "https://nic.gov.vn",
+      "thesis": {
+        "vi": "Trung tâm Đổi mới sáng tạo Quốc gia thuộc Bộ Kế hoạch và Đầu tư, hỗ trợ ươm tạo công nghệ, nhân lực AI bán dẫn, sandbox chính sách và các chương trình đồng hành như UniVentures.",
+        "en": "Government-backed national innovation hub under the Ministry of Planning and Investment supporting tech incubation, AI/semiconductor talent, regulatory sandboxes, and ecosystem co-programs like UniVentures."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "svf",
+      "name": "Startup Vietnam Foundation (SVF)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Non-Equity & Readiness Support",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 25000,
+      "sectors": [
+        "Agnostic",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "Co4Growth Alumni",
+        "Techfest Ecosystems"
+      ],
+      "websiteUrl": "https://svf.org.vn",
+      "submissionUrl": "https://svf.org.vn",
+      "thesis": {
+        "vi": "Quỹ hỗ trợ khởi nghiệp phi lợi nhuận xã hội hóa đầu tiên tại Việt Nam, cung cấp coaching sẵn sàng gọi vốn (Co4Growth), kết nối mentor và tư vấn hệ sinh thái đổi mới sáng tạo cấp tỉnh.",
+        "en": "Vietnam's first socialized non-profit startup support foundation providing investment readiness coaching (Co4Growth), mentor matching, and provincial innovation ecosystem consulting."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Ecosystem Support Fund"
+    },
+    {
+      "id": "block71-vietnam",
+      "name": "BLOCK71 Vietnam (NUS Enterprise)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City",
+        "Hanoi"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Up to $25K Equity-Free Award",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 25000,
+      "sectors": [
+        "AI / DeepTech",
+        "B2B SaaS",
+        "Agnostic"
+      ],
+      "notableVietnamPortfolio": [
+        "UniVentures Top 10",
+        "84X Retail-Tech Cohort"
+      ],
+      "websiteUrl": "https://nusx.edu.sg/startups/b71/vietnam",
+      "submissionUrl": "https://nusx.edu.sg/startups/b71/vietnam",
+      "thesis": {
+        "vi": "Trung tâm đổi mới sáng tạo thuộc NUS Enterprise tại TP.HCM và Hà Nội, vận hành chương trình ươm tạo đại học UniVentures (ngân sách giải thưởng $250K) và gia tốc B2B retail-tech 84X với cửa ngõ thị trường Singapore.",
+        "en": "NUS Enterprise-backed innovation hub in HCMC and Hanoi running the UniVentures university incubation program ($250K award pool) and the 84X B2B retail-tech accelerator with Singapore market access."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "vsv-capital",
+      "name": "VSV Capital (Vietnam Silicon Valley)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "$30K – $250K+",
+      "checkMinUsd": 30000,
+      "checkMaxUsd": 250000,
+      "sectors": [
+        "Agnostic",
+        "B2B SaaS",
+        "Fintech",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Lozi",
+        "Base.vn",
+        "Finhay"
+      ],
+      "websiteUrl": "https://www.vsvcapital.com.vn",
+      "submissionUrl": "https://www.vsvcapital.com.vn",
+      "thesis": {
+        "vi": "Cơ hội tăng tốc khởi nghiệp và quỹ đầu tư sớm tiên phong tại Việt Nam (thành lập 2014), vận hành cohort chuyên sâu 12 tuần với 70+ khoản đầu tư trong lĩnh vực tiêu dùng, SaaS và fintech.",
+        "en": "Vietnam's pioneering startup accelerator and early-stage venture firm (founded 2014) running a 12-week intensive cohort with 70+ investments across consumer, SaaS, and fintech."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "viisa",
+      "name": "VIISA (Vietnam Innovative Startup Accelerator)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Up to $15K Cash + $200K Follow-On",
+      "checkMinUsd": 15000,
+      "checkMaxUsd": 200000,
+      "sectors": [
+        "B2B SaaS",
+        "Consumer",
+        "Fintech",
+        "AI / DeepTech"
+      ],
+      "notableVietnamPortfolio": [
+        "WisePass",
+        "CyFeer",
+        "Goong",
+        "SecurityBox"
+      ],
+      "websiteUrl": "https://www.viisa.vn",
+      "submissionUrl": "https://www.viisa.vn",
+      "thesis": {
+        "vi": "Chương trình tăng tốc hậu thuẫn bởi doanh nghiệp (FPT, Dragon Capital, Hanwha) với cohort 3 tháng tại TP.HCM, credit kỹ thuật trên $100K, quyền truy cập pilot doanh nghiệp và vốn seed nối vòng.",
+        "en": "Corporate-backed acceleration program (FPT, Dragon Capital, Hanwha) offering a 3-month HCMC cohort, $100K+ technical credits, enterprise pilot access, and follow-on seed capital."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "dmz-vietnam",
+      "name": "DMZ Vietnam (formerly Zone Startups Vietnam)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Up to $350K Seed",
+      "checkMinUsd": 50000,
+      "checkMaxUsd": 350000,
+      "sectors": [
+        "Fintech",
+        "B2B SaaS",
+        "AI / DeepTech",
+        "Consumer"
+      ],
+      "notableVietnamPortfolio": [
+        "Fundiin",
+        "CloudE",
+        "Gostream",
+        "Bravo"
+      ],
+      "websiteUrl": "https://dmzventuresvietnam.com",
+      "submissionUrl": "https://dmzventuresvietnam.com",
+      "thesis": {
+        "vi": "Thuộc mạng lưới DMZ toàn cầu, hỗ trợ founder công nghệ giai đoạn sớm tại Việt Nam với mentor 1-kèm-1, đối tác pilot doanh nghiệp và vốn vòng seed đến $350K.",
+        "en": "Part of the global DMZ network supporting early-stage tech founders in Vietnam with 1-on-1 mentorship, corporate pilot partnerships, and seed-stage capital up to $350K."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "bk-holdings-bk-fund",
+      "name": "BK Holdings & BK Fund (HUST)",
+      "hq": "Vietnam",
+      "offices": [
+        "Hanoi"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "Incubation + Spin-Off Seed Capital",
+      "checkMinUsd": 20000,
+      "checkMaxUsd": 150000,
+      "sectors": [
+        "AI / DeepTech",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "HUST Deep-Tech Spin-offs",
+        "Lab2Market Cohort"
+      ],
+      "websiteUrl": "https://bkholdings.com.vn",
+      "submissionUrl": "https://bkholdings.com.vn",
+      "thesis": {
+        "vi": "Cánh tay chuyển giao công nghệ và ươm tạo của Đại học Bách Khoa Hà Nội (HUST), vận hành Lab2Market, BK Fund Accelerator và Chương trình Ươm tạo Việt Nam – Nhật Bản.",
+        "en": "Technology transfer and incubation arm of Hanoi University of Science and Technology (HUST) operating Lab2Market, BK Fund Accelerator, and the Vietnam-Japan Incubation Program."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "shtp-ic",
+      "name": "Saigon Hi-Tech Park Incubation Center (SHTP-IC)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "R&D Lab & Public Incubation",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 50000,
+      "sectors": [
+        "AI / DeepTech"
+      ],
+      "notableVietnamPortfolio": [
+        "SHTP Deep-Tech & AIoT Startups"
+      ],
+      "websiteUrl": "https://shtp.hochiminhcity.gov.vn",
+      "submissionUrl": "https://shtp.hochiminhcity.gov.vn",
+      "thesis": {
+        "vi": "Trung tâm ươm tạo công nghệ công lập trong Khu công nghệ cao Sài Gòn, cung cấp phòng lab R&D, hỗ trợ nguyên mẫu hardware/AIoT/bán dẫn, thương mại hóa IP và kết nối gọi vốn với nhà đầu tư.",
+        "en": "Public technology incubator inside Saigon Hi-Tech Park providing R&D lab access, hardware/AIoT/semiconductor prototyping support, IP commercialization, and investor pitch matchmaking."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "ueh-institute-innovation",
+      "name": "UEH Institute of Innovation (UII)",
+      "hq": "Vietnam",
+      "offices": [
+        "Ho Chi Minh City"
+      ],
+      "stages": [
+        "Pre-Seed"
+      ],
+      "ticketSize": "6-Month Incubation & Sandbox",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 25000,
+      "sectors": [
+        "Agnostic",
+        "B2B SaaS",
+        "Fintech"
+      ],
+      "notableVietnamPortfolio": [
+        "UII Incubated Startups"
+      ],
+      "websiteUrl": "https://uii.ueh.edu.vn",
+      "submissionUrl": "https://uii.ueh.edu.vn",
+      "thesis": {
+        "vi": "Viện Đổi mới sáng tạo thuộc Đại học Kinh tế TP.HCM, vận hành lộ trình ươm tạo 6 tháng có cấu trúc, sandbox chính sách/doanh nghiệp và các ngày demo học viện – công nghiệp khu vực.",
+        "en": "University of Economics Ho Chi Minh City innovation institute running a structured 6-month incubation track, regulatory/business sandbox, and regional academic-industry demo days."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Incubator / Accelerator"
+    },
+    {
+      "id": "dnes-danang",
+      "name": "DNES (Da Nang Business Incubator)",
+      "hq": "Vietnam",
+      "offices": [
+        "Da Nang"
+      ],
+      "stages": [
+        "Pre-Seed",
+        "Seed"
+      ],
+      "ticketSize": "PPP Incubation & Angel Access",
+      "checkMinUsd": 0,
+      "checkMaxUsd": 50000,
+      "sectors": [
+        "Agnostic",
+        "Consumer",
+        "B2B SaaS"
+      ],
+      "notableVietnamPortfolio": [
+        "Dat Bike (Early Cohort)",
+        "Hekate",
+        "Umbalena"
+      ],
+      "websiteUrl": "https://dnes.vn",
+      "submissionUrl": "https://dnes.vn",
+      "thesis": {
+        "vi": "Trung tâm ươm tạo startup công – tư (PPP) tiêu biểu của miền Trung Việt Nam, vận hành cohort ươm tạo tương tác FINC+ 3–6 tháng, không gian làm việc chung và hội nghị khởi nghiệp SURF thường niên.",
+        "en": "Central Vietnam's flagship public-private startup incubator running the 3-to-6-month FINC+ interactive incubation cohort, coworking hub, and the annual SURF startup conference."
+      },
+      "lastVerified": "2026-12-13",
+      "organizationType": "Ecosystem Support Fund"
     }
   ]
 }

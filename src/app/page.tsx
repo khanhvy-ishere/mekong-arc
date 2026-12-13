@@ -120,7 +120,7 @@ export default function HomePage() {
             {
               icon: <IconGlobe size={26} />,
               title: "Verified VC Directory",
-              body: "20 active Vietnam & SEA funds with ticket sizes, stages, sectors and portfolio — verified 2026-12-13.",
+              body: "30 active Vietnam & SEA funds, incubators and accelerators with ticket sizes, stages, sectors and portfolio — verified 2026-12-13.",
             },
             {
               icon: <IconChart size={26} />,
