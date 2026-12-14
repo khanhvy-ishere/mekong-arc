@@ -102,10 +102,11 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
   const faqs = getInsightFaqs(insight.translationSlug, insight.language);
   const headings = getHeadings(insight.body);
   // Spread the centrally-registered MDX components (includes VerificationBox,
-  // AnalystTake, etc.) and keep table/RelatedSolution/NewsWireItem for backward
-  // compatibility with inline declarations in content files.
+  // AnalystTake, headingComponents, etc.) and keep table/RelatedSolution/NewsWireItem
+  // for backward compatibility with inline declarations in content files.
   const pageMdxComponents = {
     ...mdxComponents,
+    ...headingComponents,
     table: MdxTable,
     RelatedSolution,
     NewsWireItem,
@@ -154,14 +155,14 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
           lastUpdated={insight.lastUpdated}
         />
         <span aria-hidden>·</span>
-        <span>Source: Mekong Arc</span>
+        <span>{insight.language === "vi" ? "Nguồn: Mekong Arc" : "Source: Mekong Arc"}</span>
         <CitationButton title={insight.title} url={canonicalUrl} />
       </div>
 
       {/* BLUF Executive Summary Box (mandatory) */}
       <aside className="bluf-callout mt-8 rounded-r-lg p-5" aria-label="BLUF executive summary">
         <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-crimson">
-          BLUF — Bottom Line Up Front
+          {insight.language === "vi" ? "Tóm tắt Cốt lõi (BLUF)" : "BLUF — Bottom Line Up Front"}
         </p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm font-medium leading-relaxed text-midnight">
           {insight.bluf.map((bullet) => (
@@ -200,10 +201,12 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
       {/* Footer citation + attribution */}
       <div className="mt-12 rounded-lg border border-divider bg-offwhite p-5">
         <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Attribution
+          {insight.language === "vi" ? "Trích dẫn nguồn" : "Attribution"}
         </p>
         <p className="mt-2 text-sm text-midnight">
-          Source: Mekong Arc, {new Date(insight.lastUpdated).toLocaleDateString("en-US", { month: "long", year: "numeric" })} — {insight.title}{" "}
+          {insight.language === "vi" 
+            ? `Nguồn: Mekong Arc, ${new Date(insight.lastUpdated).toLocaleDateString("vi-VN", { month: "long", year: "numeric" })}`
+            : `Source: Mekong Arc, ${new Date(insight.lastUpdated).toLocaleDateString("en-US", { month: "long", year: "numeric" })}`} — {insight.title}{" "}
           {canonicalUrl}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
