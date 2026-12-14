@@ -2,24 +2,28 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* 70% Light surfaces — reading & data */
+  /* 70% Light surfaces — reading & data (editorial journalism palette) */
   --color-canvas: #ffffff;
-  --color-offwhite: #f8fafc;
+  --color-offwhite: #faf9f6;
   --color-divider: #e2e8f0;
+  --color-paper: #faf9f6;
+  --color-cream: #f5f1ea;
 
   /* 30% Dark surfaces — institutional framing */
   --color-midnight: #0f172a;
   --color-navy-glow: #0f1d42;
   --color-royal: #1d4ed8;
 
-  /* Strategic accents */
+  /* Strategic accents — editorial green for category kickers */
   --color-crimson: #991b1b;
   --color-sky: #38bdf8;
   --color-sky-soft: #60a5fa;
+  --color-emerald: #047857;
 
-  --font-display: var(--font-newsreader);
+  --font-serif: var(--font-newsreader);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-newsreader);
 }
 
 html {
@@ -158,4 +162,78 @@ body {
   opacity: 1;
   border-color: var(--color-royal);
   color: var(--color-royal);
+}
+
+/* ── Editorial Journalism Utilities ─────────────────────────────────── */
+
+/* Paper-white background with warm cream accent blocks */
+.editorial-bg {
+  background-color: var(--color-paper);
+}
+
+/* Editorial category kicker — emerald green uppercase tracking */
+.editorial-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-emerald);
+}
+
+/* Lead story headline — serif, large, bold, tight leading */
+.editorial-headline {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  transition: color 0.15s ease;
+}
+.editorial-headline:hover {
+  color: #475569;
+}
+
+/* Standfirst/deck — sans, readable size, relaxed leading */
+.editorial-standfirst {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.625;
+  color: #475569;
+}
+
+/* Editorial data strip — cream background with subtle border */
+.editorial-data-strip {
+  background-color: var(--color-cream);
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+}
+
+/* Numbered list items for "Most Read" — large serif numbers */
+.editorial-number {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  line-height: 1;
+}
+
+/* Editorial newsletter box — dark background, white text */
+.editorial-newsletter-box {
+  background-color: #0f172a;
+  color: white;
+  padding: 1.5rem;
+}
+
+/* Article body text — comfortable reading width */
+.editorial-body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #1e293b;
+}
+
+/* BLUF callout — editorial style with left border */
+.editorial-bluf {
+  border-left: 4px solid #0f172a;
+  background-color: rgba(245, 241, 234, 0.7);
+  padding: 1.25rem;
 }
