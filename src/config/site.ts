@@ -13,10 +13,11 @@ export const SITE_CONFIG = {
   email: "hello@mekongarc.vc",
   contactEmail: "khanhvyng.forwork@gmail.com",
   aiCrawlers: [
-    "OAI-SearchBot",
-    "OAI-Overdrive",
-    "PerplexityBot",
+    "Googlebot",
     "Google-Extended",
+    "GPTBot",
+    "OAI-SearchBot",
+    "PerplexityBot",
     "ClaudeBot",
   ],
 } as const;
