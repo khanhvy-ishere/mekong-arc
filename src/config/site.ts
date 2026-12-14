@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   description:
     "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam — 30 verified funds and incubators, bilingual VI/EN, every number sourced.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mekong-arc-web.vercel.app",
-  substackUrl: "",
+  substackUrl: process.env.NEXT_PUBLIC_SUBSTACK_URL || "",
   linkedinUrl: "",
   email: "hello@mekongarc.vc",
   contactEmail: "khanhvyng.forwork@gmail.com",
