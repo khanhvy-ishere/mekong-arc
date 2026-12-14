@@ -2,23 +2,28 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* 70% Light surfaces — reading & data (editorial journalism palette) */
-  --color-canvas: #ffffff;
+  /* Human-Oriented Design — Warm Alabaster reading palette */
+  --color-canvas: #faf9f6; /* Warm Alabaster — primary page background */
+  --color-paper: #faf9f6;
+  --color-warm-sand: #f3f0e8; /* Warm Sand — accent blocks & quote boxes */
+  --color-cream: #f5f1ea;
   --color-offwhite: #faf9f6;
   --color-divider: #e2e8f0;
-  --color-paper: #faf9f6;
-  --color-cream: #f5f1ea;
 
-  /* 30% Dark surfaces — institutional framing */
+  /* Charcoal Ink text palette */
+  --color-ink: #111827; /* Charcoal Ink — primary text */
+  --color-ink-secondary: #4b5563; /* Secondary text */
+
+  /* Midnight Navy & Deep Emerald — professional accents */
   --color-midnight: #0f172a;
   --color-navy-glow: #0f1d42;
   --color-royal: #1d4ed8;
+  --color-emerald: #047857; /* Deep Emerald — category kickers & CTAs */
 
-  /* Strategic accents — editorial green for category kickers */
+  /* Legacy accents */
   --color-crimson: #991b1b;
   --color-sky: #38bdf8;
   --color-sky-soft: #60a5fa;
-  --color-emerald: #047857;
 
   --font-serif: var(--font-newsreader);
   --font-sans: var(--font-inter);
@@ -31,8 +36,8 @@ html {
 }
 
 body {
-  background: var(--color-canvas);
-  color: #0f172a;
+  background: var(--color-canvas); /* Warm Alabaster */
+  color: var(--color-ink); /* Charcoal Ink */
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
