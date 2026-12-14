@@ -12,6 +12,11 @@ export const SITE_CONFIG = {
   linkedinUrl: "",
   email: "hello@mekongarc.vc",
   contactEmail: "khanhvyng.forwork@gmail.com",
+  authorName: "Khánh Vy",
+  authorRole: {
+    vi: "Nghiên cứu & Thẩm định Dữ liệu · Mekong Arc",
+    en: "Research & Deal Intelligence · Mekong Arc",
+  },
   aiCrawlers: [
     "Googlebot",
     "Google-Extended",

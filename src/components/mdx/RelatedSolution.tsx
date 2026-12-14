@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useUiLang } from "@/lib/i18n";
 
 interface RelatedSolutionProps {
   title: string;
@@ -16,11 +19,12 @@ export function RelatedSolution({
   linkLabel,
   href,
 }: RelatedSolutionProps) {
+  const lang = useUiLang();
   const isExternal = /^https?:\/\//.test(href);
   return (
     <aside className="not-prose my-8 rounded-r-lg border-l-4 border-midnight bg-offwhite px-5 py-4 sm:px-6 sm:py-5">
       <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-crimson">
-        Related Solution
+        {lang === "vi" ? "Bước Tiếp theo" : "Related Solution"}
       </p>
       <h3 className="mt-1.5 font-display text-base font-bold leading-snug text-midnight">
         {title}

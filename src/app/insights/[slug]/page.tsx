@@ -155,7 +155,15 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
           lastUpdated={insight.lastUpdated}
         />
         <span aria-hidden>·</span>
-        <span>{insight.language === "vi" ? "Nguồn: Mekong Arc" : "Source: Mekong Arc"}</span>
+        {insight.language === "vi" ? (
+          <Link href="/about" className="text-royal hover:underline">
+            Phân tích bởi {SITE_CONFIG.authorName} · Nghiên cứu Mekong Arc
+          </Link>
+        ) : (
+          <Link href="/about" className="text-royal hover:underline">
+            By {SITE_CONFIG.authorName} · Mekong Arc Research
+          </Link>
+        )}
         <CitationButton title={insight.title} url={canonicalUrl} />
       </div>
 
