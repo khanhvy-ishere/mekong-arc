@@ -19,7 +19,7 @@ import { IconArrowUpRight } from "@/components/DualToneIcons";
 import { MdxTable } from "@/components/MdxTable";
 import { RelatedSolution } from "@/components/mdx/RelatedSolution";
 import { NewsWireItem } from "@/components/mdx/NewsWireItem";
-import { headingComponents } from "@/mdx-components";
+import { headingComponents, mdxComponents } from "@/mdx-components";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -101,8 +101,11 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
   const jsonLd = articleJsonLd(insight, canonicalUrl);
   const faqs = getInsightFaqs(insight.translationSlug, insight.language);
   const headings = getHeadings(insight.body);
-  const mdxComponents = {
-    ...headingComponents,
+  // Spread the centrally-registered MDX components (includes VerificationBox,
+  // AnalystTake, etc.) and keep table/RelatedSolution/NewsWireItem for backward
+  // compatibility with inline declarations in content files.
+  const pageMdxComponents = {
+    ...mdxComponents,
     table: MdxTable,
     RelatedSolution,
     NewsWireItem,
@@ -181,12 +184,12 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
         )}
       </aside>
 
-      {/* MDX body — prose typography; mdxComponents wraps tables with a
+      {/* MDX body — prose typography; pageMdxComponents wraps tables with a
           "Copy Table (Markdown)" button */}
       <div className="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-a:text-royal">
         <MDXRemote
           source={insight.body}
-          components={mdxComponents}
+          components={pageMdxComponents}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>
