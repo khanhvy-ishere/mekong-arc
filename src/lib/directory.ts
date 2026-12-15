@@ -33,6 +33,14 @@ export interface Fund {
   activityStatus?: "active" | "selective" | "quiet";
   /** Field verification note (bilingual), empty string = not yet filled. */
   verificationNote?: { vi: string; en: string };
+  
+  // NEW FIELDS — 2026 Q1 Update
+  /** Minimum product stage the fund typically considers */
+  productStage?: "idea-mvp" | "early-revenue" | "scaling" | "growth";
+  /** Preferred outreach method for founders */
+  outreachMethod?: "online-form" | "direct-email" | "warm-intro";
+  /** True for quality funds that receive fewer spam decks (less crowded) */
+  lessSolicited?: boolean;
 }
 
 export interface DirectoryDataset {
