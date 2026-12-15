@@ -36,7 +36,7 @@ export default function HomePage() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/directory"
-              className="inline-flex items-center gap-2 rounded bg-[#047857] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#036c4f]"
+              className="inline-flex items-center gap-2 rounded bg-crimson px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7f1d1d]"
             >
               Tra cứu 30 Quỹ & Vườn ươm
               <IconArrowUpRight size={16} />
@@ -155,7 +155,7 @@ export default function HomePage() {
             href={SITE_CONFIG.substackUrl || "#"}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block rounded bg-[#047857] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#036c4f]"
+            className="mt-4 inline-block rounded bg-crimson px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#7f1d1d]"
           >
             Đăng ký miễn phí →
           </a>

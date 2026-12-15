@@ -32,7 +32,7 @@ export function VerificationBox({
           </p>
         </div>
         <div className="p-4">
-          <p className="text-[0.65rem] font-bold uppercase tracking-wider text-emerald-600">
+          <p className="text-[0.65rem] font-bold uppercase tracking-wider text-crimson">
             {lang === "vi" ? "Thực tế kiểm chứng" : "Ground Truth"}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-700">

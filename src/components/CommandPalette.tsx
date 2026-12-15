@@ -200,7 +200,7 @@ export function CommandPalette() {
                     <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-100">
                       {result.type === "fund" ? (
                         <svg
-                          className="h-3.5 w-3.5 text-[#047857]"
+                          className="h-3.5 w-3.5 text-crimson"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -214,7 +214,7 @@ export function CommandPalette() {
                         </svg>
                       ) : (
                         <svg
-                          className="h-3.5 w-3.5 text-[#047857]"
+                          className="h-3.5 w-3.5 text-crimson"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"

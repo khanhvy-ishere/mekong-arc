@@ -250,9 +250,9 @@ function WireRow({ insight }: { insight: InsightMeta }) {
   return (
     <article className="py-3.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-          {categoryLabel(insight.category, lang)}
-        </span>
+      <p className="editorial-kicker">
+        {categoryLabel(insight.category, lang)}
+      </p>
         <time
           dateTime={insight.lastUpdated}
           className="num shrink-0 text-xs font-semibold text-slate-400"
@@ -287,7 +287,7 @@ function EditorialRow({ insight }: { insight: InsightMeta }) {
         {/* Left — Content */}
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            <span className="text-xs font-bold uppercase tracking-widest text-crimson">
               {categoryLabel(insight.category, lang)}
             </span>
             <span className="num text-xs font-semibold text-slate-400">
@@ -429,7 +429,7 @@ function CategoryView({
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                <span className="text-xs font-bold uppercase tracking-widest text-crimson">
                   {categoryLabel(insight.category, lang)}
                 </span>
                 <span className="num text-xs font-semibold text-slate-400">

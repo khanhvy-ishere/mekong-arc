@@ -35,12 +35,12 @@ export function EditorColophon() {
 
               {/* Three-step verification process */}
               <div className="mt-4 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#047857]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-crimson">
                   {lang === "vi" ? "Quy trình Kiểm chứng Dữ liệu" : "Data Verification Process"}
                 </p>
                 <ol className="space-y-1.5 text-sm text-[#4B5563]">
                   <li className="flex items-start gap-2">
-                    <span className="num mt-0.5 text-xs font-bold text-[#047857]">01</span>
+                    <span className="num mt-0.5 text-xs font-bold text-crimson">01</span>
                     <span>
                       {lang === "vi"
                         ? "Đối chiếu báo cáo thương vụ từ nguồn gốc (DealStreetAsia, Crunchbase, báo cáo quỹ)"
@@ -48,7 +48,7 @@ export function EditorColophon() {
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="num mt-0.5 text-xs font-bold text-[#047857]">02</span>
+                    <span className="num mt-0.5 text-xs font-bold text-crimson">02</span>
                     <span>
                       {lang === "vi"
                         ? "Rà soát hoạt động giải ngân 12 tháng qua để xác nhận capital deployment thực tế"
@@ -56,7 +56,7 @@ export function EditorColophon() {
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="num mt-0.5 text-xs font-bold text-[#047857]">03</span>
+                    <span className="num mt-0.5 text-xs font-bold text-crimson">03</span>
                     <span>
                       {lang === "vi"
                         ? "Ghi chú khẩu vị thực tế từ thị trường và phỏng vấn founder/quỹ"
@@ -145,7 +145,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                   id="fund-name"
                   type="text"
                   required
-                  className="mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#047857] focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-crimson focus:outline-none"
                   placeholder={lang === "vi" ? "VD: Do Ventures" : "e.g., Do Ventures"}
                 />
               </div>
@@ -161,7 +161,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                   id="suggestion"
                   required
                   rows={4}
-                  className="mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#047857] focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-crimson focus:outline-none"
                   placeholder={
                     lang === "vi"
                       ? "VD: Quy mô đầu tư đã tăng từ $500K lên $1M từ Q3/2026"
@@ -173,7 +173,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
               <div className="flex gap-2 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 rounded bg-[#047857] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#036c4f]"
+                  className="flex-1 rounded bg-crimson px-4 py-2 text-sm font-bold text-white transition hover:bg-[#7f1d1d]"
                 >
                   {lang === "vi" ? "Gửi góp ý" : "Submit"}
                 </button>
@@ -189,9 +189,9 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <div className="py-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#047857]/10">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-crimson/10">
               <svg
-                className="h-6 w-6 text-[#047857]"
+                className="h-6 w-6 text-crimson"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

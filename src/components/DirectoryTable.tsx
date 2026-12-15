@@ -81,7 +81,7 @@ function CopyFundButton({ fund }: { fund: Fund }) {
 const TYPE_STYLE: Record<Fund["organizationType"], string> = {
   "VC Fund": "border-royal/30 bg-royal/5 text-royal",
   "Incubator / Accelerator": "border-crimson/30 bg-crimson/5 text-crimson",
-  "Ecosystem Support Fund": "border-emerald-300/60 bg-emerald-50 text-emerald-700",
+  "Ecosystem Support Fund": "border-red-300/60 bg-red-50 text-crimson",
 };
 
 // Recommended memos for the profile modal: AI/DeepTech sectors map to the AI
@@ -151,7 +151,7 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
               <span
                 className={`ml-2 inline-flex rounded-full px-2 py-0.5 text-[0.6rem] font-bold ${
                   fund.activityStatus === "active"
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-red-50 text-crimson"
                     : fund.activityStatus === "selective"
                     ? "bg-amber-50 text-amber-700"
                     : "bg-slate-100 text-slate-500"
@@ -257,8 +257,8 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
           )}
 
           {fund.directVerified && (
-            <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-crimson">
                 <IconCheck size={14} />
                 {lang === "vi"
                   ? "✓ Đã xác minh trực tiếp với đại diện tổ chức"

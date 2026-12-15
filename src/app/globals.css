@@ -14,13 +14,12 @@
   --color-ink: #111827; /* Charcoal Ink — primary text */
   --color-ink-secondary: #4b5563; /* Secondary text */
 
-  /* Midnight Navy & Deep Emerald — professional accents */
+  /* Midnight Navy & Crimson — professional accents */
   --color-midnight: #0f172a;
   --color-navy-glow: #0f1d42;
   --color-royal: #1d4ed8;
-  --color-emerald: #047857; /* Deep Emerald — category kickers & CTAs */
 
-  /* Legacy accents */
+  /* Primary accent — Crimson red for category kickers & CTAs */
   --color-crimson: #991b1b;
   --color-sky: #38bdf8;
   --color-sky-soft: #60a5fa;
@@ -176,13 +175,13 @@ body {
   background-color: var(--color-paper);
 }
 
-/* Editorial category kicker — emerald green uppercase tracking */
+/* Editorial category kicker — crimson red uppercase tracking */
 .editorial-kicker {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-emerald);
+  color: var(--color-crimson);
 }
 
 /* Lead story headline — serif, large, bold, tight leading */
