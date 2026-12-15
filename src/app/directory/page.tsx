@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { directoryData, getAllFunds } from "@/lib/directory";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
+import { CuratedQuickPicksWrapper } from "@/components/CuratedQuickPicksWrapper";
 import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBlock";
 import { DataDisclaimer } from "@/components/DataDisclaimer";
 import { faqJsonLd } from "@/components/FaqBlock";
 import { DirectoryHeader, DirectoryFootnote } from "@/components/DirectoryHeader";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { VerificationBox } from "@/components/mdx/VerificationBox";
 
 export const metadata: Metadata = {
   title: "Vietnam VC Funds, Accelerators & Startup Support Directory",
@@ -76,11 +78,22 @@ export default function DirectoryPage() {
 
       <DirectoryHeader />
 
+      <CuratedQuickPicksWrapper />
+
       <div className="mt-8">
         <QuickFundFilter funds={funds} />
       </div>
 
       <DataDisclaimer />
+
+      <div className="mt-8">
+        <VerificationBox 
+          claimTitle="Lưu ý quan trọng về Quy mô Quỹ VC vs. Tổng AUM Tập đoàn"
+          groundTruth="Nhiều bài báo nhầm lẫn giữa quy mô quỹ VC thực tế và tổng tài sản quản lý (AUM) của toàn tập đoàn. Ví dụ: VinaCapital có AUM $3.8 tỷ nhưng đây là tổng tài sản qua 7 lớp tài sản (VC, PE, Bất động sản, Chứng khoán, v.v.), không phải riêng quỹ VC. Quy mô séc VC thực tế thường không công bố (Undisclosed) hoặc nhỏ hơn nhiều."
+          publicClaim="VinaCapital quản lý $3.8 tỷ"
+          sourceNote="Nguồn: Báo cáo thường niên VinaCapital, Tracxn, và xác minh trực tiếp từ các quỹ"
+        />
+      </div>
 
       <DirectoryFootnote />
 

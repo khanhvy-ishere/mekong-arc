@@ -338,6 +338,8 @@ interface DirectoryTableProps {
 export function DirectoryTable({ funds, bare = false, hideCaption = false }: DirectoryTableProps) {
   const lang = useUiLang();
   const [profileId, setProfileId] = useState<string | null>(null);
+  const [productStageFilter, setProductStageFilter] = useState<string>("all");
+  const [lessSolicitedOnly, setLessSolicitedOnly] = useState(false);
 
   if (funds.length === 0) {
     return (
