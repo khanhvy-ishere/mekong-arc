@@ -101,7 +101,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "ascend-vietnam-ventures",
@@ -225,7 +228,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "monks-hill-ventures",
@@ -308,7 +314,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": true
     },
     {
       "id": "golden-gate-ventures",
@@ -348,7 +357,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "antler-vietnam",
@@ -385,7 +397,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "nextrans",
@@ -426,7 +441,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "vinacapital-ventures",
@@ -510,7 +528,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "500-global-southeast-asia",
@@ -549,7 +570,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "jungle-ventures",
@@ -588,7 +612,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "openspace-ventures",
@@ -667,7 +694,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "vertex-ventures-southeast-asia-india",
@@ -706,7 +736,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "earth-venture-capital",
@@ -741,7 +774,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "quest-ventures",
@@ -780,7 +816,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "early-revenue",
+      "outreachMethod": "online-form",
+      "lessSolicited": false
     },
     {
       "id": "mekong-capital",
@@ -817,7 +856,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "scaling",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "nic",
@@ -853,7 +895,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "svf",
@@ -889,7 +934,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "block71-vietnam",
@@ -927,7 +975,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "vsv-capital",
@@ -1017,7 +1068,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "dmz-vietnam",
@@ -1061,7 +1115,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "bk-holdings-bk-fund",
@@ -1101,7 +1158,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "shtp-ic",
@@ -1135,7 +1195,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "ueh-institute-innovation",
@@ -1170,7 +1233,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "dnes-danang",
@@ -1208,7 +1274,10 @@
       "verificationNote": {
         "vi": "",
         "en": ""
-      }
+      },
+      "productStage": "idea-mvp",
+      "outreachMethod": "warm-intro",
+      "lessSolicited": false
     },
     {
       "id": "ansible-ventures",

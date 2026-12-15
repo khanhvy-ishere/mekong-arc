@@ -363,9 +363,34 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
   const [profileId, setProfileId] = useState<string | null>(null);
   const [productStageFilter, setProductStageFilter] = useState<string>("all");
   const [lessSolicitedOnly, setLessSolicitedOnly] = useState(false);
+  const [curatedFundIds, setCuratedFundIds] = useState<string[] | null>(null);
+
+  // Listen for curated picks events from CuratedQuickPicksWrapper
+  useEffect(() => {
+    const handleSelect = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      setCuratedFundIds(customEvent.detail.fundIds);
+    };
+
+    const handleReset = () => {
+      setCuratedFundIds(null);
+    };
+
+    window.addEventListener("curatedPicksSelect", handleSelect);
+    window.addEventListener("curatedPicksReset", handleReset);
+
+    return () => {
+      window.removeEventListener("curatedPicksSelect", handleSelect);
+      window.removeEventListener("curatedPicksReset", handleReset);
+    };
+  }, []);
 
   // Apply filters
   const filteredFunds = funds.filter((fund) => {
+    // Curated picks filter (highest priority)
+    if (curatedFundIds && !curatedFundIds.includes(fund.id)) {
+      return false;
+    }
     // Product stage filter
     if (productStageFilter !== "all" && fund.productStage !== productStageFilter) {
       return false;
@@ -422,10 +447,26 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
         </label>
 
         {/* Active filter count */}
-        {(productStageFilter !== "all" || lessSolicitedOnly) && (
+        {(productStageFilter !== "all" || lessSolicitedOnly || curatedFundIds) && (
           <span className="ml-auto text-xs font-medium text-slate-500">
             {filteredFunds.length} / {funds.length} {lang === "vi" ? "quỹ" : "funds"}
           </span>
+        )}
+
+        {/* Clear curated picks button */}
+        {curatedFundIds && (
+          <button
+            type="button"
+            onClick={() => {
+              setCuratedFundIds(null);
+              // Also dispatch reset to sync with CuratedQuickPicksWrapper
+              const event = new CustomEvent("curatedPicksReset");
+              window.dispatchEvent(event);
+            }}
+            className="rounded border border-crimson/30 bg-crimson/5 px-3 py-1 text-xs font-semibold text-crimson transition hover:bg-crimson/10"
+          >
+            ✕ {lang === "vi" ? "Bỏ chọn Quick Picks" : "Clear Quick Picks"}
+          </button>
         )}
       </div>
 
