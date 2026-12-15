@@ -12,6 +12,7 @@ import {
   getTranslation,
 } from "@/lib/insights";
 import { CitationButton } from "@/components/CitationButton";
+import { ShareArticleBar } from "@/components/ShareArticleBar";
 import { MemoMeta } from "@/components/MemoMeta";
 import { FaqBlock, faqJsonLd } from "@/components/FaqBlock";
 import { StickyToc } from "@/components/StickyToc";
@@ -166,6 +167,9 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
         )}
         <CitationButton title={insight.title} url={canonicalUrl} />
       </div>
+
+      {/* Share Article Bar */}
+      <ShareArticleBar title={insight.title} url={canonicalUrl} />
 
       {/* BLUF Executive Summary Box (mandatory) */}
       <aside className="bluf-callout mt-8 rounded-r-lg p-5" aria-label="BLUF executive summary">

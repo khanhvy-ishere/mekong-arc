@@ -4,6 +4,7 @@ import { RelatedSolution } from "@/components/mdx/RelatedSolution";
 import { NewsWireItem } from "@/components/mdx/NewsWireItem";
 import { VerificationBox } from "@/components/mdx/VerificationBox";
 import { AnalystTake } from "@/components/mdx/AnalystTake";
+import { SaasValuationCalculator } from "@/components/SaasValuationCalculator";
 
 // The table wrapper receives the rendered <table> as children (MDX renders
 // the element itself, so MdxTable must not emit its own <table> tag).
@@ -13,6 +14,7 @@ export const mdxComponents = {
   NewsWireItem,
   VerificationBox,
   AnalystTake,
+  SaasValuationCalculator,
 };
 
 // Heading overrides that emit anchor ids so the sticky TOC on memo pages can
