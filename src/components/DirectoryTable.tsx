@@ -256,6 +256,29 @@ function OrgProfileModal({ fund, onClose }: { fund: Fund; onClose: () => void })
             </div>
           )}
 
+          {fund.outreachMethod && (
+            <div className="mt-4 rounded-lg border border-royal/25 bg-royal/5 px-4 py-3">
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-royal">
+                {lang === "vi" ? "Phương thức Tiếp cận" : "Outreach Method"}
+              </p>
+              <p className="mt-1.5 text-sm font-semibold text-midnight">
+                {fund.outreachMethod === "online-form"
+                  ? lang === "vi"
+                    ? "📝 Biểu mẫu trực tuyến"
+                    : "📝 Online Form"
+                  : fund.outreachMethod === "direct-email"
+                  ? lang === "vi"
+                    ? "📧 Email trực tiếp"
+                    : "📧 Direct Email"
+                  : fund.outreachMethod === "warm-intro"
+                  ? lang === "vi"
+                    ? "🤝 Giới thiệu"
+                    : "🤝 Warm Introduction"
+                  : fund.outreachMethod}
+              </p>
+            </div>
+          )}
+
           {fund.directVerified && (
             <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
               <p className="flex items-center gap-1.5 text-xs font-bold text-crimson">
@@ -341,7 +364,20 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
   const [productStageFilter, setProductStageFilter] = useState<string>("all");
   const [lessSolicitedOnly, setLessSolicitedOnly] = useState(false);
 
-  if (funds.length === 0) {
+  // Apply filters
+  const filteredFunds = funds.filter((fund) => {
+    // Product stage filter
+    if (productStageFilter !== "all" && fund.productStage !== productStageFilter) {
+      return false;
+    }
+    // Less solicited filter
+    if (lessSolicitedOnly && !fund.lessSolicited) {
+      return false;
+    }
+    return true;
+  });
+
+  if (filteredFunds.length === 0) {
     return (
       <p className="px-4 py-10 text-center text-sm text-slate-500">
         {t("noResults", lang)}
@@ -353,6 +389,46 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
 
   return (
     <>
+      {/* Filter controls */}
+      <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-divider bg-offwhite px-4 py-3">
+        {/* Product Stage Filter */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="product-stage-filter" className="text-xs font-semibold text-slate-600">
+            {lang === "vi" ? "Giai đoạn sản phẩm:" : "Product Stage:"}
+          </label>
+          <select
+            id="product-stage-filter"
+            value={productStageFilter}
+            onChange={(e) => setProductStageFilter(e.target.value)}
+            className="rounded border border-divider bg-canvas px-2 py-1 text-xs font-medium text-slate-700 focus:border-royal focus:outline-none"
+          >
+            <option value="all">{lang === "vi" ? "Tất cả" : "All"}</option>
+            <option value="idea-mvp">{lang === "vi" ? "Ý tưởng / MVP" : "Idea / MVP"}</option>
+            <option value="early-revenue">{lang === "vi" ? "Đã có doanh thu sớm" : "Early Revenue"}</option>
+            <option value="scaling">{lang === "vi" ? "Tăng trưởng" : "Scaling"}</option>
+            <option value="growth">{lang === "vi" ? "Mở rộng khu vực" : "Regional Growth"}</option>
+          </select>
+        </div>
+
+        {/* Less Solicited Toggle */}
+        <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+          <input
+            type="checkbox"
+            checked={lessSolicitedOnly}
+            onChange={(e) => setLessSolicitedOnly(e.target.checked)}
+            className="h-4 w-4 rounded border-divider text-crimson focus:ring-2 focus:ring-crimson"
+          />
+          {lang === "vi" ? "Chỉ hiện quỹ ít bị rải Deck" : "Show only Less Solicited funds"}
+        </label>
+
+        {/* Active filter count */}
+        {(productStageFilter !== "all" || lessSolicitedOnly) && (
+          <span className="ml-auto text-xs font-medium text-slate-500">
+            {filteredFunds.length} / {funds.length} {lang === "vi" ? "quỹ" : "funds"}
+          </span>
+        )}
+      </div>
+
       {/* Desktop table (hidden on mobile) */}
       <div className="hidden overflow-x-auto md:block">
         <table className="data-table">
@@ -372,7 +448,7 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
             </thead>
           )}
           <tbody>
-            {funds.map((fund) => (
+            {filteredFunds.map((fund) => (
               <tr key={fund.id} className="transition hover:bg-offwhite">
                 {/* Column 1: Organization (name + subtitle) */}
                 <td>
@@ -440,7 +516,7 @@ export function DirectoryTable({ funds, bare = false, hideCaption = false }: Dir
 
       {/* Mobile stacked cards (hidden on desktop) */}
       <div className="space-y-3 md:hidden">
-        {funds.map((fund) => (
+        {filteredFunds.map((fund) => (
           <div
             key={fund.id}
             className="rounded-lg border border-divider bg-canvas p-4 shadow-sm transition hover:border-royal"
