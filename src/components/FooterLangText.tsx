@@ -59,3 +59,14 @@ export function FooterPrivacyLink() {
     </Link>
   );
 }
+
+// Footer methodology link — makes /methodology discoverable without
+// changing the primary nav (which maps to /about for methodology overview).
+export function FooterMethodologyLink() {
+  const lang = useUiLang();
+  return (
+    <Link href="/methodology" className="text-slate-300 hover:text-white">
+      {lang === "vi" ? "Phương pháp Kiểm chứng Dữ liệu" : "Data Verification Methodology"}
+    </Link>
+  );
+}

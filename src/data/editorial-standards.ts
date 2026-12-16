@@ -2,8 +2,7 @@
  * Editorial standards content — edit this file to update the "How We Work"
  * section on /about and /methodology pages without touching UI code.
  *
- * Each standard has a bilingual title, a placeholder body, and an icon key.
- * Replace [ĐIỀN CÂU VĂN CỦA BẠN TẠI ĐÂY] with your actual copy.
+ * Owner-approved copy (Phase 2.1, 2026-12-16).
  */
 
 export interface EditorialStandard {
@@ -22,28 +21,28 @@ export const EDITORIAL_STANDARDS: EditorialStandard[] = [
     titleVi: "Kiểm chứng Dữ liệu (Verification)",
     titleEn: "Data Verification",
     bodyVi:
-      "[ĐIỀN CÂU VĂN CỦA BẠN TẠI ĐÂY — Ví dụ: Mọi số liệu trên Mekong Arc đều được đối chiếu với ít nhất 2 nguồn độc lập trước khi xuất bản. Chúng tôi không trích dẫn lại thông cáo báo chí mà không kiểm tra tính nhất quán với dữ liệu giao dịch thực tế.]",
+      "Mekong Arc ưu tiên nguồn sơ cấp và đối chiếu các số liệu trọng yếu với tài liệu gốc trước khi xuất bản. Các chỉ số suy diễn từ nhiều nguồn (ví dụ: tổng vốn đầu tư, số lượng thương vụ) đều được ghi rõ là ước tính, kèm phạm vi và phương pháp ước tính khi cần thiết.",
     bodyEn:
-      "[FILL YOUR COPY HERE — e.g. Every statistic on Mekong Arc is cross-checked against at least two independent sources before publication. We do not repurpose press releases without verifying consistency with actual deal data.]",
+      "Mekong Arc prioritizes primary sources and checks material numerical claims against original documentation before publication. Figures derived from multiple sources (e.g., total investment volume, deal counts) are labelled as estimates, with scope and methodology noted where necessary.",
   },
   {
     id: "sourcing",
     icon: "sourcing",
-    titleVi: "Kết nối Thực địa (Proprietary Sourcing)",
-    titleEn: "Proprietary Sourcing",
+    titleVi: "Kết nối Thực địa (Field Observations)",
+    titleEn: "Field Observations",
     bodyVi:
-      "[ĐIỀN CÂU VĂN CỦA BẠN TẠI ĐÂY — Ví dụ: Ngoài dữ liệu công khai, chúng tôi duy trì mạng lưới phỏng vấn trực tiếp với founder, operator và nhà đầu tư tại Việt Nam & Đông Nam Á để ghi nhận quan sát thực địa không xuất hiện trên báo chí.]",
+      "Khi có điều kiện tiếp cận, Mekong Arc bổ sung dữ liệu công khai bằng phỏng vấn trực tiếp với nhà sáng lập, người vận hành và nhà đầu tư tại Việt Nam & Đông Nam Á. Những quan sát thực địa này giúp ghi nhận các chi tiết không xuất hiện trên báo chí, đồng thời được phân biệt rõ với dữ liệu thứ cấp.",
     bodyEn:
-      "[FILL YOUR COPY HERE — e.g. Beyond public data, we maintain a network of direct interviews with founders, operators, and investors across Vietnam & SEA to capture ground-level observations that never reach the press.]",
+      "Where access permits, Mekong Arc complements public data with interviews of founders, operators and investors across Vietnam & Southeast Asia. These field observations capture details absent from press coverage and are clearly distinguished from secondary-source data.",
   },
   {
     id: "execution",
     icon: "execution",
-    titleVi: "Đánh giá Thực thi Đội ngũ (Execution Assessment)",
-    titleEn: "Execution Assessment",
+    titleVi: "Đánh giá Thực thi (Execution Analysis)",
+    titleEn: "Execution Analysis",
     bodyVi:
-      "[ĐIỀN CÂU VĂN CỦA BẠN TẠI ĐÂY — Ví dụ: Khi thẩm định một startup, chúng tôi đánh giá không chỉ thị trường và sản phẩm mà còn toc độ ra quyết định, nhịp ship sản phẩm, và khả năng thích nghi của đội ngũ sáng lập dưới áp lực.]",
+      "Mekong Arc phân tích doanh nghiệp thông qua mô hình kinh doanh, động lực kinh tế, hành vi của khách hàng và năng lực thực thi của đội ngũ sáng lập. Cách tiếp cận này nhằm xác định đâu là lợi thế bền vững, đâu là tăng trưởng nhờ điều kiện thị trường tạm thời, và đâu là rủi ro có thể quản trị được.",
     bodyEn:
-      "[FILL YOUR COPY HERE — e.g. When assessing a startup, we evaluate not just market and product but also decision velocity, shipping cadence, and founding-team adaptability under pressure.]",
+      "Mekong Arc examines businesses through their business models, economic drivers, customer behaviour and founding-team execution. This approach helps distinguish durable advantages from growth driven by temporary market conditions, and identifies risks that can be managed.",
   },
 ];

@@ -4,6 +4,7 @@ import {
   FooterText,
   FooterTagline,
   FooterPrivacyLink,
+  FooterMethodologyLink,
   FooterNavLinks,
   FooterNavigateHeader,
   FooterConnectHeader,
@@ -27,6 +28,9 @@ export function Footer() {
             <FooterNavLinks />
             <li>
               <FooterPrivacyLink />
+            </li>
+            <li>
+              <FooterMethodologyLink />
             </li>
             <li>
               <a
