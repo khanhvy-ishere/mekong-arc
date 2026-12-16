@@ -5,8 +5,8 @@ import { directoryData } from "@/lib/directory";
 import { SITE_CONFIG } from "@/config/site";
 import { t, useUiLang } from "@/lib/i18n";
 
-// Directory masthead + footnote — language-reactive, honest counts straight
-// from the dataset (20 VC funds · 8 incubators & accelerators · 2 support).
+// Directory masthead + footnote — language-reactive, counts derived from
+// the dataset via getOrgTypeCounts().
 export function DirectoryHeader() {
   const lang = useUiLang();
   const taxonomy = getOrgTypeCounts();

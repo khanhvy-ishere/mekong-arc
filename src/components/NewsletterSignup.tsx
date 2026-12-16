@@ -17,13 +17,13 @@ export function NewsletterSignup({ id }: NewsletterSignupProps) {
     >
       <h3 className="font-display text-xl font-bold text-midnight">
         {lang === "vi"
-          ? "Nhận trọn bộ dữ liệu 30 quỹ & vườn ươm qua Email"
-          : "Get the Full Dataset of 30 Funds & Incubators via Email"}
+          ? "Nhận trọn bộ dữ liệu Danh bạ Mekong Arc qua Email"
+          : "Get the Full Mekong Arc Directory Dataset via Email"}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         {lang === "vi"
-          ? "Đăng ký nhận bản tin hàng tuần miễn phí để nhận liên kết tải trọn bộ bảng dữ liệu 30 quỹ & vườn ươm Việt Nam (CSV / Notion export)."
-          : "Subscribe to our free weekly newsletter to receive the download link for the complete Vietnam VC & incubator dataset (CSV / Notion export)."}
+          ? "Đăng ký nhận bản tin hàng tuần miễn phí để nhận liên kết tải trọn bộ bảng dữ liệu danh bạ Mekong Arc — quỹ VC, vườn ươm & tổ chức hỗ trợ tại Việt Nam (CSV / Notion export)."
+          : "Subscribe to our free weekly newsletter to receive the download link for the complete Mekong Arc directory dataset — Vietnam VC funds, incubators & support orgs (CSV / Notion export)."}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {SITE_CONFIG.substackUrl ? (

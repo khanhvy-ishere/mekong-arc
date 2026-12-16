@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
-import { directoryData, getAllFunds } from "@/lib/directory";
+import { directoryData, getAllFunds, getOrgTypeCounts } from "@/lib/directory";
 import { QuickFundFilter } from "@/components/QuickFundFilter";
 import { CuratedQuickPicksWrapper } from "@/components/CuratedQuickPicksWrapper";
 import { DirectoryFaqBlock, DIRECTORY_FAQS } from "@/components/DirectoryFaqBlock";
@@ -10,10 +10,12 @@ import { DirectoryHeader, DirectoryFootnote } from "@/components/DirectoryHeader
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { VerificationBox } from "@/components/mdx/VerificationBox";
 
+const counts = getOrgTypeCounts();
+
 export const metadata: Metadata = {
   title: "Vietnam VC Funds, Accelerators & Startup Support Directory",
   description:
-    "30 active organizations: 20 VC funds, 8 incubators & accelerators, 2 ecosystem support. Click any row to check ticket sizes, focus sectors, and how to reach them. Verified 2026-12-13.",
+    `${counts.total} active organizations: ${counts.vcFunds} VC funds, ${counts.incubators} incubators & accelerators, ${counts.ecosystemSupport} ecosystem support. Click any row to check ticket sizes, focus sectors, and how to reach them.`,
   alternates: { canonical: "/directory" },
 };
 
@@ -25,7 +27,7 @@ function datasetJsonLd() {
       {
         "@type": "Dataset",
         name: directoryData.metadata.datasetName,
-        description: `${directoryData.metadata.methodology}. ${directoryData.metadata.totalFunds} active Vietnam & SEA ecosystem organizations (20 VC funds, 8 incubators & accelerators, 2 ecosystem support) verified ${directoryData.metadata.lastVerified}.`,
+        description: `${directoryData.metadata.methodology}. ${counts.total} active Vietnam & SEA ecosystem organizations (${counts.vcFunds} VC funds, ${counts.incubators} incubators & accelerators, ${counts.ecosystemSupport} ecosystem support) verified ${directoryData.metadata.lastVerified}.`,
         url: `${SITE_CONFIG.url}/directory`,
         license: `${SITE_CONFIG.url}/about`,
         creator: {

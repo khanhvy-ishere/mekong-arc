@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   taglineVi:
     "Dữ liệu gọi vốn thực tế, bài học thất bại và danh bạ quỹ đang rót vốn tại Việt Nam.",
   description:
-    "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam — 30 verified funds and incubators, bilingual VI/EN, every number sourced.",
+    "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam — 36 verified funds, incubators & support orgs, bilingual VI/EN, every number sourced.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mekong-arc-web.vercel.app",
   substackUrl: process.env.NEXT_PUBLIC_SUBSTACK_URL || "",
   linkedinUrl: "",

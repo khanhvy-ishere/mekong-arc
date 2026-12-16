@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getOrgTypeCounts } from "@/lib/directory";
 
 export const metadata: Metadata = {
   title: "Methodology & Data Sources — Mekong Arc Venture Intelligence",
@@ -48,6 +49,7 @@ const BENCHMARK_SOURCES = [
 ];
 
 export default function MethodologyPage() {
+  const counts = getOrgTypeCounts();
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
@@ -56,7 +58,7 @@ export default function MethodologyPage() {
           Methodology & Data Verification
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
-          How Mekong Arc verifies 36 VC funds, accelerators, and ecosystem
+          How Mekong Arc verifies {counts.total} VC funds, accelerators, and ecosystem
           organizations across Vietnam and Southeast Asia through 3-source
           triangulation and direct field validation.
         </p>
@@ -261,7 +263,7 @@ export default function MethodologyPage() {
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <div className="text-2xl font-bold text-crimson">36</div>
+            <div className="text-2xl font-bold text-crimson">{counts.total}</div>
             <div className="mt-1 text-sm font-semibold text-slate-600">
               Funds & Organizations
             </div>

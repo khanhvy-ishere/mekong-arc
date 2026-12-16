@@ -173,7 +173,7 @@ const UI_COPY = {
 
   // Directory page
   directoryTitle: {
-    vi: "Danh bạ 30 Quỹ VC, Vườn ươm & Tổ chức Hỗ trợ tại Việt Nam",
+    vi: "Danh bạ Quỹ VC, Vườn ươm & Tổ chức Hỗ trợ tại Việt Nam",
     en: "Vietnam VC Funds, Accelerators & Startup Support Directory",
   },
   directoryKicker: { vi: "Dữ liệu thực, không PR", en: "Real data, no PR spin" },
@@ -286,12 +286,12 @@ const UI_COPY = {
     en: "Real venture data, startup post-mortems, and the VCs actually writing checks in Vietnam.",
   },
   heroSubheadline: {
-    vi: "Không tô hồng truyền thông. Tra cứu nhanh khẩu vị của 30 quỹ VC & vườn ươm, mổ xẻ lý do startup gãy đổ và đọc bản tin 5 phút mỗi tuần về dòng vốn mới.",
-    en: "No fluff or PR spin. Browse 30 verified funds and incubators, dissect why early-stage startups fail, and get a 5-minute weekly brief on where capital is moving.",
+    vi: "Không tô hồng truyền thông. Tra cứu nhanh khẩu vị của các quỹ VC & vườn ươm đã xác minh, mổ xẻ lý do startup gãy đổ và đọc bản tin 5 phút mỗi tuần về dòng vốn mới.",
+    en: "No fluff or PR spin. Browse our verified funds and incubators, dissect why early-stage startups fail, and get a 5-minute weekly brief on where capital is moving.",
   },
   heroCtaPrimary: {
-    vi: "Tra cứu 30 Quỹ & Vườn ươm →",
-    en: "Explore 30 Funds & Incubators →",
+    vi: "Tra cứu Danh bạ Quỹ →",
+    en: "Explore the Fund Directory →",
   },
   heroCtaSecondary: {
     vi: "Đọc Bảo tàng Thất bại",
@@ -318,10 +318,10 @@ const UI_COPY = {
     vi: "Mỗi memo có luận điểm, số liệu kiểm chứng được và cả kịch bản xấu nhất — điều gì phải đúng thì chúng tôi mới sai. Bạn đọc để ra quyết định, không để thuộc lòng.",
     en: "Every memo ships a thesis, verifiable numbers, and the worst case — what would have to be true for us to be wrong. Read it to decide, not to recite.",
   },
-  pillarDirectoryTitle: { vi: "30 Quỹ, Khẩu vị Rõ ràng", en: "30 Funds, Appetites Spelled Out" },
+  pillarDirectoryTitle: { vi: "Danh bạ Rõ ràng, Khẩu vị Rõ ràng", en: "Directory Transparency, Appetites Spelled Out" },
   pillarDirectoryBody: {
-    vi: "20 quỹ VC, 8 vườn ươm & chương trình tăng tốc, 2 tổ chức hỗ trợ — kèm quy mô tấm séc, giai đoạn và ngành quỹ thực sự rót vốn. Xác minh 12/2026.",
-    en: "20 VC funds, 8 incubators & accelerators, 2 support organizations — with check sizes, stages and the sectors they actually fund. Verified Dec 2026.",
+    vi: "26 quỹ VC, 8 vườn ươm & chương trình tăng tốc, 2 tổ chức hỗ trợ — kèm quy mô tấm séc, giai đoạn và ngành quỹ thực sự rót vốn. Xác minh 12/2026.",
+    en: "26 VC funds, 8 incubators & accelerators, 2 support organizations — with check sizes, stages and the sectors they actually fund. Verified Dec 2026.",
   },
   pillarIntelligenceTitle: {
     vi: "Số liệu Kiểm chứng, Nguồn Mở",

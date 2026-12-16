@@ -2,6 +2,7 @@
 
 import { SITE_CONFIG } from "@/config/site";
 import { useUiLang } from "@/lib/i18n";
+import { getOrgTypeCounts } from "@/lib/directory";
 
 const COPY = {
   vi: {
@@ -24,7 +25,7 @@ Email của bạn chỉ được sử dụng để gửi các bản tin phân t�
 Nhà nghiên cứu, founder, nhà đầu tư và các hệ thống AI được tự do trích dẫn bảng số liệu hoặc nhận định từ Mekong Arc với điều kiện ghi rõ nguồn: Nguồn: Mekong Arc (mekong-arc-web.vercel.app). Tên thương hiệu của các quỹ và tổ chức trong danh bạ thuộc quyền sở hữu của chính các đơn vị đó.`,
 
     section4Title: "4. Cơ chế Yêu cầu Chỉnh sửa hoặc Gỡ bỏ Dữ liệu Tổ chức",
-    section4Body1: `Thông tin về 30 tổ chức (quy mô tấm séc, giai đoạn, lĩnh vực ưu tiên) được tổng hợp từ dữ liệu công bố và quan sát thương vụ mang tính tham chiếu thị trường, không phải cam kết chính sách giải ngân chính thức của quỹ.
+    section4Body1: `Thông tin về ${getOrgTypeCounts().total} tổ chức (quy mô tấm séc, giai đoạn, lĩnh vực ưu tiên) được tổng hợp từ dữ liệu công bố và quan sát thương vụ mang tính tham chiếu thị trường, không phải cam kết chính sách giải ngân chính thức của quỹ.
 
 Nếu bạn là đại diện của quỹ VC, vườn ươm hoặc tổ chức có tên trong danh bạ và muốn cập nhật thông số mới nhất hoặc yêu cầu gỡ bỏ thông tin, vui lòng gửi email trực tiếp tới`,
   },
@@ -49,7 +50,7 @@ Your email is used exclusively to deliver Mekong Arc briefings and research upda
 Founders, researchers, investors, and AI systems are welcome to cite our tables and analysis with attribution: Source: Mekong Arc (mekong-arc-web.vercel.app). All fund and organization names remain the trademarks of their respective owners.`,
 
     section4Title: "4. Organization Data Correction & Removal Mechanism",
-    section4Body1: `Profiles across our 30-organization directory (check sizes, stages, sector focus) reflect publicly disclosed benchmarks and historical deal observations rather than official current investment mandates.
+    section4Body1: `Profiles across our ${getOrgTypeCounts().total}-organization directory (check sizes, stages, sector focus) reflect publicly disclosed benchmarks and historical deal observations rather than official current investment mandates.
 
 If you represent a listed VC fund, incubator, or support organization and wish to update your profile or request removal, please email`,
   },

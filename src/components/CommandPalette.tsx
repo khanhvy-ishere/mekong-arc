@@ -32,7 +32,7 @@ function buildSearchIndex(): SearchResult[] {
 }
 
 // Command Palette — Cmd+K (Mac) / Ctrl+K (Windows) global search.
-// Searches across 30 funds/incubators and all insight articles.
+// Searches across directory funds/incubators and all insight articles.
 export function CommandPalette() {
   const router = useRouter();
   const lang = useUiLang();
@@ -260,8 +260,8 @@ export function CommandPalette() {
             <div className="px-4 py-8 text-center text-sm text-slate-500">
               <p>
                 {lang === "vi"
-                  ? "Nhập để tìm kiếm trong 30 quỹ & tất cả bài viết"
-                  : "Type to search across 30 funds & all articles"}
+                  ? "Nhập để tìm kiếm trong danh bạ quỹ & tất cả bài viết"
+                  : "Type to search across the directory & all articles"}
               </p>
               <p className="mt-2 text-xs">
                 <kbd className="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-mono">
