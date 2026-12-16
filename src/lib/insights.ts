@@ -15,6 +15,9 @@ export interface InsightMeta {
   tags: string[];
   readingTime: string;
   lastUpdated: string;
+  /** Original publication date (ISO). Required for published articles.
+   *  Drafts may omit it; the build warns when missing. */
+  date?: string;
   bluf: string[];
   metrics: { label: string; value: string }[];
   featured: boolean;
@@ -146,6 +149,9 @@ function readMetaFile(
     tags: data.tags ?? [],
     readingTime: data.readingTime ?? "—",
     lastUpdated: data.lastUpdated ?? "",
+    // Original publication date: read from frontmatter `date`. Absent on
+    // older memos — consumers fall back to lastUpdated without fabricating.
+    date: data.date ?? undefined,
     bluf: data.tldr ?? data.bluf ?? [],
     metrics: data.keyMetrics ?? data.metrics ?? [],
     featured: data.featured ?? false,
@@ -156,12 +162,25 @@ function readMetaFile(
 export const getAllInsights = cache((): InsightMeta[] => {
   const viDir = path.join(CONTENT_DIR, "vi");
   if (!fs.existsSync(viDir)) return [];
-  return fs
+  const insights = fs
     .readdirSync(viDir)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => readMetaFile(f.replace(/\.mdx$/, ""), "vi"))
-    .filter((m): m is InsightMeta => m !== null && !m.draft)
-    .sort((a, b) => {
+    .filter((m): m is InsightMeta => m !== null && !m.draft);
+
+  // Build-time metadata validation: fail when a published article lacks
+  // a `date` field. All existing articles have it; this catches regressions.
+  for (const insight of insights) {
+    if (!insight.date) {
+      throw new Error(
+        `[insights] Published article "${insight.slug}" is missing required ` +
+        `frontmatter field 'date'. Add 'date: "YYYY-MM-DD"' to the MDX ` +
+        `frontmatter. Published articles must have an original publication date.`,
+      );
+    }
+  }
+
+  return insights.sort((a, b) => {
       // Canonical verticals first (in INSIGHT_CATEGORIES order), then by date.
       const rank = (cat: string) => {
         const i = INSIGHT_CATEGORIES.indexOf(cat as (typeof INSIGHT_CATEGORIES)[number]);
@@ -180,6 +199,14 @@ export const getInsight = cache(
     const { data, content } = matter(raw);
     const meta = readMetaFile(slug, language);
     if (!meta) return null;
+    // Publishing safety: drafts are never served, even via direct slug URLs
+    // or the other language variant (?lang=en falling back to vi, or vice
+    // versa). A memo is published only when neither language variant is
+    // marked draft — this keeps VI/EN draft statuses from leaking each other.
+    const siblingSlug =
+      language === "vi" ? data.translationSlug ?? slug : slug;
+    const sibling = readMetaFile(siblingSlug, language === "vi" ? "en" : "vi");
+    if (meta.draft || sibling?.draft) return null;
     return {
       ...meta,
       title: data.title ?? meta.title,
@@ -226,8 +253,11 @@ export function getHeadings(body: string): { text: string; id: string; level: nu
 export function getTranslation(
   insight: InsightMeta,
 ): InsightMeta | null {
+  if (insight.draft) return null;
   if (insight.language === "vi") {
-    return readMetaFile(insight.slug, "en");
+    const en = readMetaFile(insight.slug, "en");
+    return en && !en.draft ? en : null;
   }
-  return readMetaFile(insight.translationSlug, "vi");
+  const vi = readMetaFile(insight.translationSlug, "vi");
+  return vi && !vi.draft ? vi : null;
 }

@@ -48,7 +48,7 @@ export async function generateMetadata({
       type: "article",
       title: insight.title,
       description: insight.summary,
-      publishedTime: insight.lastUpdated,
+      publishedTime: insight.date,
       modifiedTime: insight.lastUpdated,
     },
   };
@@ -63,7 +63,9 @@ function articleJsonLd(
     "@type": "AnalysisNewsArticle",
     headline: insight.title,
     description: insight.summary,
-    datePublished: insight.lastUpdated,
+    // datePublished = original publication date from frontmatter.
+    // Required for published articles — no fallback to lastUpdated.
+    datePublished: insight.date ?? "",
     dateModified: insight.lastUpdated,
     inLanguage: insight.language === "vi" ? "vi-VN" : "en",
     author: {
