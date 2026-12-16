@@ -23,6 +23,15 @@ belong primarily in **internal research and problem organization**. Public
 writing must remain natural, independent, financially literate, accessible,
 and evidence-driven — never a framework dump.
 
+## Voice
+
+Mekong Arc writes like a knowledgeable financial speaker and storyteller:
+analytical, conversational, precise, intellectually curious, with restrained
+dry wit. Build narratives through situations, tension, mechanisms,
+consequences and insights. Explain technical concepts through practical
+implications. Clearly label hypothetical scenarios. Never fabricate
+anecdotes, dialogue, evidence or personal experience.
+
 ## Public writing rules
 
 - Lead with the mechanism: explain *why* something happens, not just the
@@ -36,6 +45,57 @@ and evidence-driven — never a framework dump.
   the conclusion.
 - State limitations plainly; never manufacture certainty.
 - Dry wit is welcome sparingly. Forced humor is not.
+- Every paragraph must advance the narrative, explain a mechanism, present
+  evidence or develop an insight. Remove filler.
+- Never sacrifice accuracy for storytelling. Style examples are not factual
+  sources.
+
+## Vietnamese — prohibited writing habits
+
+- Literal English translations, unnecessary nominalization and passive
+  constructions.
+- Repetitive fillers: "Trong bối cảnh", "Điều này cho thấy rằng", "đóng
+  vai trò quan trọng", "Không chỉ... mà còn...", "Một mặt... mặt khác...".
+- Mechanical three-part lists, symmetrical sentences and redundant
+  adjectives.
+- Unnecessary English mixing: "consider flip", "planning kỹ", etc.
+- Generic textbook conclusions and advice without analytical value.
+- English-style Title Case in Vietnamese headings.
+
+Use natural Vietnamese syntax, active verbs and precise language. Preserve
+established technical terms such as SAFE, term sheet, runway, liquidation
+preference and exit where appropriate.
+
+## English — prohibited writing habits
+
+- Clichés and decorative buzzwords: delve, tapestry, testament, pivotal,
+  foster, underscore, navigate, game-changer, realm, seamless, holistic,
+  embark.
+- Repetitive participial openers and constructions ending in "thereby
+  enabling".
+- Excessive Moreover, Furthermore, Additionally, Consequently, In conclusion
+  and It is worth noting that.
+- Uniform sentence lengths, repetitive paragraph structures and formulaic
+  conclusions.
+
+Use direct, idiomatic financial journalism. Write VI and EN naturally in
+their respective languages, not as literal translations.
+
+## Rhythm and punctuation
+
+- Prefer periods over comma chains. End sentences when the thought is
+  complete.
+- Vary sentence and paragraph lengths naturally. Use occasional short
+  sentences for emphasis.
+- Use em dashes sparingly, normally no more than 1–2 per paragraph. Keep
+  spacing consistent; no surrounding spaces in American English.
+- Use colons to introduce explanations or evidence, not just lists.
+- Use semicolons only between closely related independent clauses.
+- Keep parentheses brief; integrate longer explanations into prose.
+- Allow occasional standalone sentences where emphasis warrants them.
+- Avoid forced rhetorical questions, excessive bolding, decorative
+  punctuation and repetitive summary blocks.
+- Do not impose artificial sentence-length quotas or punctuation patterns.
 
 ## Avoid
 

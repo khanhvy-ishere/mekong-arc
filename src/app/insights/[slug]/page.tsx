@@ -167,11 +167,13 @@ export default async function InsightPage({ params, searchParams }: PageProps) {
             By {SITE_CONFIG.authorName} · Mekong Arc Research
           </Link>
         )}
-        <CitationButton title={insight.title} url={canonicalUrl} />
       </div>
 
-      {/* Share Article Bar */}
-      <ShareArticleBar title={insight.title} url={canonicalUrl} />
+      {/* Citation + Share — separated from author meta for clean wrapping */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <CitationButton title={insight.title} url={canonicalUrl} />
+        <ShareArticleBar title={insight.title} url={canonicalUrl} />
+      </div>
 
       {/* BLUF Executive Summary Box (mandatory) */}
       <aside className="bluf-callout mt-8 rounded-r-lg p-5" aria-label="BLUF executive summary">

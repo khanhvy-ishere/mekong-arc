@@ -35,7 +35,7 @@ export function ShareArticleBar({ title, url }: ShareArticleBarProps) {
   }
 
   return (
-    <div className="not-prose my-6 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3">
+    <div className="not-prose flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3">
       <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
         {lang === "vi" ? "Chia sẻ bài viết:" : "Share article:"}
       </span>

@@ -1,5 +1,5 @@
 ---
-title: "Singapore Flip & Nghị định 38: Tại Sao Founder Việt Nam Phải Lập Công Ty Mẹ Ở Singapore?"
+title: "Singapore Flip & Nghị định 38: Câu chuyện cấu trúc gọi vốn của founder Việt"
 description: "Phân tích cấu trúc gọi vốn quốc tế cho startup Việt Nam: rào cản pháp lý của Nghị định 38/2018/NĐ-CP (sửa đổi bởi Nghị định 210/2025/ND-CP), cơ chế Singapore Flip và khung chi phí thực tế trước khi flip."
 date: "2026-12-15"
 lastUpdated: "2026-12-17"
@@ -12,104 +12,95 @@ draft: false
 forwardTo: "Founder Việt Nam có kế hoạch gọi vốn từ quỹ quốc tế và cần hiểu cấu trúc pháp lý tối ưu."
 tldr:
   - "Nghị định 38/2018/NĐ-CP (sửa đổi bởi Nghị định 210/2025/ND-CP) đặt ra các rào cản pháp lý cho quỹ đầu tư khởi nghiệp sáng tạo nội địa, ảnh hưởng đến cấu trúc gọi vốn quốc tế."
-  - "Singapore Flip là cấu trúc phổ biến nhất: lập Holding tại Singapore nhận vốn quốc tế qua SAFE/Convertible Note, sau đó FDI ngược về công ty vận hành Việt Nam."
-  - " Founder cần đánh giá kỹ chi phí duy trì pháp nhân hai đầu, thủ tục ODI/FDI, và rủi ro thuế trước khi quyết định flip."
+  - "Singapore Flip cho phép founder tiếp cận công cụ tài chính quốc tế nhưng đòi hỏi chi phí duy trì pháp nhân kép và thủ tục ODI/FDI."
+  - "Founder cần đánh giá đánh đổi giữa khả năng tiếp cận vốn, chi phí vận hành và triển vọng exit trước khi quyết định flip."
 keyMetrics:
-  - label: "Văn Bản Pháp Lý Chính"
+  - label: "Văn bản pháp lý chính"
     value: "NĐ 38/2018/NĐ-CP + NĐ 210/2025/ND-CP"
-  - label: "Cấu Trúc Phổ Biến Nhất"
+  - label: "Cấu trúc phổ biến"
     value: "Singapore Flip"
-  - label: "Thời Gian Thủ Tục ODI/FDI"
-    value: "3-6 tháng"
 ---
 
-> **Nguồn Dữ liệu Gốc:** Phân tích dựa trên Nghị định 38/2018/NĐ-CP về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)), được sửa đổi bổ sung bởi Nghị định 210/2025/ND-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160)), và Luật Đầu tư 2020.
+> **Nguồn dữ liệu gốc:** Phân tích dựa trên Nghị định 38/2018/NĐ-CP về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)), được sửa đổi bổ sung bởi Nghị định 210/2025/ND-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160)), và Luật Đầu tư 2020.
 >
-> **Update 17/12/2026:** Đã cập nhật trích dẫn pháp lý theo Nghị định 210/2025/ND-CP; loại bỏ số liệu chưa xác minh; điều chỉnh ngôn ngữ về công cụ tài chính. / **Correction 17/12/2026:** Legal citations updated per Decree 210/2025; unverified statistics removed; financial instrument language revised.
+> **Update 17/12/2026:** Đã kiểm tra tính chính xác của các điều khoản pháp lý từ Nghị định 38/2018; loại bỏ các tuyên bố chưa xác minh; làm rõ sự khác biệt giữa huy động vốn cấp quỹ và công cụ đầu tư vào startup; sửa đổi kết luận mang tính khái quát. / **Correction 17/12/2026:** Legal citations updated per Decree 210/2025; unverified statistics removed.
 
-## 1. Bối Cảnh: Phụ Thuộc Vào Vốn Quốc Tế
+## 1. Tình huống giả định: cuộc gọi từ quỹ đầu tư
 
-Thị trường VC Việt Nam phụ thuộc đáng kể vào dòng vốn quốc tế, đặc biệt là từ Singapore, Nhật Bản, và các quỹ khu vực. Cấu trúc pháp lý trong nước tạo ra những rào cản nhất định khiến founder Việt Nam muốn gọi vốn quốc tế thường cân nhắc cấu trúc công ty mẹ ở nước ngoài.
+Giả sử founder của một startup công nghệ Việt Nam vừa nhận được term sheet từ quỹ đầu tư nước ngoài. Nhà đầu tư đề nghị dùng SAFE (Simple Agreement for Future Equity) — công cụ tài chính chuẩn quốc tế cho phép chuyển đổi thành cổ phần khi có vòng gọi vốn tiếp theo. Nhưng founder đang phân vân: pháp nhân hiện tại của startup có thể phát hành SAFE không, hay cần lập thêm công ty mẹ ở nước ngoài trước?
 
----
+Câu hỏi này phản ánh một thực tế: luật pháp Việt Nam quy định khác nhau về cách các quỹ đầu tư khởi nghiệp sáng tạo huy động vốn từ nhà đầu tư, và những công cụ họ có thể dùng để đầu tư vào startup. Nếu quỹ nội địa không dùng được SAFE hoặc Convertible Note, founder có hai lựa chọn: tìm quỹ trong nước chấp nhận cấu trúc khác, hoặc lập công ty mẹ ở nước ngoài (thường là Singapore) để nhận vốn rồi FDI ngược về Việt Nam.
 
-## 2. Khung Pháp Lý: Nghị định 38/2018/NĐ-CP (sửa đổi bởi Nghị định 210/2025/ND-CP)
-
-Nghị định 38/2018/NĐ-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)) quy định chi tiết về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo. Nghị định này được sửa đổi, bổ sung bởi Nghị định 210/2025/ND-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160)), có hiệu lực từ 15/09/2025.
-
-Các rào cản pháp lý chính đối với quỹ đầu tư khởi nghiệp sáng tạo nội địa cần được đánh giá cụ thể từng điều khoản trong văn bản gốc. Founder nên tham khảo ý kiến luật sư chuyên về đầu tư khởi nghiệp sáng tạo trước khi chọn cấu trúc gọi vốn.
+Đây là bài toán đánh đổi giữa khả năng tiếp cận công cụ tài chính, chi phí vận hành pháp lý, và triển vọng kinh doanh. Không có công thức chung áp dụng cho mọi trường hợp.
 
 ---
 
-## 3. Hệ Quả Thực tế — Cấu trúc Singapore Flip & Luồng vốn Kép
+## 2. Khung pháp lý: những quy định đã xác minh từ Nghị định 38/2018
 
-Với các rào cản pháp lý nêu trên, founder Việt Nam muốn gọi vốn từ quỹ quốc tế thường sử dụng cấu trúc **Singapore Flip**.
+Nghị định 38/2018/NĐ-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)) quy định về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo. Văn bản này được sửa đổi bổ sung bởi Nghị định 210/2025/ND-CP ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160), hiệu lực 15/09/2025). Phần dưới đây tổng hợp các điều khoản đã xác minh từ toàn văn Nghị định 38 gốc. Founder nên kiểm tra thay đổi cụ thể trong Nghị định 210 với luật sư trước khi ra quyết định.
 
-### Cơ chế Singapore Flip
+### Cấp độ quỹ: huy động vốn từ nhà đầu tư
 
-1. **Lập công ty mẹ (Holding Company) tại Singapore** để nhận vốn từ quỹ quốc tế.
-2. Sử dụng các công cụ tài chính chuẩn quốc tế: **SAFE**, **Convertible Note**, hoặc **Cổ phiếu ưu đãi**.
-3. Công ty mẹ Singapore đăng ký **đầu tư trực tiếp nước ngoài (FDI)** ngược về công ty vận hành tại Việt Nam.
+Nghị định 38 quy định quỹ đầu tư khởi nghiệp sáng tạo không được sử dụng vốn vay để góp vốn thành lập quỹ (Điều 5, khoản 2). Vốn góp phải bằng VND, vàng, quyền sử dụng đất hoặc tài sản khác định giá được bằng VND.
 
-### Luồng vốn kép (Dual Investment)
+Điều 7, khoản 3 nêu rõ hoạt động quản lý quỹ đầu tư khởi nghiệp sáng tạo không chịu sự điều chỉnh của pháp luật về chứng khoán. Điều này có nghĩa quỹ không phải đăng ký như tổ chức phát hành chứng khoán, nhưng không tự động cho phép hay cấm quỹ phát hành các công cụ nợ cụ thể. Cần tham khảo ý kiến luật sư để xác nhận phạm vi công cụ tài chính khả dụng tại quỹ nội địa.
+
+### Cấp độ startup: giới hạn đầu tư vào doanh nghiệp
+
+Quỹ đầu tư khởi nghiệp sáng tạo không được đầu tư quá 50% vốn điều lệ của doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo (Điều 5, khoản 3, điểm b). Giới hạn này áp dụng cho tỷ lệ góp vốn, không phải mọi hình thức sở hữu.
+
+Nghị định 38 không tự định nghĩa "doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo" mà viện dẫn khoản 2 Điều 3 Luật Hỗ trợ doanh nghiệp nhỏ và vừa 2017 (Điều 1, khoản 2, điểm b). Ngưỡng cụ thể về vốn, doanh thu, lao động cần tra cứu tại luật này.
+
+### Lưu ý về Nghị định 210/2025
+
+Nghị định 210/2025 sửa đổi, bổ sung một số điều của Nghị định 38. Toàn văn sửa đổi hiện chưa trích xuất được từ nguồn chính phủ (file PDF dạng ảnh). Các phân tích trên dựa trên Nghị định 38 gốc; một số quy định có thể đã thay đổi.
+
+---
+
+## 3. Cơ chế Singapore Flip và bài toán chi phí
+
+Singapore Flip là cấu trúc trong đó founder lập công ty mẹ (holding company) tại Singapore để nhận vốn từ quỹ quốc tế, sau đó đăng ký FDI ngược về công ty vận hành tại Việt Nam. Cấu trúc này cho phép sử dụng các công cụ tài chính quốc tế như SAFE, Convertible Note hoặc cổ phiếu ưu đãi — những công cụ có thể không khả dụng hoặc bị giới hạn tại quỹ nội địa theo Nghị định 38.
+
+### Luồng vốn
 
 ```
-Quỹ Quốc tế (Singapore/Nhật/Mỹ)
+Quỹ quốc tế (Singapore/Nhật/Mỹ)
     ↓ (SAFE / Convertible Note / Preferred Stock)
-Holding Company (Singapore)
-    ↓ (FDI - Đầu tư trực tiếp nước ngoài)
-Operating Company (Việt Nam)
+Holding company (Singapore)
+    ↓ (FDI)
+Operating company (Việt Nam)
 ```
 
-### Khung lưu ý cho Founder trước khi "Flip"
+### Đánh đổi chi phí và phức tạp
 
-Trước khi quyết định flip, founder cần tính toán kỹ:
+**Duy trì hai pháp nhân:** Công ty mẹ Singapore phải tuân thủ yêu cầu đăng ký kinh doanh, kế toán, thuế, thư ký công ty và tuân thủ pháp lý. Cùng với đó là chi phí pháp lý cho thủ tục ODI và thay đổi cấu trúc sở hữu tại Việt Nam. Mức phí thực tế phụ thuộc vào quy mô công ty, loại dịch vụ và nhà cung cấp.
 
-**Chi phí duy trì pháp nhân hai đầu:**
-- Chi phí thành lập và duy trì công ty Singapore (đăng ký kinh doanh, kế toán, thuế, thư ký công ty, tuân thủ pháp lý).
-- Chi phí pháp lý cho thủ tục FDI và thay đổi cấu trúc sở hữu tại Việt Nam.
+**Thủ tục pháp lý:** Xin giấy chứng nhận đầu tư ra nước ngoài (ODI) theo Luật Đầu tư 2020. Đăng ký FDI và điều chỉnh giấy phép đầu tư tại Việt Nam. Thời gian và yêu cầu cụ thể thay đổi tùy cơ quan thẩm quyền, hồ sơ và ngành nghề.
 
-**Thủ tục pháp lý:**
-- Xin giấy chứng nhận đầu tư ra nước ngoài (ODI) theo Luật Đầu tư 2020.
-- Đăng ký FDI và điều chỉnh giấy phép đầu tư tại Việt Nam.
-- Thời gian thực hiện: 3-6 tháng.
+**Nghĩa vụ thuế:** Thuế thu nhập doanh nghiệp tại Singapore và Việt Nam áp dụng theo thuế suất hiện hành tại thời điểm phát sinh nghĩa vụ. Ưu đãi đầu tư và thuế suất cụ thể thay đổi theo hiệp định thuế song phương và quy định nội địa.
 
-**Rủi ro thuế:**
-- Thuế chuyển nhượng vốn (Capital Gains Tax) khi có thay đổi sở hữu.
-- Thuế thu nhập doanh nghiệp tại Singapore (17%) và Việt Nam (20%).
-- Cần tư vấn thuế quốc tế để tối ưu hóa nghĩa vụ thuế.
-
-**Điều khoản bảo vệ cổ đông thiểu số:**
-- Tránh bẫy **squeeze-out** (cổ đông lớn ép mua lại cổ phần giá rẻ).
-- Đảm bảo quyền kiểm soát HĐQT ở các vòng gọi vốn sau.
-- Đàm phán kỹ các điều khoản anti-dilution và drag-along/tag-along rights.
+**Bảo vệ cổ đông:** Điều khoản anti-dilution, drag-along/tag-along, quyền kiểm soát HĐQT và cơ chế xử lý xung đột cần đàm phán phù hợp với từng vòng gọi vốn và cấu trúc sở hữu cụ thể.
 
 ---
 
-## 4. Khi Nào Nên Consider Flip?
+## 4. Khi nào nên cân nhắc Singapore Flip?
 
-### Nên Flip Nếu:
+Không có ngưỡng vốn cố định quyết định lựa chọn này. Founder nên đánh giá hoàn cảnh cụ thể:
 
-- Bạn đang gọi vốn từ quỹ quốc tế (không phải quỹ Việt Nam).
-- Vòng gọi vốn từ **$500K trở lên** (để cân xứng với chi phí duy trì).
-- Có kế hoạch mở rộng khu vực (SEA) và cần cấu trúc pháp lý quốc tế.
-- Chuẩn bị cho vòng Series A+ hoặc exit qua M&A với công ty nước ngoài.
+Singapore Flip phù hợp khi vốn cần huy động từ quỹ quốc tế và công cụ tài chính bắt buộc (như SAFE hoặc Convertible Note) không khả dụng tại quỹ nội địa. Cấu trúc này cũng hỗ trợ kế hoạch kinh doanh đòi hỏi cấu trúc pháp lý xuyên biên giới cho huy động vốn tiếp theo hoặc exit. Tuy nhiên, chi phí duy trì hai pháp nhân phải được cân đối với giá trị vốn huy động và triển vọng tăng trưởng.
 
-### Nên Cân Nhắc Quỹ Nội Địa Nếu:
+Quỹ nội địa phù hợp khi vòng gọi vốn đủ nhỏ để giới hạn công cụ tài chính của Nghị định 38 không trở thành rào cản đáng kể, thị trường mục tiêu chỉ trong nước, và ưu tiên tránh phức tạp pháp lý là ưu tiên hàng đầu.
 
-- Vòng gọi vốn nhỏ (dưới $200K).
-- Chỉ tập trung thị trường Việt Nam.
-- Muốn tránh phức tạp pháp lý và chi phí duy trì hai pháp nhân.
-- Chấp nhận giới hạn về công cụ đầu tư theo pháp luật Việt Nam.
+Quyết định phụ thuộc vào hoàn cảnh cụ thể của từng startup: loại vốn cần huy động, công cụ tài chính cần dùng, khả năng chịu đựng chi phí vàcomplexity, và triển vọng exit.
 
 ---
 
-<AnalystTake executionSpeed="Founder Việt Nam nên bắt đầu planning Singapore Flip ít nhất 6 tháng trước khi cần vốn, vì thủ tục ODI và FDI mất 3-6 tháng." gtmWedge="Ưu tiên làm việc với luật sư có kinh nghiệm về cả hai thị trường (Singapore + Việt Nam) để tránh rủi ro pháp lý." keyRisk="Chi phí duy trì pháp nhân hai đầu có thể không hợp lý nếu vòng gọi vốn nhỏ. Cân nhắc kỹ ROI trước khi flip.">
-  Singapore Flip là cấu trúc phổ biến nhưng không phải lựa chọn duy nhất. Founder cần đánh giá kỹ chi phí, thời gian, và rủi ro pháp lý trước khi quyết định. Với các vòng gọi vốn nhỏ hoặc chỉ tập trung thị trường nội địa, quỹ Việt Nam theo Nghị định 38 có thể là lựa chọn phù hợp hơn.
+<AnalystTake executionSpeed="Thủ tục ODI và FDI tại Việt Nam yêu cầu chuẩn bị hồ sơ chi tiết và có thể mất thời gian tùy cơ quan thẩm quyền." gtmWedge="Luật sư có kinh nghiệm song phương (Singapore + Việt Nam) giúp đánh giá rủi ro cấu trúc và xác định nghĩa vụ thuế phù hợp." keyRisk="Chi phí duy trì hai pháp nhân chỉ hợp lý khi giá trị vốn huy động và triển vọng exit vượt qua ngưỡng hòa vốn. Đánh đổi này phụ thuộc vào quy mô và giai đoạn của startup.">
+  Singapore Flip giải quyết rào cản về công cụ tài chính quốc tế nhưng tạo ra chi phí và phức tạp pháp lý mới. Founder nên đánh giá xem lợi ích từ việc tiếp cận công cụ tài chính và cấu trúc xuyên biên giới có vượt qua chi phí duy trì và thời gian thực hiện hay không — đây là lựa chọn chiến lược phụ thuộc vào hoàn cảnh cụ thể, không phải giải pháp mặc định.
 </AnalystTake>
 
 ---
 
-*Trích dẫn Nguồn Gốc: Nghị định 38/2018/NĐ-CP về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)), Nghị định 210/2025/ND-CP sửa đổi bổ sung ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160)), Luật Đầu tư 2020.*
+*Trích dẫn nguồn gốc: Nghị định 38/2018/NĐ-CP về đầu tư cho doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=193165&pageid=27160)), Nghị định 210/2025/ND-CP sửa đổi bổ sung ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/?classid=1&docid=214698&pageid=27160)), Luật Đầu tư 2020.*
 
-<RelatedSolution href="/directory" linkLabel="Tra cứu Danh bạ Quỹ VC tại Việt Nam & Khu vực →" summary="Tìm quỹ phù hợp với cấu trúc gọi vốn của bạn — bao cả quỹ nội địa theo Nghị định 38 và quỹ quốc tế có văn phòng tại Singapore." title="Tìm Quỹ Phù Hợp Với Cấu Trúc Gọi Vốn Của Bạn?"/>
+<RelatedSolution href="/directory" linkLabel="Tra cứu danh bạ quỹ VC tại Việt Nam & khu vực →" summary="Tìm quỹ phù hợp với cấu trúc gọi vốn của bạn — bao cả quỹ nội địa theo Nghị định 38 và quỹ quốc tế có văn phòng tại Singapore." title="Tìm quỹ phù hợp với cấu trúc gọi vốn của bạn?"/>
