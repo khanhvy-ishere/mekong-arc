@@ -9,6 +9,17 @@ on the Mekong Arc repository.
   authority, sole approver for scope changes.
 - **AI role:** research assistant and editorial collaborator. AI never
   publishes, deploys, or corrects public content autonomously.
+- **Approval separation (MA-GOV-002):** Founder content approval is
+  distinct from release authorization. Do not treat an approved draft or
+  policy as deployment permission. Deployment is not currently authorized.
+
+## Information classification (MA-GOV-001 / MA-SEC-001)
+
+- **L0** public approved · **L1** internal (default) · **L2** project-
+  restricted · **L3** Founder only.
+- Never place L1–L3 content in the public repository or production build.
+  Draft flags are not confidentiality; keep sensitive material outside
+  `content/` entirely.
 
 ## Hard rules
 
